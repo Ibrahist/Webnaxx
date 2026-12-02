@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: MIT */
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/quicksand-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/quicksand-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/quicksand-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/quicksand-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Core brand palette */
+  --wnx-black: #0a0a0a;
+  --wnx-surface-1: #141414;
+  --wnx-surface-2: #1f1f1f;
+  --wnx-blue: #2563eb;
+  --wnx-blue-hover: #1d4ed8;
+  --wnx-blue-light: #60a5fa;
+  --wnx-yellow: #facc15;
+  --wnx-yellow-hover: #eab308;
+  --wnx-white: #ffffff;
+  --wnx-neutral-100: #f5f5f5;
+
+  /* Semantic tokens: Dark theme (default) */
+  --wnx-bg: var(--wnx-black);
+  --wnx-surface: var(--wnx-surface-1);
+  --wnx-surface-elevated: var(--wnx-surface-2);
+  --wnx-border: #2a2a2a;
+  --wnx-text: var(--wnx-white);
+  --wnx-text-muted: #a3a3a3;
+  --wnx-link: var(--wnx-blue-light);
+  --wnx-primary: var(--wnx-blue);
+  --wnx-primary-hover: var(--wnx-blue-hover);
+  --wnx-primary-text: var(--wnx-white);
+  --wnx-accent: var(--wnx-yellow);
+  --wnx-accent-hover: var(--wnx-yellow-hover);
+  --wnx-accent-text: var(--wnx-black);
+  --wnx-focus-ring: var(--wnx-yellow);
+  --wnx-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --wnx-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --wnx-font-sans: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wnx-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  /* Radii */
+  --wnx-radius-sm: 0.5rem;
+  --wnx-radius-md: 0.75rem;
+  --wnx-radius-lg: 1rem;
+  --wnx-radius-pill: 9999px;
+}
+
+[data-theme='light'] {
+  --wnx-bg: var(--wnx-white);
+  --wnx-surface: var(--wnx-neutral-100);
+  --wnx-surface-elevated: var(--wnx-white);
+  --wnx-border: #e5e5e5;
+  --wnx-text: var(--wnx-black);
+  --wnx-text-muted: #525252;
+  --wnx-link: var(--wnx-blue);
+  --wnx-primary: var(--wnx-blue);
+  --wnx-primary-hover: var(--wnx-blue-hover);
+  --wnx-primary-text: var(--wnx-white);
+  --wnx-accent: var(--wnx-yellow);
+  --wnx-accent-hover: var(--wnx-yellow-hover);
+  --wnx-accent-text: var(--wnx-black);
+  --wnx-focus-ring: var(--wnx-blue);
+  --wnx-shadow-sm: 0 2px 8px rgba(10, 10, 10, 0.06);
+  --wnx-shadow-md: 0 6px 20px rgba(10, 10, 10, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--wnx-bg);
+  color: var(--wnx-text);
+  font-family: var(--wnx-font-sans);
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wnx-focus-ring);
+  outline-offset: 2px;
+}
+
+.font-mono-version {
+  font-family: var(--wnx-font-mono);
+}

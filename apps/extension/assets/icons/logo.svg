@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="30" fill="#0A0A0A" />
+  <rect x="6" y="6" width="116" height="116" rx="25" stroke="#2563EB" stroke-width="4" stroke-opacity="0.6" />
+  <!-- Stylized rounded "W" + stack spark in Blue and Yellow -->
+  <path
+    d="M28 40L43 86L64 52L85 86L100 40"
+    stroke="#60A5FA"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M43 86L64 52L85 86"
+    stroke="#2563EB"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Yellow detection beacon dot -->
+  <circle cx="64" cy="30" r="8" fill="#FACC15" />
+</svg>

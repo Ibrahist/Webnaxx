@@ -1,0 +1,39 @@
+{
+  "name": "@webnaxx/extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate:ui": "nuxt generate",
+    "build:chrome": "node scripts/build-extension.mjs --target=chrome",
+    "build:firefox": "node scripts/build-extension.mjs --target=firefox",
+    "build:edge": "node scripts/build-extension.mjs --target=edge",
+    "zip": "node scripts/build-extension.mjs --all --zip",
+    "typecheck": "nuxt prepare && vue-tsc --noEmit",
+    "icons:generate": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@webnaxx/detector": "workspace:*",
+    "@webnaxx/fingerprints": "workspace:*",
+    "pinia": "^2.3.1",
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@fontsource/quicksand": "^5.1.1",
+    "@nuxtjs/tailwindcss": "^6.13.2",
+    "@pinia/nuxt": "^0.9.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/webextension-polyfill": "^0.10.7",
+    "@vueuse/core": "^12.7.0",
+    "@vueuse/nuxt": "^12.7.0",
+    "jszip": "^3.10.1",
+    "nuxt": "^3.16.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.6",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.8",
+    "web-ext": "^8.5.0"
+  }
+}

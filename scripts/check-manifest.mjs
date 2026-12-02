@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: MIT
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const repoRoot = resolve(import.meta.dirname, '..')
+const ALLOWED_PERMISSIONS = new Set(['activeTab', 'scripting', 'storage', 'webRequest'])
+
+function checkChromiumManifest(target) {
+  const manifestPath = resolve(repoRoot, 'dist', target, 'manifest.json')
+  if (!existsSync(manifestPath)) {
+    throw new Error(`Missing manifest at ${manifestPath}`)
+  }
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'))
+  if (manifest.manifest_version !== 3) {
+    throw new Error(`${target}: manifest_version must be 3`)
+  }
+  for (const perm of manifest.permissions ?? []) {
+    if (!ALLOWED_PERMISSIONS.has(perm)) {
+      throw new Error(`${target}: unexpected permission "${perm}"`)
+    }
+  }
+  if (manifest.host_permissions && manifest.host_permissions.length > 0) {
+    throw new Error(`${target}: broad host_permissions must not be required at install`)
+  }
+  if (!manifest.content_security_policy?.extension_pages?.includes("script-src 'self'")) {
+    throw new Error(`${target}: strict MV3 extension_pages CSP is required`)
+  }
+
+  const html = readFileSync(resolve(repoRoot, 'dist', target, 'index.html'), 'utf-8')
+  const inlineScripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(
+    ([, attrs, body]) =>
+      !/\bsrc\s*=/.test(attrs) &&
+      !/\btype\s*=\s*["']application\/json["']/i.test(attrs) &&
+      body.trim().length > 0,
+  )
+  if (inlineScripts.length > 0) {
+    throw new Error(`${target}: index.html contains ${inlineScripts.length} inline script(s)`)
+  }
+
+  console.log(`[${target}] Manifest V3 permission & CSP check passed.`)
+}
+
+function lintFirefox() {
+  const firefoxDir = resolve(repoRoot, 'dist/firefox')
+  if (!existsSync(firefoxDir)) {
+    throw new Error('Missing dist/firefox directory')
+  }
+  const pnpmCmd = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
+  const res = spawnSync(
+    pnpmCmd,
+    ['--filter', '@webnaxx/extension', 'exec', 'web-ext', 'lint', '--source-dir', firefoxDir],
+    {
+      cwd: repoRoot,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    },
+  )
+  if (res.status !== 0) {
+    throw new Error(`web-ext lint failed with exit code ${res.status ?? 1}`)
+  }
+}
+
+for (const target of ['chrome', 'edge']) {
+  if (existsSync(resolve(repoRoot, 'dist', target))) {
+    checkChromiumManifest(target)
+  }
+}
+
+if (existsSync(resolve(repoRoot, 'dist/firefox'))) {
+  checkChromiumManifest('firefox')
+  lintFirefox()
+}
