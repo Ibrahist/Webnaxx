@@ -1,35 +1,288 @@
 // SPDX-License-Identifier: MIT
+import { detectTechnologies, type ScanResult } from '@webnaxx/detector'
 import browser from 'webextension-polyfill'
+import { runOptInDeepProbes } from '../probes.js'
+import type {
+  ContentCollectResponse,
+  ExtensionMessage,
+  ExtensionSettings,
+  TabNetworkBuffer,
+  TabScanPayload,
+} from '../types/messages.js'
+import {
+  DEFAULT_SETTINGS,
+  isHostIgnored,
+  isScannableUrl,
+  mergeTabSignals,
+  parseSetCookieHeader,
+} from '../utils/signals.js'
 
-export interface PingMessage {
-  type: 'WEBNAXX_PING'
+const MAX_BUFFERED_URLS = 200
+const SETTINGS_KEY = 'webnaxx_settings'
+
+const tabBuffers = new Map<number, TabNetworkBuffer>()
+const tabResults = new Map<number, ScanResult>()
+
+let cachedSettings: ExtensionSettings | null = null
+
+async function loadSettings(): Promise<ExtensionSettings> {
+  if (cachedSettings) return cachedSettings
+  const raw = await browser.storage.local.get([SETTINGS_KEY, 'webnaxx_theme'])
+  const stored = (raw[SETTINGS_KEY] ?? {}) as Partial<ExtensionSettings>
+  const legacyTheme =
+    raw.webnaxx_theme === 'light' || raw.webnaxx_theme === 'dark' ? raw.webnaxx_theme : undefined
+
+  cachedSettings = {
+    ...DEFAULT_SETTINGS,
+    ...stored,
+    theme: stored.theme ?? legacyTheme ?? DEFAULT_SETTINGS.theme,
+  }
+  return cachedSettings
 }
 
-export interface PingResponse {
-  ok: boolean
-  version: string
+async function saveSettings(patch: Partial<ExtensionSettings>): Promise<ExtensionSettings> {
+  const current = await loadSettings()
+  cachedSettings = {
+    ...current,
+    ...patch,
+  }
+  await browser.storage.local.set({
+    [SETTINGS_KEY]: cachedSettings,
+    webnaxx_theme: cachedSettings.theme,
+  })
+  return cachedSettings
 }
+
+function getOrCreateBuffer(tabId: number, url = ''): TabNetworkBuffer {
+  let buf = tabBuffers.get(tabId)
+  if (!buf) {
+    buf = {
+      url,
+      headers: {},
+      cookies: {},
+      requests: new Set<string>(),
+      scripts: new Set<string>(),
+      stylesheets: new Set<string>(),
+      updatedAt: Date.now(),
+    }
+    tabBuffers.set(tabId, buf)
+  }
+  return buf
+}
+
+function registerWebRequestObservers(): void {
+  if (!browser.webRequest?.onHeadersReceived) return
+
+  const onHeaders = (details: browser.WebRequest.OnHeadersReceivedDetailsType) => {
+    if (details.tabId < 0) return
+
+    if (details.type === 'main_frame') {
+      const fresh = {
+        url: details.url,
+        headers: {} as Record<string, string[]>,
+        cookies: {} as Record<string, string>,
+        requests: new Set<string>(),
+        scripts: new Set<string>(),
+        stylesheets: new Set<string>(),
+        updatedAt: Date.now(),
+      }
+      for (const h of details.responseHeaders ?? []) {
+        const name = h.name.toLowerCase()
+        const value = h.value ?? ''
+        if (name === 'set-cookie') {
+          parseSetCookieHeader(value, fresh.cookies)
+        } else {
+          fresh.headers[name] = [...(fresh.headers[name] ?? []), value]
+        }
+      }
+      tabBuffers.set(details.tabId, fresh)
+    }
+  }
+
+  try {
+    // Chrome MV3 requires 'extraHeaders' to expose Set-Cookie in responseHeaders
+    ;(
+      browser.webRequest.onHeadersReceived.addListener as unknown as (
+        cb: typeof onHeaders,
+        filter: { urls: string[] },
+        extra: string[],
+      ) => void
+    )(onHeaders, { urls: ['<all_urls>'] }, ['responseHeaders', 'extraHeaders'])
+  } catch {
+    browser.webRequest.onHeadersReceived.addListener(onHeaders, { urls: ['<all_urls>'] }, [
+      'responseHeaders',
+    ])
+  }
+
+  if (browser.webRequest.onCompleted) {
+    browser.webRequest.onCompleted.addListener(
+      (details) => {
+        if (details.tabId < 0) return
+        const buf = getOrCreateBuffer(details.tabId)
+        if (buf.requests.size < MAX_BUFFERED_URLS) {
+          buf.requests.add(details.url)
+        }
+        if (details.type === 'script' && buf.scripts.size < MAX_BUFFERED_URLS) {
+          buf.scripts.add(details.url)
+        } else if (details.type === 'stylesheet' && buf.stylesheets.size < MAX_BUFFERED_URLS) {
+          buf.stylesheets.add(details.url)
+        }
+        buf.updatedAt = Date.now()
+      },
+      { urls: ['<all_urls>'] },
+    )
+  }
+}
+
+async function updateBadge(tabId: number, count: number | null): Promise<void> {
+  if (!browser.action?.setBadgeText) return
+  try {
+    await browser.action.setBadgeText({
+      tabId,
+      text: count === null ? '' : String(count),
+    })
+    if (count !== null && browser.action.setBadgeBackgroundColor) {
+      await browser.action.setBadgeBackgroundColor({ tabId, color: '#FACC15' })
+    }
+    const actionWithTextColor = browser.action as unknown as {
+      setBadgeTextColor?: (details: { tabId: number; color: string }) => Promise<void>
+    }
+    if (count !== null && actionWithTextColor.setBadgeTextColor) {
+      await actionWithTextColor.setBadgeTextColor({ tabId, color: '#0A0A0A' })
+    }
+  } catch {
+    // Ignore badge styling errors on browsers with partial badge APIs
+  }
+}
+
+async function injectScriptsIntoTab(tabId: number): Promise<void> {
+  if (!browser.scripting?.executeScript) return
+
+  // Attempt direct MAIN-world injection first so strict-CSP sites still expose JS globals
+  try {
+    await (
+      browser.scripting.executeScript as unknown as (opts: {
+        target: { tabId: number }
+        files: string[]
+        world?: 'MAIN' | 'ISOLATED'
+      }) => Promise<unknown>
+    )({
+      target: { tabId },
+      files: ['scripts/injected.js'],
+      world: 'MAIN',
+    })
+  } catch {
+    // Fallback handled by content.ts <script> tag injection when world: 'MAIN' is unavailable
+  }
+
+  await browser.scripting.executeScript({
+    target: { tabId },
+    files: ['scripts/content.js'],
+  })
+}
+
+async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
+  const settings = await loadSettings()
+  const tab = await browser.tabs.get(tabId)
+  const url = tab.url
+
+  if (!isScannableUrl(url)) {
+    await updateBadge(tabId, null)
+    return { status: 'unsupported' }
+  }
+
+  if (isHostIgnored(url, settings.ignoredHosts)) {
+    await updateBadge(tabId, null)
+    return { status: 'ignored' }
+  }
+
+  const cached = tabResults.get(tabId)
+  if (!force && cached && cached.url === url && Date.now() - cached.scannedAt < 5000) {
+    return { status: 'ok', result: cached }
+  }
+
+  try {
+    await injectScriptsIntoTab(tabId)
+    const contentSignals = (await browser.tabs.sendMessage(tabId, {
+      type: 'WEBNAXX_COLLECT_SIGNALS',
+    } satisfies ExtensionMessage)) as ContentCollectResponse
+
+    const probeSignals = await runOptInDeepProbes(url, settings.enableDeepProbes)
+    const networkBuffer = tabBuffers.get(tabId)
+    const merged = mergeTabSignals(
+      {
+        ...contentSignals,
+        html: [contentSignals.html ?? '', probeSignals.html ?? ''].filter(Boolean).join('\n'),
+      },
+      networkBuffer,
+    )
+
+    const result = detectTechnologies(merged, {
+      customFingerprints: settings.customFingerprints,
+      enabledCategories: settings.enabledCategories,
+    })
+
+    tabResults.set(tabId, result)
+    await updateBadge(tabId, result.technologies.length)
+    return { status: 'ok', result }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return { status: 'error', error: msg }
+  }
+}
+
+registerWebRequestObservers()
+
+browser.tabs?.onRemoved?.addListener((tabId) => {
+  tabBuffers.delete(tabId)
+  tabResults.delete(tabId)
+})
 
 browser.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
-    void browser.storage.local.set({
-      webnaxx_theme: 'dark',
-    })
+    void saveSettings(DEFAULT_SETTINGS)
   }
 })
 
-browser.runtime.onMessage.addListener((message: unknown): Promise<PingResponse> | undefined => {
-  if (
-    typeof message === 'object' &&
-    message !== null &&
-    'type' in message &&
-    (message as PingMessage).type === 'WEBNAXX_PING'
-  ) {
-    const manifest = browser.runtime.getManifest()
-    return Promise.resolve({
-      ok: true,
-      version: manifest.version,
-    })
+browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknown> | undefined => {
+  if (typeof message !== 'object' || message === null || !('type' in message)) {
+    return undefined
   }
-  return undefined
+  const msg = message as ExtensionMessage
+
+  switch (msg.type) {
+    case 'WEBNAXX_PING':
+      return Promise.resolve({
+        ok: true,
+        version: browser.runtime.getManifest().version,
+      })
+
+    case 'WEBNAXX_SCAN_TAB':
+      return scanTab(msg.tabId, Boolean(msg.force))
+
+    case 'WEBNAXX_GET_TAB_RESULT':
+      return Promise.resolve({
+        status: tabResults.has(msg.tabId) ? 'ok' : 'unsupported',
+        result: tabResults.get(msg.tabId),
+      } satisfies TabScanPayload)
+
+    case 'WEBNAXX_SPA_CHANGED': {
+      const tabId = sender.tab?.id
+      if (tabId === undefined) return Promise.resolve({ ok: false })
+      return (async () => {
+        const settings = await loadSettings()
+        if (!settings.autoRescanSpa) return { skipped: true }
+        return scanTab(tabId, true)
+      })()
+    }
+
+    case 'WEBNAXX_GET_SETTINGS':
+      return loadSettings()
+
+    case 'WEBNAXX_SET_SETTINGS':
+      return saveSettings(msg.patch)
+
+    default:
+      return undefined
+  }
 })

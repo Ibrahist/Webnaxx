@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
+import type { ScanResult } from '@webnaxx/detector'
 import { defineStore } from 'pinia'
-
-export type ThemeMode = 'dark' | 'light'
+import type { ExtensionMessage, TabScanPayload, ThemeMode } from '~/src/types/messages'
 
 export interface ActiveTabSummary {
   tabId: number | null
   url: string
   title: string
-  status: 'idle' | 'ready' | 'unsupported'
+  status: 'idle' | 'ready' | 'unsupported' | 'ignored' | 'error'
   message: string
 }
 
@@ -24,6 +24,8 @@ export const useExtensionStore = defineStore('extension', {
   state: () => ({
     theme: 'dark' as ThemeMode,
     hydrated: false,
+    scanning: false,
+    scanResult: null as ScanResult | null,
     activeTab: {
       tabId: null,
       url: '',
@@ -50,12 +52,25 @@ export const useExtensionStore = defineStore('extension', {
       }
 
       await this.refreshActiveTab()
+      if (this.activeTab.tabId !== null && this.activeTab.status === 'ready') {
+        await this.scanActiveTab(false)
+      }
       this.hydrated = true
     },
 
     async toggleTheme() {
       this.theme = this.theme === 'dark' ? 'light' : 'dark'
       const api = await getBrowserApi()
+      if (api?.runtime?.sendMessage) {
+        try {
+          await api.runtime.sendMessage({
+            type: 'WEBNAXX_SET_SETTINGS',
+            patch: { theme: this.theme },
+          } satisfies ExtensionMessage)
+        } catch {
+          // Fallback to direct storage write when running without worker
+        }
+      }
       if (api?.storage?.local) {
         await api.storage.local.set({ webnaxx_theme: this.theme })
       }
@@ -90,11 +105,51 @@ export const useExtensionStore = defineStore('extension', {
       }
 
       try {
-        const response = (await api.runtime.sendMessage({ type: 'WEBNAXX_PING' })) as
-          { ok?: boolean } | undefined
+        const response = (await api.runtime.sendMessage({
+          type: 'WEBNAXX_PING',
+        } satisfies ExtensionMessage)) as { ok?: boolean } | undefined
         this.pingOk = Boolean(response?.ok)
       } catch {
         this.pingOk = false
+      }
+    },
+
+    async scanActiveTab(force = true) {
+      const api = await getBrowserApi()
+      if (!api?.runtime?.sendMessage || this.activeTab.tabId === null) {
+        return
+      }
+
+      this.scanning = true
+      try {
+        const payload = (await api.runtime.sendMessage({
+          type: 'WEBNAXX_SCAN_TAB',
+          tabId: this.activeTab.tabId,
+          force,
+        } satisfies ExtensionMessage)) as TabScanPayload | undefined
+
+        if (!payload) return
+        if (payload.status === 'ok' && payload.result) {
+          this.scanResult = payload.result
+          this.activeTab.status = 'ready'
+          this.activeTab.message = `Detected ${payload.result.technologies.length} technologies`
+        } else if (payload.status === 'ignored') {
+          this.scanResult = null
+          this.activeTab.status = 'ignored'
+          this.activeTab.message = 'Site is on your ignore list'
+        } else if (payload.status === 'unsupported') {
+          this.scanResult = null
+          this.activeTab.status = 'unsupported'
+          this.activeTab.message = 'Internal browser pages cannot be scanned'
+        } else {
+          this.activeTab.status = 'error'
+          this.activeTab.message = payload.error ?? 'Unable to scan this tab'
+        }
+      } catch (err) {
+        this.activeTab.status = 'error'
+        this.activeTab.message = err instanceof Error ? err.message : 'Scan failed'
+      } finally {
+        this.scanning = false
       }
     },
   },

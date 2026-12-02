@@ -8,6 +8,9 @@ describe('MV3 manifest generator', () => {
     expect(manifest.manifest_version).toBe(3)
     expect(manifest.permissions).toEqual(['activeTab', 'scripting', 'storage', 'webRequest'])
     expect(manifest.optional_host_permissions).toEqual(['<all_urls>'])
+    expect(manifest.web_accessible_resources).toEqual([
+      { resources: ['scripts/injected.js'], matches: ['<all_urls>'] },
+    ])
     expect(manifest.background).toEqual({ service_worker: 'scripts/background.js' })
     expect(manifest.icons['128']).toBe('icons/icon-128.png')
   })

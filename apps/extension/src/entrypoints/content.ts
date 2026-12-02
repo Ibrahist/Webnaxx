@@ -1,18 +1,318 @@
 // SPDX-License-Identifier: MIT
+import type { DomObservation } from '@webnaxx/detector'
+import { getFingerprints } from '@webnaxx/fingerprints'
 import browser from 'webextension-polyfill'
+import type {
+  ContentCollectResponse,
+  ExtensionMessage,
+  MainWorldMessage,
+} from '../types/messages.js'
+import { extractFingerprintQueryLists, parseDocumentCookies } from '../utils/signals.js'
 
-export interface ContentPingMessage {
-  type: 'WEBNAXX_CONTENT_PING'
+interface ContentWindow extends Window {
+  __webnaxxContentLoaded?: boolean
 }
 
-browser.runtime.onMessage.addListener((message: unknown) => {
-  if (
-    typeof message === 'object' &&
-    message !== null &&
-    'type' in message &&
-    (message as ContentPingMessage).type === 'WEBNAXX_CONTENT_PING'
-  ) {
-    return Promise.resolve({ ok: true, url: window.location.href })
+const MAX_HTML_CHARS = 300_000
+const MAX_CSS_CHARS = 100_000
+const MAIN_WORLD_TIMEOUT_MS = 250
+const SPA_DEBOUNCE_MS = 800
+
+function runWhenIdle(task: () => void): void {
+  const w = window as unknown as {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
   }
-  return undefined
-})
+  if (typeof w.requestIdleCallback === 'function') {
+    w.requestIdleCallback(task, { timeout: 200 })
+  } else {
+    window.setTimeout(task, 0)
+  }
+}
+
+function collectMetaTags(): Record<string, string[]> {
+  const meta: Record<string, string[]> = {}
+  const nodes = document.querySelectorAll('meta[name], meta[property], meta[http-equiv]')
+  for (const node of nodes) {
+    const key =
+      node.getAttribute('name') ??
+      node.getAttribute('property') ??
+      node.getAttribute('http-equiv') ??
+      ''
+    const content = node.getAttribute('content') ?? ''
+    if (!key) continue
+    const lower = key.toLowerCase()
+    meta[lower] = [...(meta[lower] ?? []), content.slice(0, 512)]
+  }
+  return meta
+}
+
+function collectCssSignals(): string[] {
+  const chunks: string[] = []
+  let totalChars = 0
+
+  const pushChunk = (text: string) => {
+    if (!text || totalChars >= MAX_CSS_CHARS) return
+    const slice = text.slice(0, MAX_CSS_CHARS - totalChars)
+    chunks.push(slice)
+    totalChars += slice.length
+  }
+
+  for (const styleEl of document.querySelectorAll('style')) {
+    pushChunk(styleEl.textContent ?? '')
+  }
+
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      const rules = sheet.cssRules
+      if (!rules) continue
+      const limit = Math.min(rules.length, 150)
+      for (let i = 0; i < limit; i += 1) {
+        const ruleText = rules[i]?.cssText
+        if (ruleText) pushChunk(ruleText)
+        if (totalChars >= MAX_CSS_CHARS) break
+      }
+    } catch {
+      // Cross-origin stylesheets throw SecurityError when reading cssRules
+    }
+  }
+
+  try {
+    const rootStyles = getComputedStyle(document.documentElement)
+    const customVars: string[] = []
+    for (let i = 0; i < rootStyles.length; i += 1) {
+      const prop = rootStyles[i]
+      if (prop && prop.startsWith('--')) {
+        customVars.push(`${prop}:${rootStyles.getPropertyValue(prop).trim()}`)
+      }
+      if (customVars.length >= 120) break
+    }
+    if (customVars.length > 0) {
+      pushChunk(`:root{${customVars.join(';')}}`)
+    }
+  } catch {
+    // Ignore computed style failure on synthetic docs
+  }
+
+  return chunks
+}
+
+function collectDomObservations(selectors: string[]): DomObservation[] {
+  const observations: DomObservation[] = []
+  const fingerprints = getFingerprints()
+  const ruleMap = new Map<string, { attributes: Set<string>; properties: Set<string> }>()
+
+  for (const tech of fingerprints) {
+    if (!tech.dom || Array.isArray(tech.dom) || typeof tech.dom !== 'object') continue
+    for (const [sel, rule] of Object.entries(tech.dom)) {
+      const entry = ruleMap.get(sel) ?? {
+        attributes: new Set<string>(),
+        properties: new Set<string>(),
+      }
+      for (const attr of Object.keys(rule.attributes ?? {})) entry.attributes.add(attr)
+      for (const prop of Object.keys(rule.properties ?? {})) entry.properties.add(prop)
+      ruleMap.set(sel, entry)
+    }
+  }
+
+  for (const selector of selectors) {
+    try {
+      const el = document.querySelector(selector)
+      if (!el) continue
+
+      const attributes: Record<string, string> = {}
+      const properties: Record<string, string> = {}
+      const meta = ruleMap.get(selector)
+
+      for (const attrName of meta?.attributes ?? []) {
+        if (attrName.endsWith('-')) {
+          for (const attr of Array.from(el.attributes)) {
+            if (attr.name.startsWith(attrName)) {
+              attributes[attrName] = attr.value.slice(0, 128)
+              break
+            }
+          }
+        } else {
+          const val = el.getAttribute(attrName)
+          if (val !== null) attributes[attrName] = val.slice(0, 128)
+        }
+      }
+
+      for (const propName of meta?.properties ?? []) {
+        const val = (el as unknown as Record<string, unknown>)[propName]
+        if (val !== undefined && val !== null) {
+          properties[propName] = typeof val === 'string' ? val.slice(0, 128) : 'true'
+        }
+      }
+
+      observations.push({
+        selector,
+        exists: true,
+        text: (el.textContent ?? '').trim().slice(0, 120),
+        attributes,
+        properties,
+      })
+    } catch {
+      // Invalid CSS selector in custom rule
+    }
+  }
+
+  return observations
+}
+
+function injectMainWorldFallback(onLoaded: () => void): void {
+  if (document.querySelector('script[data-webnaxx-injected="1"]')) return
+  try {
+    const script = document.createElement('script')
+    script.src = browser.runtime.getURL('scripts/injected.js')
+    script.dataset.webnaxxInjected = '1'
+    script.onload = () => {
+      script.remove()
+      onLoaded()
+    }
+    script.onerror = () => script.remove()
+    ;(document.head || document.documentElement).appendChild(script)
+  } catch {
+    // Ignore injection error under restricted documents
+  }
+}
+
+function queryMainWorldGlobals(
+  paths: string[],
+): Promise<Record<string, string | number | boolean | null>> {
+  return new Promise((resolve) => {
+    const nonce = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+    let settled = false
+
+    const timer = window.setTimeout(() => {
+      if (settled) return
+      settled = true
+      window.removeEventListener('message', onMessage)
+      resolve({})
+    }, MAIN_WORLD_TIMEOUT_MS)
+
+    const onMessage = (event: MessageEvent<unknown>) => {
+      if (event.source !== window) return
+      const data = event.data as Partial<MainWorldMessage> | null
+      if (
+        !data ||
+        data.source !== 'webnaxx-injected' ||
+        data.type !== 'GLOBALS_RESULT' ||
+        data.nonce !== nonce
+      ) {
+        return
+      }
+      if (settled) return
+      settled = true
+      window.clearTimeout(timer)
+      window.removeEventListener('message', onMessage)
+      resolve(data.globals ?? {})
+    }
+
+    const sendReadRequest = () => {
+      if (settled) return
+      window.postMessage(
+        {
+          source: 'webnaxx-content',
+          type: 'READ_GLOBALS',
+          nonce,
+          paths,
+        },
+        '*',
+      )
+    }
+
+    window.addEventListener('message', onMessage)
+    // Post immediately in case background already injected injected.js into world: 'MAIN',
+    // and re-post once fallback <script> finishes loading if needed.
+    sendReadRequest()
+    injectMainWorldFallback(sendReadRequest)
+  })
+}
+
+async function collectPageSignals(): Promise<ContentCollectResponse> {
+  const { jsPaths, domSelectors } = extractFingerprintQueryLists()
+  const jsGlobals = await queryMainWorldGlobals(jsPaths)
+
+  return new Promise((resolve) => {
+    runWhenIdle(() => {
+      const scripts = Array.from(document.querySelectorAll('script[src]'))
+        .map((el) => (el as HTMLScriptElement).src)
+        .filter(Boolean)
+
+      const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))
+        .map((el) => (el as HTMLLinkElement).href)
+        .filter(Boolean)
+
+      resolve({
+        url: window.location.href,
+        title: document.title ?? '',
+        html: (document.documentElement?.outerHTML ?? '').slice(0, MAX_HTML_CHARS),
+        cookies: parseDocumentCookies(document.cookie ?? ''),
+        scripts,
+        stylesheets,
+        meta: collectMetaTags(),
+        dom: collectDomObservations(domSelectors),
+        js: jsGlobals,
+        css: collectCssSignals(),
+      })
+    })
+  })
+}
+
+function setupSpaObservers(): void {
+  let lastNotifiedUrl = window.location.href
+  let debounceTimer: number | undefined
+
+  const scheduleSpaNotify = (nextUrl: string) => {
+    if (nextUrl === lastNotifiedUrl) return
+    lastNotifiedUrl = nextUrl
+    if (debounceTimer !== undefined) {
+      window.clearTimeout(debounceTimer)
+    }
+    debounceTimer = window.setTimeout(() => {
+      void browser.runtime.sendMessage({
+        type: 'WEBNAXX_SPA_CHANGED',
+        url: nextUrl,
+      } satisfies ExtensionMessage)
+    }, SPA_DEBOUNCE_MS)
+  }
+
+  window.addEventListener('message', (event: MessageEvent<unknown>) => {
+    if (event.source !== window) return
+    const data = event.data as Partial<MainWorldMessage> | null
+    if (data?.source === 'webnaxx-injected' && data.type === 'SPA_NAV' && data.url) {
+      scheduleSpaNotify(data.url)
+    }
+  })
+
+  if (document.body) {
+    const observer = new MutationObserver(() => {
+      if (window.location.href !== lastNotifiedUrl) {
+        scheduleSpaNotify(window.location.href)
+      }
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+  }
+}
+
+function bootstrapContentScript(): void {
+  const win = window as ContentWindow
+  if (win.__webnaxxContentLoaded) return
+  win.__webnaxxContentLoaded = true
+
+  setupSpaObservers()
+
+  browser.runtime.onMessage.addListener((message: unknown) => {
+    if (
+      typeof message === 'object' &&
+      message !== null &&
+      'type' in message &&
+      (message as ExtensionMessage).type === 'WEBNAXX_COLLECT_SIGNALS'
+    ) {
+      return collectPageSignals()
+    }
+    return undefined
+  })
+}
+
+bootstrapContentScript()

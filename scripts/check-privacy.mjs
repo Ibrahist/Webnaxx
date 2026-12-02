@@ -84,6 +84,8 @@ const extSrcDirs = [
   resolve(repoRoot, 'apps/extension/pages'),
 ]
 
+const ALLOWLISTED_FETCH_FILES = new Set(['/apps/extension/src/probes.ts'])
+
 for (const dir of extSrcDirs) {
   if (!existsSync(dir)) continue
   for (const entry of readdirSync(dir, { recursive: true })) {
@@ -98,8 +100,18 @@ for (const dir of extSrcDirs) {
     if (/\bnew\s+Function\s*\(/.test(content)) {
       violations.push(`${rel}: forbidden new Function() in extension source`)
     }
-    if (/\bfetch\s*\(/.test(content) || /\bXMLHttpRequest\b/.test(content)) {
-      violations.push(`${rel}: unallowlisted network call (fetch/XMLHttpRequest)`)
+    if (/\bXMLHttpRequest\b/.test(content)) {
+      violations.push(`${rel}: forbidden XMLHttpRequest in extension source`)
+    }
+    if (/\bfetch\s*\(/.test(content)) {
+      if (!ALLOWLISTED_FETCH_FILES.has(rel)) {
+        violations.push(`${rel}: unallowlisted network call (fetch)`)
+      } else if (
+        !content.includes('if (!enabled) return') ||
+        !content.includes('target.origin !== origin')
+      ) {
+        violations.push(`${rel}: allowlisted probe file missing opt-in or same-origin guard`)
+      }
     }
   }
 }

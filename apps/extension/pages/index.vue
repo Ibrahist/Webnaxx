@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <main class="w-[380px] min-h-[440px] p-4 flex flex-col gap-4">
+  <main class="w-[380px] min-h-[460px] p-4 flex flex-col gap-3.5">
     <header class="flex items-center justify-between border-b border-wnx-border pb-3">
       <div class="flex items-center gap-2.5">
         <img
@@ -37,10 +37,16 @@
     </header>
 
     <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 shadow-wnx-sm">
-      <div class="flex items-center justify-between gap-2 mb-2">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
         <span class="text-xs font-bold uppercase tracking-wider text-wnx-muted"> Active Tab </span>
         <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-wnx-accent text-wnx-black">
-          {{ store.pingOk ? 'Worker Online' : 'Local Preview' }}
+          {{
+            store.scanResult
+              ? `${store.scanResult.technologies.length} Detected`
+              : store.pingOk
+                ? 'Worker Online'
+                : 'Local Preview'
+          }}
         </span>
       </div>
 
@@ -50,22 +56,50 @@
       <p class="text-xs text-wnx-muted truncate mt-0.5 font-mono-version">
         {{ store.activeTab.url || 'No active URL' }}
       </p>
-      <p class="text-xs mt-2 text-wnx-text">
-        {{ store.activeTab.message }}
+      <p class="text-xs mt-1.5 text-wnx-text">
+        {{ store.scanning ? 'Scanning page signals...' : store.activeTab.message }}
       </p>
     </section>
 
-    <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 flex-1">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-sm font-bold">Phase 1 Shell Ready</h2>
+    <section
+      class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 flex-1 flex flex-col gap-2 max-h-[250px] overflow-y-auto"
+    >
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold">Detected Stack</h2>
         <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-wnx-primary text-white">
-          MV3
+          Local MV3
         </span>
       </div>
-      <p class="text-xs text-wnx-muted leading-relaxed">
-        Webnaxx runs 100% locally with bundled Quicksand typography and zero external network
-        requests. Technology fingerprints, content scripts, and font/color analysis arrive in Phases
-        2–4.
+
+      <ul v-if="store.scanResult && store.scanResult.technologies.length > 0" class="space-y-1.5">
+        <li
+          v-for="tech in store.scanResult.technologies"
+          :key="tech.id"
+          class="flex items-center justify-between rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
+        >
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">{{ tech.name }}</p>
+            <p class="text-[11px] text-wnx-muted truncate">
+              {{ tech.categories.join(', ') }}
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span
+              v-if="tech.version"
+              class="text-[11px] font-mono-version text-wnx-link font-semibold"
+            >
+              {{ tech.version }}
+            </span>
+            <span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-wnx-accent text-wnx-black">
+              {{ tech.confidence }}%
+            </span>
+          </div>
+        </li>
+      </ul>
+
+      <p v-else class="text-xs text-wnx-muted leading-relaxed">
+        Click Re-scan on an HTTP/HTTPS tab to inspect DOM selectors, main-world JS globals,
+        stylesheets, cookies, and response headers locally.
       </p>
     </section>
 
@@ -73,10 +107,11 @@
       <span class="text-xs text-wnx-muted">Zero-network privacy mode</span>
       <button
         type="button"
-        class="px-3.5 py-2 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white transition-colors"
-        @click="store.refreshActiveTab()"
+        :disabled="store.scanning || store.activeTab.status === 'unsupported'"
+        class="px-3.5 py-2 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors"
+        @click="store.scanActiveTab(true)"
       >
-        Refresh Tab
+        {{ store.scanning ? 'Scanning...' : 'Re-scan' }}
       </button>
     </footer>
   </main>

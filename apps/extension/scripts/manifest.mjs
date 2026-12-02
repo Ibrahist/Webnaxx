@@ -34,6 +34,12 @@ export function createManifest(target, version) {
     },
     permissions: ['activeTab', 'scripting', 'storage', 'webRequest'],
     optional_host_permissions: ['<all_urls>'],
+    web_accessible_resources: [
+      {
+        resources: ['scripts/injected.js'],
+        matches: ['<all_urls>'],
+      },
+    ],
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self';",
     },
