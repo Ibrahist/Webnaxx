@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { DomObservation } from '@webnaxx/detector'
+import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@webnaxx/detector'
 import { getFingerprints } from '@webnaxx/fingerprints'
 import browser from 'webextension-polyfill'
 import type {
@@ -15,8 +15,19 @@ interface ContentWindow extends Window {
 
 const MAX_HTML_CHARS = 300_000
 const MAX_CSS_CHARS = 100_000
+const MAX_SAMPLED_ELEMENTS = 250
 const MAIN_WORLD_TIMEOUT_MS = 250
 const SPA_DEBOUNCE_MS = 800
+const SKIP_VISUAL_TAGS = new Set([
+  'SCRIPT',
+  'STYLE',
+  'NOSCRIPT',
+  'META',
+  'LINK',
+  'HEAD',
+  'BR',
+  'HR',
+])
 
 function runWhenIdle(task: () => void): void {
   const w = window as unknown as {
@@ -159,6 +170,140 @@ function collectDomObservations(selectors: string[]): DomObservation[] {
   return observations
 }
 
+function collectFontFaceInfo(): FontFaceInfo[] {
+  const byFamily = new Map<string, { weight?: string; status?: string; srcUrls: Set<string> }>()
+
+  const upsert = (rawFamily: string, weight?: string, status?: string, urls: string[] = []) => {
+    const family = rawFamily.trim().replace(/^['"]+|['"]+$/g, '')
+    if (!family) return
+    const existing = byFamily.get(family) ?? { weight, status, srcUrls: new Set<string>() }
+    if (status === 'loaded' || !existing.status) existing.status = status
+    if (weight && !existing.weight) existing.weight = weight
+    for (const url of urls) existing.srcUrls.add(url)
+    byFamily.set(family, existing)
+  }
+
+  try {
+    const docFonts = (
+      document as unknown as {
+        fonts?: Iterable<{ family: string; weight?: string; status?: string }>
+      }
+    ).fonts
+    if (docFonts) {
+      for (const face of docFonts) {
+        upsert(face.family, face.weight, face.status)
+      }
+    }
+  } catch {
+    // Ignore document.fonts access errors
+  }
+
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      for (const rule of Array.from(sheet.cssRules ?? [])) {
+        if (rule.type !== 5) continue
+        const style = (rule as CSSFontFaceRule).style
+        const family = style.getPropertyValue('font-family')
+        const weight = style.getPropertyValue('font-weight')
+        const src = style.getPropertyValue('src')
+        const urls = [...src.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)]
+          .map((m) => m[1] ?? '')
+          .filter(Boolean)
+        upsert(family, weight || undefined, undefined, urls)
+      }
+    } catch {
+      // Cross-origin stylesheets throw SecurityError
+    }
+  }
+
+  return [...byFamily.entries()].map(([family, info]) => ({
+    family,
+    weight: info.weight,
+    status: info.status,
+    srcUrls: [...info.srcUrls],
+  }))
+}
+
+function collectVisualSamples(): { fontSamples: FontSample[]; colorSamples: ColorSample[] } {
+  const fontSamples: FontSample[] = []
+  const colorSamples: ColorSample[] = []
+
+  // Sample CSS color variables from :root
+  try {
+    const rootStyle = getComputedStyle(document.documentElement)
+    let varCount = 0
+    for (let i = 0; i < rootStyle.length && varCount < 40; i += 1) {
+      const prop = rootStyle[i]
+      if (!prop || !prop.startsWith('--')) continue
+      const val = rootStyle.getPropertyValue(prop).trim()
+      if (/^(?:#[0-9a-f]{3,8}|rgba?\(|hsla?\()/i.test(val)) {
+        colorSamples.push({ cssColor: val, channel: 'variable', area: 400, count: 1 })
+        varCount += 1
+      }
+    }
+  } catch {
+    // Ignore computed style failure on synthetic documents
+  }
+
+  const candidates = document.body
+    ? [document.body, ...Array.from(document.body.querySelectorAll('*'))]
+    : []
+
+  let sampled = 0
+  for (const el of candidates) {
+    if (sampled >= MAX_SAMPLED_ELEMENTS) break
+    if (SKIP_VISUAL_TAGS.has(el.tagName)) continue
+
+    const rect = el.getBoundingClientRect()
+    if (rect.width <= 0 || rect.height <= 0) continue
+
+    const style = getComputedStyle(el)
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+      continue
+    }
+
+    sampled += 1
+    const area = Math.min(rect.width * rect.height, 1_500_000)
+
+    if (style.backgroundColor) {
+      colorSamples.push({ cssColor: style.backgroundColor, channel: 'background', area })
+    }
+
+    let directTextLen = 0
+    for (const node of Array.from(el.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        directTextLen += (node.textContent ?? '').trim().length
+      }
+    }
+
+    if (directTextLen > 0) {
+      if (style.color) {
+        colorSamples.push({
+          cssColor: style.color,
+          channel: 'text',
+          area: Math.max(16, area * 0.35),
+        })
+      }
+      fontSamples.push({
+        fontFamily: style.fontFamily,
+        fontWeight: style.fontWeight,
+        textLength: directTextLen,
+        visibleArea: area,
+      })
+    }
+
+    if (parseFloat(style.borderTopWidth) > 0 && style.borderTopColor) {
+      colorSamples.push({
+        cssColor: style.borderTopColor,
+        channel: 'border',
+        area: Math.max(8, rect.width),
+      })
+    }
+  }
+
+  return { fontSamples, colorSamples }
+}
+
 function injectMainWorldFallback(onLoaded: () => void): void {
   if (document.querySelector('script[data-webnaxx-injected="1"]')) return
   try {
@@ -243,6 +388,8 @@ async function collectPageSignals(): Promise<ContentCollectResponse> {
         .map((el) => (el as HTMLLinkElement).href)
         .filter(Boolean)
 
+      const { fontSamples, colorSamples } = collectVisualSamples()
+
       resolve({
         url: window.location.href,
         title: document.title ?? '',
@@ -254,6 +401,9 @@ async function collectPageSignals(): Promise<ContentCollectResponse> {
         dom: collectDomObservations(domSelectors),
         js: jsGlobals,
         css: collectCssSignals(),
+        fontSamples,
+        fontFaces: collectFontFaceInfo(),
+        colorSamples,
       })
     })
   })

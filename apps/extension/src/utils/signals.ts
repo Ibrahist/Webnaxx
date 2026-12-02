@@ -125,5 +125,8 @@ export function mergeTabSignals(
     dom: contentSignals.dom,
     js: contentSignals.js,
     css: contentSignals.css,
+    fontSamples: contentSignals.fontSamples,
+    fontFaces: contentSignals.fontFaces,
+    colorSamples: contentSignals.colorSamples,
   }
 }

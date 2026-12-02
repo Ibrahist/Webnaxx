@@ -7,6 +7,8 @@ import {
   type PatternOrArray,
   type TechnologyFingerprint,
 } from '@webnaxx/fingerprints'
+import { clusterColors } from './colors.js'
+import { analyzeFonts } from './fonts.js'
 import { matchPattern, parsePattern } from './patterns.js'
 import type {
   DetectedTechnology,
@@ -185,6 +187,8 @@ export function createEmptyScanResult(signals: Pick<ScanSignals, 'url' | 'title'
     scannedAt: Date.now(),
     technologies: [],
     grouped: createEmptyGrouped(),
+    fonts: [],
+    colors: [],
   }
 }
 
@@ -355,11 +359,20 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
     grouped[cat].sort((a, b) => b.confidence - a.confidence || a.name.localeCompare(b.name))
   }
 
+  const fonts = analyzeFonts(
+    signals.fontSamples ?? [],
+    signals.fontFaces ?? [],
+    signals.stylesheets ?? [],
+  )
+  const colors = clusterColors(signals.colorSamples ?? [])
+
   return {
     url: signals.url,
     title: signals.title ?? '',
     scannedAt: Date.now(),
     technologies,
     grouped,
+    fonts,
+    colors,
   }
 }

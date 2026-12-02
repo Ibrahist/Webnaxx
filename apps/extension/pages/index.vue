@@ -101,6 +101,72 @@
         Click Re-scan on an HTTP/HTTPS tab to inspect DOM selectors, main-world JS globals,
         stylesheets, cookies, and response headers locally.
       </p>
+
+      <div
+        v-if="store.scanResult && store.scanResult.fonts.length > 0"
+        class="pt-2 border-t border-wnx-border"
+      >
+        <h3 class="text-xs font-bold uppercase tracking-wider text-wnx-muted mb-1.5">
+          Primary Fonts
+        </h3>
+        <ul class="space-y-1">
+          <li
+            v-for="font in store.scanResult.fonts"
+            :key="font.family"
+            class="flex items-center justify-between rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
+          >
+            <div class="min-w-0">
+              <p class="text-xs font-bold truncate">{{ font.family }}</p>
+              <p class="text-[11px] text-wnx-muted font-mono-version truncate">
+                {{ font.weights.join(', ') }}
+              </p>
+            </div>
+            <span
+              class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-wnx-surface border border-wnx-border shrink-0"
+            >
+              {{ font.source }}
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        v-if="store.scanResult && store.scanResult.colors.length > 0"
+        class="pt-2 border-t border-wnx-border"
+      >
+        <div class="flex items-center justify-between mb-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-wnx-muted">Primary Colors</h3>
+          <span
+            v-if="copiedHex"
+            class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-wnx-accent text-wnx-black"
+          >
+            Copied {{ copiedHex }}
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button
+            v-for="color in store.scanResult.colors"
+            :key="color.hex"
+            type="button"
+            class="flex items-center gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2 py-1.5 text-left hover:border-wnx-link transition-colors"
+            :title="`Copy ${color.hex} (${color.rgb} / ${color.hsl})`"
+            @click="copyColor(color.hex)"
+          >
+            <span
+              class="w-5 h-5 rounded-md border border-wnx-border shrink-0"
+              :style="{ backgroundColor: color.hex }"
+            />
+            <span class="min-w-0">
+              <span class="block text-[11px] font-mono-version font-bold truncate">
+                {{ color.hex }}
+              </span>
+              <span class="block text-[10px] text-wnx-muted capitalize truncate">
+                {{ color.role }} · {{ color.percentage }}%
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <footer class="flex items-center justify-between pt-1">
@@ -118,7 +184,21 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()
+const copiedHex = ref('')
+
+async function copyColor(hex: string) {
+  try {
+    await navigator.clipboard.writeText(hex)
+    copiedHex.value = hex
+    window.setTimeout(() => {
+      if (copiedHex.value === hex) copiedHex.value = ''
+    }, 1500)
+  } catch {
+    copiedHex.value = hex
+  }
+}
 </script>
