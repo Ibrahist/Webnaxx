@@ -3,13 +3,7 @@
   <main class="w-[380px] min-h-[460px] p-4 flex flex-col gap-3.5">
     <header class="flex items-center justify-between border-b border-wnx-border pb-3">
       <div class="flex items-center gap-2.5">
-        <img
-          src="/icons/icon-32.png"
-          alt="Webnaxx logo"
-          width="28"
-          height="28"
-          class="rounded-lg"
-        />
+        <img src="/icons/logo.svg" alt="Webnaxx logo" width="28" height="28" class="rounded-lg" />
         <div>
           <h1 class="text-lg font-bold tracking-tight leading-none">Webnaxx</h1>
           <p class="text-xs text-wnx-muted mt-0.5 font-mono-version">
@@ -28,13 +22,32 @@
           {{ store.theme === 'dark' ? 'Light' : 'Dark' }}
         </button>
         <NuxtLink
+          to="/about"
+          class="px-2 py-1.5 rounded-wnx text-xs font-semibold text-wnx-link hover:underline"
+        >
+          About
+        </NuxtLink>
+        <NuxtLink
           to="/options"
-          class="px-2.5 py-1.5 rounded-wnx text-xs font-semibold text-wnx-link hover:underline"
+          class="px-2 py-1.5 rounded-wnx text-xs font-semibold text-wnx-link hover:underline"
         >
           Options
         </NuxtLink>
       </div>
     </header>
+
+    <div
+      v-if="store.activeTab.tabId === null"
+      class="rounded-wnx-lg bg-wnx-surface border border-wnx-border px-3 py-2 flex items-center justify-between gap-2"
+    >
+      <span class="text-xs text-wnx-muted">Viewing popup in web preview</span>
+      <NuxtLink
+        to="/about"
+        class="px-2.5 py-1 rounded-wnx text-xs font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black shrink-0"
+      >
+        Full Tool Details
+      </NuxtLink>
+    </div>
 
     <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 shadow-wnx-sm">
       <div class="flex items-center justify-between gap-2 mb-1.5">

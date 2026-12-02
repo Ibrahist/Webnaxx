@@ -3,25 +3,27 @@
   <main class="max-w-xl mx-auto p-6 flex flex-col gap-5">
     <header class="flex items-center justify-between border-b border-wnx-border pb-4">
       <div class="flex items-center gap-3">
-        <img
-          src="/icons/icon-48.png"
-          alt="Webnaxx logo"
-          width="36"
-          height="36"
-          class="rounded-xl"
-        />
+        <img src="/icons/logo.svg" alt="Webnaxx logo" width="36" height="36" class="rounded-xl" />
         <div>
           <h1 class="text-xl font-bold leading-tight">Webnaxx Settings</h1>
           <p class="text-xs text-wnx-muted">Local-first extension configuration</p>
         </div>
       </div>
 
-      <NuxtLink
-        to="/"
-        class="px-3 py-1.5 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white transition-colors"
-      >
-        Back to Popup
-      </NuxtLink>
+      <div class="flex items-center gap-2">
+        <NuxtLink
+          to="/about"
+          class="px-3 py-1.5 rounded-wnx text-xs font-semibold text-wnx-link hover:underline"
+        >
+          About
+        </NuxtLink>
+        <NuxtLink
+          to="/"
+          class="px-3 py-1.5 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white transition-colors"
+        >
+          Back to Popup
+        </NuxtLink>
+      </div>
     </header>
 
     <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-4 shadow-wnx-sm">
