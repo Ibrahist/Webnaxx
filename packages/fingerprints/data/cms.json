@@ -1,0 +1,204 @@
+{
+  "version": "1.0.0",
+  "category": "cms",
+  "technologies": [
+    {
+      "name": "WordPress",
+      "categories": ["cms"],
+      "website": "https://wordpress.org",
+      "icon": "wordpress.svg",
+      "meta": {
+        "generator": ["^WordPress(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["/wp-content/", "/wp-includes/"],
+      "scripts": ["/wp-content/", "/wp-includes/"],
+      "headers": {
+        "x-pingback": ["xmlrpc\\.php"]
+      },
+      "cookies": {
+        "wordpress_logged_in_": "",
+        "wp-settings-": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Shopify",
+      "categories": ["cms"],
+      "website": "https://www.shopify.com",
+      "icon": "shopify.svg",
+      "headers": {
+        "x-shopid": "",
+        "x-shopify-stage": ""
+      },
+      "cookies": {
+        "_shopify_s": "",
+        "_shopify_y": ""
+      },
+      "html": ["cdn\\.shopify\\.com/"],
+      "scripts": ["cdn\\.shopify\\.com/"],
+      "js": {
+        "Shopify.shop": ""
+      }
+    },
+    {
+      "name": "Drupal",
+      "categories": ["cms"],
+      "website": "https://www.drupal.org",
+      "icon": "drupal.svg",
+      "meta": {
+        "generator": ["^Drupal\\s*([\\d.]+)?\\;version:\\1"]
+      },
+      "headers": {
+        "x-drupal-cache": "",
+        "x-generator": ["^Drupal\\s*([\\d.]+)?\\;version:\\1"]
+      },
+      "js": {
+        "Drupal.behaviors": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Wix",
+      "categories": ["cms"],
+      "website": "https://www.wix.com",
+      "icon": "wix.svg",
+      "meta": {
+        "generator": ["^Wix\\.com Website Builder"]
+      },
+      "headers": {
+        "x-wix-request-id": ""
+      },
+      "scripts": ["static\\.parastorage\\.com/", "static\\.wixstatic\\.com/"]
+    },
+    {
+      "name": "Webflow",
+      "categories": ["cms"],
+      "website": "https://webflow.com",
+      "icon": "webflow.svg",
+      "meta": {
+        "generator": ["^Webflow"]
+      },
+      "html": ["data-wf-domain=", "data-wf-page="],
+      "scripts": ["website-files\\.com/", "webflow\\.[a-z0-9]+\\.js"]
+    },
+    {
+      "name": "Ghost",
+      "categories": ["cms"],
+      "website": "https://ghost.org",
+      "icon": "ghost.svg",
+      "meta": {
+        "generator": ["^Ghost\\s+([\\d.]+)\\;version:\\1"]
+      },
+      "headers": {
+        "x-ghost-cache-status": ""
+      },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Joomla",
+      "categories": ["cms"],
+      "website": "https://www.joomla.org",
+      "icon": "joomla.svg",
+      "meta": {
+        "generator": ["^Joomla!"]
+      },
+      "html": ["/media/jui/", "/media/system/js/"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Squarespace",
+      "categories": ["cms"],
+      "website": "https://www.squarespace.com",
+      "icon": "squarespace.svg",
+      "html": ["<!-- This is Squarespace\\. -->", "static1\\.squarespace\\.com/"],
+      "js": {
+        "Static.SQUARESPACE_CONTEXT": ""
+      }
+    },
+    {
+      "name": "Magento",
+      "categories": ["cms"],
+      "website": "https://business.adobe.com/products/magento/magento-commerce.html",
+      "icon": "magento.svg",
+      "cookies": {
+        "mage-cache-sessid": "",
+        "PHPSESSID": "\\;confidence:25"
+      },
+      "html": ["text/x-magento-init", "/static/version\\d+/"],
+      "scripts": ["mage/cookies"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "WooCommerce",
+      "categories": ["cms"],
+      "website": "https://woocommerce.com",
+      "icon": "woocommerce.svg",
+      "meta": {
+        "generator": ["^WooCommerce\\s+([\\d.]+)\\;version:\\1"]
+      },
+      "html": ["class=\"[^\"]*woocommerce-page", "/plugins/woocommerce/"],
+      "scripts": ["/woocommerce(?:\\.min)?\\.js"],
+      "implies": ["WordPress", "PHP"]
+    },
+    {
+      "name": "PrestaShop",
+      "categories": ["cms"],
+      "website": "https://prestashop.com",
+      "icon": "prestashop.svg",
+      "meta": {
+        "generator": ["^PrestaShop"]
+      },
+      "js": {
+        "prestashop.urls": ""
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "TYPO3",
+      "categories": ["cms"],
+      "website": "https://typo3.org",
+      "icon": "typo3.svg",
+      "meta": {
+        "generator": ["^TYPO3 CMS"]
+      },
+      "html": ["This website is powered by TYPO3"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Contentful",
+      "categories": ["cms"],
+      "website": "https://www.contentful.com",
+      "icon": "contentful.svg",
+      "html": ["images\\.ctfassets\\.net/"],
+      "scripts": ["ctfassets\\.net/"]
+    },
+    {
+      "name": "Strapi",
+      "categories": ["cms"],
+      "website": "https://strapi.io",
+      "icon": "strapi.svg",
+      "headers": {
+        "x-powered-by": ["^Strapi"]
+      },
+      "html": ["/uploads/[a-zA-Z0-9_-]+_[a-f0-9]{10}\\."],
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Sanity",
+      "categories": ["cms"],
+      "website": "https://www.sanity.io",
+      "icon": "sanity.svg",
+      "html": ["cdn\\.sanity\\.io/images/"],
+      "scripts": ["cdn\\.sanity\\.io/"]
+    },
+    {
+      "name": "Hugo",
+      "categories": ["cms"],
+      "website": "https://gohugo.io",
+      "icon": "hugo.svg",
+      "meta": {
+        "generator": ["^Hugo\\s+([\\d.]+)\\;version:\\1"]
+      }
+    }
+  ]
+}

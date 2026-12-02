@@ -1,0 +1,174 @@
+{
+  "version": "1.0.0",
+  "category": "analytics",
+  "technologies": [
+    {
+      "name": "Google Analytics",
+      "categories": ["analytics"],
+      "website": "https://marketingplatform.google.com/about/analytics/",
+      "icon": "google-analytics.svg",
+      "scripts": ["googletagmanager\\.com/gtag/js", "google-analytics\\.com/(?:analytics|ga)\\.js"],
+      "cookies": {
+        "_ga": "",
+        "_gid": ""
+      },
+      "js": {
+        "gtag": "",
+        "ga.getAll": ""
+      }
+    },
+    {
+      "name": "Google Tag Manager",
+      "categories": ["analytics"],
+      "website": "https://tagmanager.google.com",
+      "icon": "gtm.svg",
+      "scripts": ["googletagmanager\\.com/gtm\\.js"],
+      "html": ["googletagmanager\\.com/ns\\.html"],
+      "js": {
+        "google_tag_manager": ""
+      }
+    },
+    {
+      "name": "Plausible",
+      "categories": ["analytics"],
+      "website": "https://plausible.io",
+      "icon": "plausible.svg",
+      "scripts": ["plausible\\.io/js/"],
+      "js": {
+        "plausible": ""
+      }
+    },
+    {
+      "name": "Matomo",
+      "categories": ["analytics"],
+      "website": "https://matomo.org",
+      "icon": "matomo.svg",
+      "scripts": ["/matomo\\.js", "/piwik\\.js"],
+      "js": {
+        "Matomo": "",
+        "_paq": ""
+      }
+    },
+    {
+      "name": "Hotjar",
+      "categories": ["analytics"],
+      "website": "https://www.hotjar.com",
+      "icon": "hotjar.svg",
+      "scripts": ["static\\.hotjar\\.com/"],
+      "js": {
+        "hj": "",
+        "_hjSettings.hjid": ""
+      }
+    },
+    {
+      "name": "Mixpanel",
+      "categories": ["analytics"],
+      "website": "https://mixpanel.com",
+      "icon": "mixpanel.svg",
+      "scripts": ["cdn\\.mxpnl\\.com/"],
+      "js": {
+        "mixpanel.track": ""
+      }
+    },
+    {
+      "name": "Amplitude",
+      "categories": ["analytics"],
+      "website": "https://amplitude.com",
+      "icon": "amplitude.svg",
+      "scripts": ["cdn\\.amplitude\\.com/"],
+      "js": {
+        "amplitude.getInstance": ""
+      }
+    },
+    {
+      "name": "Segment",
+      "categories": ["analytics"],
+      "website": "https://segment.com",
+      "icon": "segment.svg",
+      "scripts": ["cdn\\.segment\\.com/analytics\\.js"],
+      "js": {
+        "analytics.identify": ""
+      }
+    },
+    {
+      "name": "PostHog",
+      "categories": ["analytics"],
+      "website": "https://posthog.com",
+      "icon": "posthog.svg",
+      "scripts": ["app\\.posthog\\.com/static/", "us\\.i\\.posthog\\.com/"],
+      "js": {
+        "posthog.capture": ""
+      }
+    },
+    {
+      "name": "Fathom Analytics",
+      "categories": ["analytics"],
+      "website": "https://usefathom.com",
+      "icon": "fathom.svg",
+      "scripts": ["cdn\\.usefathom\\.com/script\\.js"],
+      "js": {
+        "fathom.trackPageview": ""
+      }
+    },
+    {
+      "name": "Microsoft Clarity",
+      "categories": ["analytics"],
+      "website": "https://clarity.microsoft.com",
+      "icon": "clarity.svg",
+      "scripts": ["clarity\\.ms/tag/"],
+      "js": {
+        "clarity": ""
+      }
+    },
+    {
+      "name": "Heap",
+      "categories": ["analytics"],
+      "website": "https://www.heap.io",
+      "icon": "heap.svg",
+      "scripts": ["cdn\\.heapanalytics\\.com/"],
+      "js": {
+        "heap.track": ""
+      }
+    },
+    {
+      "name": "Sentry",
+      "categories": ["analytics"],
+      "website": "https://sentry.io",
+      "icon": "sentry.svg",
+      "scripts": ["browser\\.sentry-cdn\\.com/", "js\\.sentry-cdn\\.com/"],
+      "js": {
+        "__SENTRY__.hub": ""
+      }
+    },
+    {
+      "name": "Datadog RUM",
+      "categories": ["analytics"],
+      "website": "https://www.datadoghq.com",
+      "icon": "datadog.svg",
+      "scripts": ["datadoghq-browser-agent\\.com/"],
+      "js": {
+        "DD_RUM": ""
+      }
+    },
+    {
+      "name": "LogRocket",
+      "categories": ["analytics"],
+      "website": "https://logrocket.com",
+      "icon": "logrocket.svg",
+      "scripts": ["cdn\\.logrocket\\.io/", "cdn\\.lr-ingest\\.io/"],
+      "js": {
+        "LogRocket.init": ""
+      }
+    },
+    {
+      "name": "Umami",
+      "categories": ["analytics"],
+      "website": "https://umami.is",
+      "icon": "umami.svg",
+      "scripts": ["cloud\\.umami\\.is/script\\.js", "/umami\\.js"],
+      "js": {
+        "umami.track": ""
+      }
+    }
+  ]
+}

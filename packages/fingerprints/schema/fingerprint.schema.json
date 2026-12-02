@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://webnaxx.org/schemas/fingerprint.schema.json",
+  "title": "Webnaxx Category Fingerprint File",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "category", "technologies"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "category": {
+      "$ref": "#/definitions/CategoryId"
+    },
+    "technologies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/TechnologyFingerprint"
+      }
+    }
+  },
+  "definitions": {
+    "CategoryId": {
+      "type": "string",
+      "enum": [
+        "tech-stack",
+        "primary-fonts",
+        "primary-colors",
+        "ui-frameworks",
+        "analytics",
+        "cms",
+        "cdn",
+        "marketing-automation",
+        "advertising",
+        "javascript-frameworks",
+        "javascript-libraries",
+        "programming-languages",
+        "miscellaneous"
+      ]
+    },
+    "PatternOrArray": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "MapPatternOrArray": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      ]
+    },
+    "PatternMap": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/MapPatternOrArray"
+      }
+    },
+    "DomRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exists": { "type": "string" },
+        "text": { "type": "string", "minLength": 1 },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "TechnologyFingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "categories", "website", "icon"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/CategoryId" }
+        },
+        "website": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "icon": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "headers": { "$ref": "#/definitions/PatternMap" },
+        "cookies": { "$ref": "#/definitions/PatternMap" },
+        "meta": { "$ref": "#/definitions/PatternMap" },
+        "scripts": { "$ref": "#/definitions/PatternOrArray" },
+        "html": { "$ref": "#/definitions/PatternOrArray" },
+        "dom": {
+          "oneOf": [
+            { "$ref": "#/definitions/PatternOrArray" },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/DomRule"
+              }
+            }
+          ]
+        },
+        "js": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "css": { "$ref": "#/definitions/PatternOrArray" },
+        "url": { "$ref": "#/definitions/PatternOrArray" },
+        "implies": { "$ref": "#/definitions/PatternOrArray" },
+        "excludes": { "$ref": "#/definitions/PatternOrArray" }
+      }
+    }
+  }
+}

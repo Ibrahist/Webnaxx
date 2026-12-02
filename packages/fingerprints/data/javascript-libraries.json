@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "category": "javascript-libraries",
+  "technologies": [
+    {
+      "name": "jQuery",
+      "categories": ["javascript-libraries"],
+      "website": "https://jquery.com",
+      "icon": "jquery.svg",
+      "js": {
+        "jQuery.fn.jquery": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/jquery(?:-([\\d.]+))?(?:\\.slim)?(?:\\.min)?\\.js\\;version:\\1"]
+    },
+    {
+      "name": "Lodash",
+      "categories": ["javascript-libraries"],
+      "website": "https://lodash.com",
+      "icon": "lodash.svg",
+      "js": {
+        "_.VERSION": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/lodash(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "GSAP",
+      "categories": ["javascript-libraries"],
+      "website": "https://gsap.com",
+      "icon": "gsap.svg",
+      "js": {
+        "gsap.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/gsap(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Three.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://threejs.org",
+      "icon": "threejs.svg",
+      "js": {
+        "THREE.REVISION": "^(\\d+)$\\;version:r\\1"
+      },
+      "scripts": ["/three(?:\\.module)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Axios",
+      "categories": ["javascript-libraries"],
+      "website": "https://axios-http.com",
+      "icon": "axios.svg",
+      "js": {
+        "axios.VERSION": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/axios(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Chart.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://www.chartjs.org",
+      "icon": "chartjs.svg",
+      "js": {
+        "Chart.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/chart(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "D3.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://d3js.org",
+      "icon": "d3.svg",
+      "js": {
+        "d3.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/d3(?:\\.v\\d+)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Moment.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://momentjs.com",
+      "icon": "moment.svg",
+      "js": {
+        "moment.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/moment(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Day.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://day.js.org",
+      "icon": "dayjs.svg",
+      "js": {
+        "dayjs": ""
+      },
+      "scripts": ["/dayjs(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Socket.IO",
+      "categories": ["javascript-libraries"],
+      "website": "https://socket.io",
+      "icon": "socketio.svg",
+      "js": {
+        "io.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/socket\\.io(?:/client-dist)?/socket\\.io(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "RxJS",
+      "categories": ["javascript-libraries"],
+      "website": "https://rxjs.dev",
+      "icon": "rxjs.svg",
+      "js": {
+        "rxjs.Observable": ""
+      },
+      "scripts": ["/rxjs(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Swiper",
+      "categories": ["javascript-libraries"],
+      "website": "https://swiperjs.com",
+      "icon": "swiper.svg",
+      "js": {
+        "Swiper": ""
+      },
+      "css": ["\\.swiper-wrapper", "\\.swiper-slide"],
+      "scripts": ["/swiper(?:-bundle)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Anime.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://animejs.com",
+      "icon": "animejs.svg",
+      "js": {
+        "anime.version": "^([\\d.]+)\\;version:\\1"
+      },
+      "scripts": ["/anime(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Prism",
+      "categories": ["javascript-libraries"],
+      "website": "https://prismjs.com",
+      "icon": "prism.svg",
+      "js": {
+        "Prism.highlight": ""
+      },
+      "css": ["code\\[class\\*=[\"']language-"],
+      "scripts": ["/prism(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Highlight.js",
+      "categories": ["javascript-libraries"],
+      "website": "https://highlightjs.org",
+      "icon": "highlightjs.svg",
+      "js": {
+        "hljs.highlightAll": ""
+      },
+      "css": ["\\.hljs\\b"],
+      "scripts": ["/highlight(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Lottie",
+      "categories": ["javascript-libraries"],
+      "website": "https://airbnb.io/lottie/",
+      "icon": "lottie.svg",
+      "js": {
+        "lottie.loadAnimation": "",
+        "bodymovin": ""
+      },
+      "scripts": ["/lottie(?:_svg|_light)?(?:\\.min)?\\.js"]
+    }
+  ]
+}

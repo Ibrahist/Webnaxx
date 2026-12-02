@@ -1,0 +1,207 @@
+{
+  "version": "1.0.0",
+  "category": "javascript-frameworks",
+  "technologies": [
+    {
+      "name": "React",
+      "categories": ["javascript-frameworks"],
+      "website": "https://react.dev",
+      "icon": "react.svg",
+      "dom": {
+        "[data-reactroot], [data-reactid]": { "exists": "" },
+        "#__next, #root": { "properties": { "_reactRootContainer": "" } }
+      },
+      "js": {
+        "React.version": "^([\\d.]+)$\\;version:\\1",
+        "__REACT_DEVTOOLS_GLOBAL_HOOK__.renderers": ""
+      },
+      "scripts": ["/react(?:-dom)?(?:\\.production)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Vue.js",
+      "categories": ["javascript-frameworks"],
+      "website": "https://vuejs.org",
+      "icon": "vue.svg",
+      "dom": {
+        "[data-v-app]": { "exists": "" },
+        "[id]": { "attributes": { "data-v-": "" } }
+      },
+      "html": ["data-v-[a-f0-9]{6,10}"],
+      "js": {
+        "Vue.version": "^([\\d.]+)$\\;version:\\1",
+        "__VUE__": "^true$"
+      },
+      "scripts": ["/vue(?:\\.runtime)?(?:\\.global)?(?:\\.prod)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Nuxt",
+      "categories": ["javascript-frameworks"],
+      "website": "https://nuxt.com",
+      "icon": "nuxt.svg",
+      "meta": {
+        "generator": ["^Nuxt(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["id=\"__nuxt\"", "id=\"__NUXT_DATA__\""],
+      "scripts": ["/_nuxt/"],
+      "js": {
+        "__NUXT__.config": ""
+      },
+      "implies": ["Vue.js", "Node.js"]
+    },
+    {
+      "name": "Next.js",
+      "categories": ["javascript-frameworks"],
+      "website": "https://nextjs.org",
+      "icon": "nextjs.svg",
+      "headers": {
+        "x-powered-by": ["^Next\\.js(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["id=\"__next\"", "id=\"__NEXT_DATA__\""],
+      "scripts": ["/_next/static/"],
+      "js": {
+        "next.version": "^([\\d.]+)$\\;version:\\1",
+        "__NEXT_DATA__.buildId": ""
+      },
+      "implies": ["React", "Node.js"]
+    },
+    {
+      "name": "Angular",
+      "categories": ["javascript-frameworks"],
+      "website": "https://angular.dev",
+      "icon": "angular.svg",
+      "dom": {
+        "[ng-version]": {
+          "attributes": {
+            "ng-version": "^([\\d.]+)$\\;version:\\1"
+          }
+        }
+      },
+      "html": ["ng-version=\"([\\d.]+)\"\\;version:\\1", "_nghost-[a-z0-9-]+"],
+      "js": {
+        "ng.coreTokens": ""
+      }
+    },
+    {
+      "name": "Svelte",
+      "categories": ["javascript-frameworks"],
+      "website": "https://svelte.dev",
+      "icon": "svelte.svg",
+      "html": ["class=\"[^\"]*svelte-[a-z0-9]+"],
+      "css": ["\\.svelte-[a-z0-9]{5,}"],
+      "js": {
+        "__svelte": ""
+      }
+    },
+    {
+      "name": "SvelteKit",
+      "categories": ["javascript-frameworks"],
+      "website": "https://kit.svelte.dev",
+      "icon": "sveltekit.svg",
+      "html": ["data-sveltekit-", "__sveltekit_"],
+      "scripts": ["/_app/immutable/"],
+      "implies": ["Svelte", "Node.js"]
+    },
+    {
+      "name": "Astro",
+      "categories": ["javascript-frameworks"],
+      "website": "https://astro.build",
+      "icon": "astro.svg",
+      "meta": {
+        "generator": ["^Astro\\s+v?([\\d.]+)\\;version:\\1"]
+      },
+      "html": ["<astro-island", "data-astro-cid-"],
+      "scripts": ["/_astro/"]
+    },
+    {
+      "name": "Remix",
+      "categories": ["javascript-frameworks"],
+      "website": "https://remix.run",
+      "icon": "remix.svg",
+      "js": {
+        "__remixContext": "",
+        "__remixManifest": ""
+      },
+      "html": ["window\\.__remixContext"],
+      "implies": ["React", "Node.js"]
+    },
+    {
+      "name": "SolidJS",
+      "categories": ["javascript-frameworks"],
+      "website": "https://www.solidjs.com",
+      "icon": "solidjs.svg",
+      "js": {
+        "_$HY.init": ""
+      },
+      "html": ["data-hk=\"[0-9-]+\""]
+    },
+    {
+      "name": "Qwik",
+      "categories": ["javascript-frameworks"],
+      "website": "https://qwik.dev",
+      "icon": "qwik.svg",
+      "html": ["q:container=\"paused\"", "q:version=\"([\\d.]+)\"\\;version:\\1"],
+      "scripts": ["/build/q-[a-z0-9]+\\.js"]
+    },
+    {
+      "name": "Gatsby",
+      "categories": ["javascript-frameworks"],
+      "website": "https://www.gatsbyjs.com",
+      "icon": "gatsby.svg",
+      "meta": {
+        "generator": ["^Gatsby(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["id=\"___gatsby\""],
+      "js": {
+        "___gatsby": ""
+      },
+      "implies": ["React"]
+    },
+    {
+      "name": "Ember.js",
+      "categories": ["javascript-frameworks"],
+      "website": "https://emberjs.com",
+      "icon": "ember.svg",
+      "meta": {
+        "ember-cli": ""
+      },
+      "dom": {
+        ".ember-view": { "exists": "" }
+      },
+      "js": {
+        "Ember.VERSION": "^([\\d.]+)$\\;version:\\1"
+      }
+    },
+    {
+      "name": "Alpine.js",
+      "categories": ["javascript-frameworks"],
+      "website": "https://alpinejs.dev",
+      "icon": "alpinejs.svg",
+      "html": ["\\sx-data(?:=|\\s|>)", "\\sx-bind:"],
+      "js": {
+        "Alpine.version": "^([\\d.]+)$\\;version:\\1"
+      },
+      "scripts": ["/alpinejs(?:@([\\d.]+))?\\;version:\\1"]
+    },
+    {
+      "name": "Preact",
+      "categories": ["javascript-frameworks"],
+      "website": "https://preactjs.com",
+      "icon": "preact.svg",
+      "js": {
+        "preact": "",
+        "__PREACT_DEVTOOLS__": ""
+      },
+      "scripts": ["/preact(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Backbone.js",
+      "categories": ["javascript-frameworks"],
+      "website": "https://backbonejs.org",
+      "icon": "backbone.svg",
+      "js": {
+        "Backbone.VERSION": "^([\\d.]+)$\\;version:\\1"
+      },
+      "scripts": ["/backbone(?:\\.min)?\\.js"]
+    }
+  ]
+}

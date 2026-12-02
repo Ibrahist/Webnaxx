@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "category": "cdn",
+  "technologies": [
+    {
+      "name": "Cloudflare",
+      "categories": ["cdn"],
+      "website": "https://www.cloudflare.com",
+      "icon": "cloudflare.svg",
+      "headers": {
+        "server": ["^cloudflare$"],
+        "cf-ray": "",
+        "cf-cache-status": ""
+      },
+      "cookies": {
+        "__cf_bm": "",
+        "cf_clearance": ""
+      }
+    },
+    {
+      "name": "Fastly",
+      "categories": ["cdn"],
+      "website": "https://www.fastly.com",
+      "icon": "fastly.svg",
+      "headers": {
+        "x-served-by": ["cache-"],
+        "fastly-restarts": "",
+        "via": ["varnish\\;confidence:50"]
+      }
+    },
+    {
+      "name": "Amazon CloudFront",
+      "categories": ["cdn"],
+      "website": "https://aws.amazon.com/cloudfront/",
+      "icon": "cloudfront.svg",
+      "headers": {
+        "server": ["^CloudFront$"],
+        "x-amz-cf-id": "",
+        "x-amz-cf-pop": "",
+        "via": ["CloudFront"]
+      }
+    },
+    {
+      "name": "jsDelivr",
+      "categories": ["cdn"],
+      "website": "https://www.jsdelivr.com",
+      "icon": "jsdelivr.svg",
+      "scripts": ["cdn\\.jsdelivr\\.net/"],
+      "html": ["cdn\\.jsdelivr\\.net/"]
+    },
+    {
+      "name": "unpkg",
+      "categories": ["cdn"],
+      "website": "https://unpkg.com",
+      "icon": "unpkg.svg",
+      "scripts": ["unpkg\\.com/"],
+      "html": ["unpkg\\.com/"]
+    },
+    {
+      "name": "Akamai",
+      "categories": ["cdn"],
+      "website": "https://www.akamai.com",
+      "icon": "akamai.svg",
+      "headers": {
+        "server": ["AkamaiGHost"],
+        "x-akamai-transformed": "",
+        "akamai-grn": ""
+      }
+    },
+    {
+      "name": "cdnjs",
+      "categories": ["cdn"],
+      "website": "https://cdnjs.com",
+      "icon": "cdnjs.svg",
+      "scripts": ["cdnjs\\.cloudflare\\.com/ajax/libs/"],
+      "html": ["cdnjs\\.cloudflare\\.com/ajax/libs/"]
+    },
+    {
+      "name": "BunnyCDN",
+      "categories": ["cdn"],
+      "website": "https://bunny.net",
+      "icon": "bunnycdn.svg",
+      "headers": {
+        "server": ["^BunnyCDN"],
+        "cdn-pullzone": ""
+      },
+      "scripts": ["\\.b-cdn\\.net/"]
+    },
+    {
+      "name": "KeyCDN",
+      "categories": ["cdn"],
+      "website": "https://www.keycdn.com",
+      "icon": "keycdn.svg",
+      "headers": {
+        "server": ["^keycdn-engine$"]
+      },
+      "scripts": ["\\.kxcdn\\.com/"]
+    },
+    {
+      "name": "StackPath",
+      "categories": ["cdn"],
+      "website": "https://www.stackpath.com",
+      "icon": "stackpath.svg",
+      "headers": {
+        "server": ["NetDNA-cache"]
+      },
+      "scripts": ["stackpath\\.bootstrapcdn\\.com/"]
+    },
+    {
+      "name": "Netlify Edge",
+      "categories": ["cdn"],
+      "website": "https://www.netlify.com",
+      "icon": "netlify.svg",
+      "headers": {
+        "server": ["^Netlify$"],
+        "x-nf-request-id": ""
+      }
+    },
+    {
+      "name": "Vercel Edge Network",
+      "categories": ["cdn"],
+      "website": "https://vercel.com",
+      "icon": "vercel.svg",
+      "headers": {
+        "server": ["^Vercel$"],
+        "x-vercel-id": "",
+        "x-vercel-cache": ""
+      }
+    },
+    {
+      "name": "Imperva",
+      "categories": ["cdn"],
+      "website": "https://www.imperva.com",
+      "icon": "imperva.svg",
+      "headers": {
+        "x-iinfo": "",
+        "x-cdn": ["Imperva"]
+      },
+      "cookies": {
+        "incap_ses_": "",
+        "visid_incap_": ""
+      }
+    },
+    {
+      "name": "Sucuri",
+      "categories": ["cdn"],
+      "website": "https://sucuri.net",
+      "icon": "sucuri.svg",
+      "headers": {
+        "server": ["^Sucuri/Cloudproxy"],
+        "x-sucuri-id": ""
+      }
+    },
+    {
+      "name": "Google Cloud CDN",
+      "categories": ["cdn"],
+      "website": "https://cloud.google.com/cdn",
+      "icon": "gcp-cdn.svg",
+      "headers": {
+        "via": ["1\\.1 google"],
+        "x-goog-generation": ""
+      }
+    },
+    {
+      "name": "Azure CDN",
+      "categories": ["cdn"],
+      "website": "https://azure.microsoft.com/products/cdn",
+      "icon": "azure-cdn.svg",
+      "headers": {
+        "x-azure-ref": "",
+        "x-msedge-ref": ""
+      }
+    }
+  ]
+}

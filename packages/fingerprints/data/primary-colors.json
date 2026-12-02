@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "category": "primary-colors",
+  "technologies": [
+    {
+      "name": "CSS Custom Properties",
+      "categories": ["primary-colors"],
+      "website": "https://developer.mozilla.org/docs/Web/CSS/--*",
+      "icon": "css-vars.svg",
+      "css": [":root\\s*\\{[^}]*--[a-zA-Z0-9-]+:"]
+    },
+    {
+      "name": "Prefers Color Scheme",
+      "categories": ["primary-colors"],
+      "website": "https://developer.mozilla.org/docs/Web/CSS/@media/prefers-color-scheme",
+      "icon": "color-scheme.svg",
+      "css": ["prefers-color-scheme:\\s*(?:dark|light)"]
+    },
+    {
+      "name": "CSS Color-Mix",
+      "categories": ["primary-colors"],
+      "website": "https://developer.mozilla.org/docs/Web/CSS/color_value/color-mix",
+      "icon": "color-mix.svg",
+      "css": ["color-mix\\("]
+    },
+    {
+      "name": "OKLCH Color Space",
+      "categories": ["primary-colors"],
+      "website": "https://developer.mozilla.org/docs/Web/CSS/color_value/oklch",
+      "icon": "oklch.svg",
+      "css": ["oklch\\("]
+    },
+    {
+      "name": "Radix Colors",
+      "categories": ["primary-colors"],
+      "website": "https://www.radix-ui.com/colors",
+      "icon": "radix-colors.svg",
+      "css": ["--(?:gray|slate|blue|amber|tomato)-(?:1|9|12):"]
+    },
+    {
+      "name": "Catppuccin Palette",
+      "categories": ["primary-colors"],
+      "website": "https://catppuccin.com",
+      "icon": "catppuccin.svg",
+      "css": ["--ctp-(?:mocha|macchiato|frappe|latte)-"]
+    },
+    {
+      "name": "Dracula Palette",
+      "categories": ["primary-colors"],
+      "website": "https://draculatheme.com",
+      "icon": "dracula.svg",
+      "css": ["--dracula-(?:bg|fg|purple|pink)"]
+    },
+    {
+      "name": "Nord Palette",
+      "categories": ["primary-colors"],
+      "website": "https://www.nordtheme.com",
+      "icon": "nord.svg",
+      "css": ["--nord\\d+\\s*:"]
+    },
+    {
+      "name": "Tailwind Color Palette",
+      "categories": ["primary-colors"],
+      "website": "https://tailwindcss.com/docs/customizing-colors",
+      "icon": "tailwind-colors.svg",
+      "css": ["--tw-(?:bg|text|border)-opacity"]
+    },
+    {
+      "name": "Bootstrap Theme Variables",
+      "categories": ["primary-colors"],
+      "website": "https://getbootstrap.com/docs/5.3/customize/css-variables/",
+      "icon": "bootstrap-colors.svg",
+      "css": ["--bs-body-bg", "--bs-body-color"]
+    },
+    {
+      "name": "Material Design Tokens",
+      "categories": ["primary-colors"],
+      "website": "https://m3.material.io/styles/color/roles",
+      "icon": "material-colors.svg",
+      "css": ["--md-sys-color-(?:primary|surface|background)"]
+    },
+    {
+      "name": "Primer Design Tokens",
+      "categories": ["primary-colors"],
+      "website": "https://primer.style/primitives/",
+      "icon": "primer.svg",
+      "css": ["--color-(?:canvas|fg|accent)-default"]
+    },
+    {
+      "name": "Carbon Design Tokens",
+      "categories": ["primary-colors"],
+      "website": "https://carbondesignsystem.com/elements/color/tokens/",
+      "icon": "carbon.svg",
+      "css": ["--cds-(?:background|text-primary|interactive)"]
+    },
+    {
+      "name": "Fluent UI Tokens",
+      "categories": ["primary-colors"],
+      "website": "https://fluent2.microsoft.design/color",
+      "icon": "fluent.svg",
+      "css": ["--colorNeutralBackground1", "--colorBrandBackground"]
+    },
+    {
+      "name": "Open Color",
+      "categories": ["primary-colors"],
+      "website": "https://yeun.github.io/open-color/",
+      "icon": "open-color.svg",
+      "css": ["--oc-(?:gray|blue|yellow)-\\d"]
+    }
+  ]
+}

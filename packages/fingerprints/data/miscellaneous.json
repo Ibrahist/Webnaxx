@@ -1,0 +1,209 @@
+{
+  "version": "1.0.0",
+  "category": "miscellaneous",
+  "technologies": [
+    {
+      "name": "Nginx",
+      "categories": ["miscellaneous"],
+      "website": "https://nginx.org",
+      "icon": "nginx.svg",
+      "headers": {
+        "server": ["^nginx(?:/([\\d.]+))?\\;version:\\1"]
+      }
+    },
+    {
+      "name": "Apache HTTP Server",
+      "categories": ["miscellaneous"],
+      "website": "https://httpd.apache.org",
+      "icon": "apache.svg",
+      "headers": {
+        "server": ["^Apache(?:/([\\d.]+))?\\;version:\\1"]
+      }
+    },
+    {
+      "name": "LiteSpeed",
+      "categories": ["miscellaneous"],
+      "website": "https://www.litespeedtech.com",
+      "icon": "litespeed.svg",
+      "headers": {
+        "server": ["^LiteSpeed$"],
+        "x-litespeed-cache": ""
+      }
+    },
+    {
+      "name": "Caddy",
+      "categories": ["miscellaneous"],
+      "website": "https://caddyserver.com",
+      "icon": "caddy.svg",
+      "headers": {
+        "server": ["^Caddy$"]
+      },
+      "implies": ["Go"]
+    },
+    {
+      "name": "Microsoft IIS",
+      "categories": ["miscellaneous"],
+      "website": "https://www.iis.net",
+      "icon": "iis.svg",
+      "headers": {
+        "server": ["Microsoft-IIS/([\\d.]+)\\;version:\\1"]
+      }
+    },
+    {
+      "name": "Envoy",
+      "categories": ["miscellaneous"],
+      "website": "https://www.envoyproxy.io",
+      "icon": "envoy.svg",
+      "headers": {
+        "server": ["^envoy$"],
+        "x-envoy-upstream-service-time": ""
+      }
+    },
+    {
+      "name": "Laravel",
+      "categories": ["miscellaneous"],
+      "website": "https://laravel.com",
+      "icon": "laravel.svg",
+      "cookies": {
+        "laravel_session": "",
+        "XSRF-TOKEN": "\\;confidence:40"
+      },
+      "meta": {
+        "csrf-token": "\\;confidence:30"
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Express",
+      "categories": ["miscellaneous"],
+      "website": "https://expressjs.com",
+      "icon": "express.svg",
+      "headers": {
+        "x-powered-by": ["^Express$"]
+      },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Django",
+      "categories": ["miscellaneous"],
+      "website": "https://www.djangoproject.com",
+      "icon": "django.svg",
+      "cookies": {
+        "csrftoken": "\\;confidence:50",
+        "sessionid": "\\;confidence:30"
+      },
+      "html": ["name=\"csrfmiddlewaretoken\""],
+      "implies": ["Python"]
+    },
+    {
+      "name": "Ruby on Rails",
+      "categories": ["miscellaneous"],
+      "website": "https://rubyonrails.org",
+      "icon": "rails.svg",
+      "meta": {
+        "csrf-param": "^authenticity_token$"
+      },
+      "headers": {
+        "x-runtime": "\\;confidence:40"
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Stripe",
+      "categories": ["miscellaneous"],
+      "website": "https://stripe.com",
+      "icon": "stripe.svg",
+      "scripts": ["js\\.stripe\\.com/v(\\d+)/\\;version:\\1"],
+      "js": {
+        "Stripe": ""
+      }
+    },
+    {
+      "name": "PayPal",
+      "categories": ["miscellaneous"],
+      "website": "https://www.paypal.com",
+      "icon": "paypal.svg",
+      "scripts": ["paypal\\.com/sdk/js", "paypalobjects\\.com/"],
+      "js": {
+        "paypal.Buttons": ""
+      }
+    },
+    {
+      "name": "Cloudflare Turnstile",
+      "categories": ["miscellaneous"],
+      "website": "https://www.cloudflare.com/products/turnstile/",
+      "icon": "turnstile.svg",
+      "scripts": ["challenges\\.cloudflare\\.com/turnstile/"],
+      "html": ["class=\"cf-turnstile\""]
+    },
+    {
+      "name": "reCAPTCHA",
+      "categories": ["miscellaneous"],
+      "website": "https://www.google.com/recaptcha/",
+      "icon": "recaptcha.svg",
+      "scripts": ["google\\.com/recaptcha/api\\.js", "gstatic\\.com/recaptcha/"],
+      "html": ["class=\"g-recaptcha\""],
+      "js": {
+        "grecaptcha.execute": ""
+      }
+    },
+    {
+      "name": "hCaptcha",
+      "categories": ["miscellaneous"],
+      "website": "https://www.hcaptcha.com",
+      "icon": "hcaptcha.svg",
+      "scripts": ["js\\.hcaptcha\\.com/1/api\\.js"],
+      "html": ["class=\"h-captcha\""]
+    },
+    {
+      "name": "PWA",
+      "categories": ["miscellaneous"],
+      "website": "https://web.dev/explore/progressive-web-apps",
+      "icon": "pwa.svg",
+      "html": ["rel=\"manifest\""],
+      "js": {
+        "navigator.serviceWorker.controller": ""
+      }
+    },
+    {
+      "name": "HTTP/3",
+      "categories": ["miscellaneous"],
+      "website": "https://datatracker.ietf.org/doc/html/rfc9114",
+      "icon": "http3.svg",
+      "headers": {
+        "alt-svc": ["h3="]
+      }
+    },
+    {
+      "name": "HSTS",
+      "categories": ["miscellaneous"],
+      "website": "https://developer.mozilla.org/docs/Web/HTTP/Headers/Strict-Transport-Security",
+      "icon": "hsts.svg",
+      "headers": {
+        "strict-transport-security": ["max-age=\\d+"]
+      }
+    },
+    {
+      "name": "Content Security Policy",
+      "categories": ["miscellaneous"],
+      "website": "https://developer.mozilla.org/docs/Web/HTTP/CSP",
+      "icon": "csp.svg",
+      "headers": {
+        "content-security-policy": ""
+      },
+      "meta": {
+        "Content-Security-Policy": ""
+      }
+    },
+    {
+      "name": "Webpack",
+      "categories": ["miscellaneous"],
+      "website": "https://webpack.js.org",
+      "icon": "webpack.svg",
+      "js": {
+        "webpackChunk": "",
+        "__webpack_require__": ""
+      }
+    }
+  ]
+}

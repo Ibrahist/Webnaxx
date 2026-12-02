@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "category": "programming-languages",
+  "technologies": [
+    {
+      "name": "PHP",
+      "categories": ["programming-languages"],
+      "website": "https://www.php.net",
+      "icon": "php.svg",
+      "headers": {
+        "x-powered-by": ["^PHP(?:/([\\d.]+))?\\;version:\\1"],
+        "server": ["php/([\\d.]+)\\;version:\\1"]
+      },
+      "cookies": {
+        "PHPSESSID": ""
+      },
+      "url": ["\\.php(?:\\?|$)"]
+    },
+    {
+      "name": "Python",
+      "categories": ["programming-languages"],
+      "website": "https://www.python.org",
+      "icon": "python.svg",
+      "headers": {
+        "server": ["Python/([\\d.]+)\\;version:\\1", "Werkzeug", "gunicorn", "uvicorn"],
+        "x-powered-by": ["Python"]
+      }
+    },
+    {
+      "name": "Ruby",
+      "categories": ["programming-languages"],
+      "website": "https://www.ruby-lang.org",
+      "icon": "ruby.svg",
+      "headers": {
+        "server": ["Phusion Passenger", "Puma", "WEBrick"],
+        "x-powered-by": ["Phusion Passenger"]
+      }
+    },
+    {
+      "name": "Java",
+      "categories": ["programming-languages"],
+      "website": "https://www.java.com",
+      "icon": "java.svg",
+      "headers": {
+        "x-powered-by": ["Servlet", "JSP"],
+        "server": ["Apache-Coyote", "Jetty", "WildFly"]
+      },
+      "cookies": {
+        "JSESSIONID": ""
+      },
+      "url": ["\\.jsp(?:\\?|$)", "\\.do(?:\\?|$)"]
+    },
+    {
+      "name": ".NET",
+      "categories": ["programming-languages"],
+      "website": "https://dotnet.microsoft.com",
+      "icon": "dotnet.svg",
+      "headers": {
+        "x-powered-by": ["^ASP\\.NET"],
+        "x-aspnet-version": ["^([\\d.]+)\\;version:\\1"],
+        "x-aspnetmvc-version": ["^([\\d.]+)\\;version:\\1"]
+      },
+      "cookies": {
+        "ASP.NET_SessionId": "",
+        ".AspNetCore.Antiforgery": ""
+      },
+      "url": ["\\.aspx?(?:\\?|$)"]
+    },
+    {
+      "name": "Node.js",
+      "categories": ["programming-languages"],
+      "website": "https://nodejs.org",
+      "icon": "nodejs.svg",
+      "headers": {
+        "x-powered-by": ["^Express\\;confidence:80", "^Node\\.js"]
+      }
+    },
+    {
+      "name": "Go",
+      "categories": ["programming-languages"],
+      "website": "https://go.dev",
+      "icon": "go.svg",
+      "headers": {
+        "x-powered-by": ["Go"],
+        "server": ["^Caddy\\;confidence:50"]
+      }
+    },
+    {
+      "name": "Rust",
+      "categories": ["programming-languages"],
+      "website": "https://www.rust-lang.org",
+      "icon": "rust.svg",
+      "headers": {
+        "x-powered-by": ["Actix", "Rocket", "Axum"]
+      }
+    },
+    {
+      "name": "Elixir",
+      "categories": ["programming-languages"],
+      "website": "https://elixir-lang.org",
+      "icon": "elixir.svg",
+      "headers": {
+        "server": ["Cowboy\\;confidence:60"],
+        "x-request-id": ["^[a-zA-Z0-9]{20}$\\;confidence:25"]
+      },
+      "html": ["data-phx-main", "phx-socket"]
+    },
+    {
+      "name": "Scala",
+      "categories": ["programming-languages"],
+      "website": "https://www.scala-lang.org",
+      "icon": "scala.svg",
+      "cookies": {
+        "PLAY_SESSION": ""
+      },
+      "headers": {
+        "x-powered-by": ["Play"]
+      }
+    },
+    {
+      "name": "Perl",
+      "categories": ["programming-languages"],
+      "website": "https://www.perl.org",
+      "icon": "perl.svg",
+      "headers": {
+        "server": ["mod_perl", "Starman"]
+      },
+      "url": ["\\.pl(?:\\?|$)", "\\.cgi(?:\\?|$)"]
+    },
+    {
+      "name": "Kotlin",
+      "categories": ["programming-languages"],
+      "website": "https://kotlinlang.org",
+      "icon": "kotlin.svg",
+      "headers": {
+        "server": ["Ktor/([\\d.]+)\\;version:\\1"]
+      }
+    },
+    {
+      "name": "Dart",
+      "categories": ["programming-languages"],
+      "website": "https://dart.dev",
+      "icon": "dart.svg",
+      "scripts": ["main\\.dart\\.js", "flutter\\.js"],
+      "html": ["flutter_bootstrap\\.js"]
+    },
+    {
+      "name": "TypeScript",
+      "categories": ["programming-languages"],
+      "website": "https://www.typescriptlang.org",
+      "icon": "typescript.svg",
+      "scripts": ["\\.tsx?(?:\\?|$)"]
+    },
+    {
+      "name": "ColdFusion",
+      "categories": ["programming-languages"],
+      "website": "https://www.adobe.com/products/coldfusion-family.html",
+      "icon": "coldfusion.svg",
+      "cookies": {
+        "CFID": "",
+        "CFTOKEN": ""
+      },
+      "url": ["\\.cfm(?:\\?|$)"]
+    },
+    {
+      "name": "Erlang",
+      "categories": ["programming-languages"],
+      "website": "https://www.erlang.org",
+      "icon": "erlang.svg",
+      "headers": {
+        "server": ["Erlang", "Yaws"]
+      }
+    }
+  ]
+}

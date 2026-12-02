@@ -1,0 +1,173 @@
+{
+  "version": "1.0.0",
+  "category": "advertising",
+  "technologies": [
+    {
+      "name": "Google Ads",
+      "categories": ["advertising"],
+      "website": "https://ads.google.com",
+      "icon": "google-ads.svg",
+      "scripts": ["googleadservices\\.com/pagead/conversion"],
+      "cookies": {
+        "_gcl_au": ""
+      }
+    },
+    {
+      "name": "Meta Pixel",
+      "categories": ["advertising"],
+      "website": "https://www.facebook.com/business/tools/meta-pixel",
+      "icon": "meta-pixel.svg",
+      "scripts": ["connect\\.facebook\\.net/[^\"']+/fbevents\\.js"],
+      "cookies": {
+        "_fbp": ""
+      },
+      "js": {
+        "fbq": ""
+      }
+    },
+    {
+      "name": "TikTok Pixel",
+      "categories": ["advertising"],
+      "website": "https://ads.tiktok.com",
+      "icon": "tiktok-pixel.svg",
+      "scripts": ["analytics\\.tiktok\\.com/i18n/pixel/events\\.js"],
+      "cookies": {
+        "_ttp": ""
+      },
+      "js": {
+        "ttq.track": ""
+      }
+    },
+    {
+      "name": "Google AdSense",
+      "categories": ["advertising"],
+      "website": "https://adsense.google.com",
+      "icon": "adsense.svg",
+      "scripts": ["pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js"],
+      "html": ["class=\"adsbygoogle\""],
+      "js": {
+        "adsbygoogle": ""
+      }
+    },
+    {
+      "name": "LinkedIn Insight Tag",
+      "categories": ["advertising"],
+      "website": "https://business.linkedin.com/marketing-solutions/insight-tag",
+      "icon": "linkedin-ads.svg",
+      "scripts": ["snap\\.licdn\\.com/li\\.lms-analytics/insight\\.min\\.js"],
+      "js": {
+        "_linkedin_data_partner_ids": ""
+      }
+    },
+    {
+      "name": "X Pixel",
+      "categories": ["advertising"],
+      "website": "https://business.x.com",
+      "icon": "x-ads.svg",
+      "scripts": ["static\\.ads-twitter\\.com/uwt\\.js"],
+      "js": {
+        "twq": ""
+      }
+    },
+    {
+      "name": "Pinterest Tag",
+      "categories": ["advertising"],
+      "website": "https://ads.pinterest.com",
+      "icon": "pinterest-ads.svg",
+      "scripts": ["s\\.pinimg\\.com/ct/core\\.js"],
+      "js": {
+        "pintrk": ""
+      }
+    },
+    {
+      "name": "Snapchat Pixel",
+      "categories": ["advertising"],
+      "website": "https://forbusiness.snapchat.com",
+      "icon": "snapchat-ads.svg",
+      "scripts": ["sc-static\\.net/scevent\\.min\\.js"],
+      "js": {
+        "snaptr": ""
+      }
+    },
+    {
+      "name": "Reddit Pixel",
+      "categories": ["advertising"],
+      "website": "https://www.redditforbusiness.com",
+      "icon": "reddit-ads.svg",
+      "scripts": ["redditstatic\\.com/ads/pixel\\.js"],
+      "js": {
+        "rdt": ""
+      }
+    },
+    {
+      "name": "Criteo",
+      "categories": ["advertising"],
+      "website": "https://www.criteo.com",
+      "icon": "criteo.svg",
+      "scripts": ["static\\.criteo\\.net/js/ld/ld\\.js"],
+      "js": {
+        "criteo_q": ""
+      }
+    },
+    {
+      "name": "Taboola",
+      "categories": ["advertising"],
+      "website": "https://www.taboola.com",
+      "icon": "taboola.svg",
+      "scripts": ["cdn\\.taboola\\.com/libtrc/"],
+      "js": {
+        "_tfa": ""
+      }
+    },
+    {
+      "name": "Outbrain",
+      "categories": ["advertising"],
+      "website": "https://www.outbrain.com",
+      "icon": "outbrain.svg",
+      "scripts": ["widgets\\.outbrain\\.com/outbrain\\.js"],
+      "js": {
+        "OBR": ""
+      }
+    },
+    {
+      "name": "Microsoft Advertising",
+      "categories": ["advertising"],
+      "website": "https://ads.microsoft.com",
+      "icon": "bing-ads.svg",
+      "scripts": ["bat\\.bing\\.com/bat\\.js"],
+      "js": {
+        "uetq": ""
+      }
+    },
+    {
+      "name": "Amazon Advertising",
+      "categories": ["advertising"],
+      "website": "https://advertising.amazon.com",
+      "icon": "amazon-ads.svg",
+      "scripts": ["s\\.amazon-adsystem\\.com/"],
+      "js": {
+        "apstag": ""
+      }
+    },
+    {
+      "name": "Google Publisher Tag",
+      "categories": ["advertising"],
+      "website": "https://admanager.google.com",
+      "icon": "gam.svg",
+      "scripts": ["securepubads\\.g\\.doubleclick\\.net/tag/js/gpt\\.js"],
+      "js": {
+        "googletag.pubads": ""
+      }
+    },
+    {
+      "name": "AdRoll",
+      "categories": ["advertising"],
+      "website": "https://www.adroll.com",
+      "icon": "adroll.svg",
+      "scripts": ["s\\.adroll\\.com/j/roundtrip\\.js"],
+      "js": {
+        "adroll_adv_id": ""
+      }
+    }
+  ]
+}

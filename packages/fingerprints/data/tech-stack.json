@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "category": "tech-stack",
+  "technologies": [
+    {
+      "name": "JAMstack",
+      "categories": ["tech-stack"],
+      "website": "https://jamstack.org",
+      "icon": "jamstack.svg",
+      "headers": {
+        "server": ["^(?:Netlify|Vercel|Cloudflare Pages)$"]
+      }
+    },
+    {
+      "name": "LAMP Stack",
+      "categories": ["tech-stack"],
+      "website": "https://en.wikipedia.org/wiki/LAMP_(software_bundle)",
+      "icon": "lamp.svg",
+      "headers": {
+        "server": ["Apache.*\\bPHP\\b"]
+      },
+      "implies": ["Apache HTTP Server", "PHP"]
+    },
+    {
+      "name": "LEMP Stack",
+      "categories": ["tech-stack"],
+      "website": "https://en.wikipedia.org/wiki/LAMP_(software_bundle)#Variants",
+      "icon": "lemp.svg",
+      "headers": {
+        "server": ["nginx.*\\bPHP\\b"]
+      },
+      "implies": ["Nginx", "PHP"]
+    },
+    {
+      "name": "Next.js App Router",
+      "categories": ["tech-stack"],
+      "website": "https://nextjs.org/docs/app",
+      "icon": "nextjs.svg",
+      "html": ["self\\.__next_f\\.push"],
+      "implies": ["Next.js", "React"]
+    },
+    {
+      "name": "Nuxt Universal",
+      "categories": ["tech-stack"],
+      "website": "https://nuxt.com/docs/guide/concepts/rendering",
+      "icon": "nuxt.svg",
+      "html": ["data-ssr=\"true\""],
+      "implies": ["Nuxt", "Vue.js"]
+    },
+    {
+      "name": "WordPress Stack",
+      "categories": ["tech-stack"],
+      "website": "https://wordpress.org",
+      "icon": "wordpress.svg",
+      "html": ["/wp-content/themes/"],
+      "implies": ["WordPress", "PHP"]
+    },
+    {
+      "name": "Shopify Storefront",
+      "categories": ["tech-stack"],
+      "website": "https://shopify.dev/docs/storefronts",
+      "icon": "shopify.svg",
+      "html": ["shopify-section-"],
+      "implies": ["Shopify"]
+    },
+    {
+      "name": "Laravel Stack",
+      "categories": ["tech-stack"],
+      "website": "https://laravel.com/docs",
+      "icon": "laravel.svg",
+      "html": ["data-livewire-id", "wire:id="],
+      "implies": ["Laravel", "PHP"]
+    },
+    {
+      "name": "Vite SPA",
+      "categories": ["tech-stack"],
+      "website": "https://vite.dev",
+      "icon": "vite.svg",
+      "scripts": ["/@vite/client", "/assets/index-[a-zA-Z0-9_-]{8}\\.js"]
+    },
+    {
+      "name": "GraphQL API",
+      "categories": ["tech-stack"],
+      "website": "https://graphql.org",
+      "icon": "graphql.svg",
+      "js": {
+        "__APOLLO_CLIENT__": ""
+      },
+      "html": ["__APOLLO_STATE__"]
+    },
+    {
+      "name": "tRPC Stack",
+      "categories": ["tech-stack"],
+      "website": "https://trpc.io",
+      "icon": "trpc.svg",
+      "html": ["/api/trpc"],
+      "implies": ["TypeScript"]
+    },
+    {
+      "name": "Cloudflare Pages",
+      "categories": ["tech-stack"],
+      "website": "https://pages.cloudflare.com",
+      "icon": "cloudflare.svg",
+      "headers": {
+        "cf-ray": "",
+        "server": ["^cloudflare$"]
+      },
+      "url": ["\\.pages\\.dev$"],
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "GitHub Pages",
+      "categories": ["tech-stack"],
+      "website": "https://pages.github.com",
+      "icon": "github.svg",
+      "headers": {
+        "server": ["^GitHub\\.com$"],
+        "x-github-request-id": ""
+      }
+    },
+    {
+      "name": "AWS Amplify",
+      "categories": ["tech-stack"],
+      "website": "https://aws.amazon.com/amplify/",
+      "icon": "amplify.svg",
+      "url": ["\\.amplifyapp\\.com"]
+    },
+    {
+      "name": "WebAssembly",
+      "categories": ["tech-stack"],
+      "website": "https://webassembly.org",
+      "icon": "wasm.svg",
+      "scripts": ["\\.wasm(?:\\?|$)"]
+    }
+  ]
+}

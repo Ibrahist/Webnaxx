@@ -72,6 +72,19 @@ jobs:
           name: coverage-report
           path: coverage/
 
+  fingerprints:
+    name: Fingerprint Schema & Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm validate:fingerprints
+
   build:
     name: Build (${{ matrix.target }})
     runs-on: ubuntu-latest

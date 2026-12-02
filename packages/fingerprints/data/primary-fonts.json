@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "category": "primary-fonts",
+  "technologies": [
+    {
+      "name": "Google Fonts",
+      "categories": ["primary-fonts"],
+      "website": "https://fonts.google.com",
+      "icon": "google-fonts.svg",
+      "html": ["fonts\\.googleapis\\.com/css", "fonts\\.gstatic\\.com/"],
+      "css": ["fonts\\.gstatic\\.com/"]
+    },
+    {
+      "name": "Adobe Fonts",
+      "categories": ["primary-fonts"],
+      "website": "https://fonts.adobe.com",
+      "icon": "adobe-fonts.svg",
+      "html": ["use\\.typekit\\.net/"],
+      "scripts": ["use\\.typekit\\.net/"],
+      "js": {
+        "Typekit": ""
+      }
+    },
+    {
+      "name": "Bunny Fonts",
+      "categories": ["primary-fonts"],
+      "website": "https://fonts.bunny.net",
+      "icon": "bunny-fonts.svg",
+      "html": ["fonts\\.bunny\\.net/css"],
+      "css": ["fonts\\.bunny\\.net/"]
+    },
+    {
+      "name": "Fontshare",
+      "categories": ["primary-fonts"],
+      "website": "https://www.fontshare.com",
+      "icon": "fontshare.svg",
+      "html": ["api\\.fontshare\\.com/"]
+    },
+    {
+      "name": "Font Awesome",
+      "categories": ["primary-fonts"],
+      "website": "https://fontawesome.com",
+      "icon": "fontawesome.svg",
+      "css": ["fontawesome", "\\.fa-solid\\b", "\\.fa-regular\\b"],
+      "scripts": ["kit\\.fontawesome\\.com/"],
+      "html": ["class=\"[^\"]*\\bfa-(?:solid|brands|regular)\\b"]
+    },
+    {
+      "name": "Material Symbols",
+      "categories": ["primary-fonts"],
+      "website": "https://fonts.google.com/icons",
+      "icon": "material-symbols.svg",
+      "html": ["class=\"[^\"]*material-symbols-", "family=Material\\+(?:Icons|Symbols)"]
+    },
+    {
+      "name": "Bootstrap Icons",
+      "categories": ["primary-fonts"],
+      "website": "https://icons.getbootstrap.com",
+      "icon": "bootstrap-icons.svg",
+      "css": ["bootstrap-icons", "\\.bi::before"]
+    },
+    {
+      "name": "Lucide",
+      "categories": ["primary-fonts"],
+      "website": "https://lucide.dev",
+      "icon": "lucide.svg",
+      "html": ["class=\"[^\"]*\\blucide\\b"],
+      "scripts": ["/lucide(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Heroicons",
+      "categories": ["primary-fonts"],
+      "website": "https://heroicons.com",
+      "icon": "heroicons.svg",
+      "html": ["data-slot=\"icon\""]
+    },
+    {
+      "name": "Phosphor Icons",
+      "categories": ["primary-fonts"],
+      "website": "https://phosphoricons.com",
+      "icon": "phosphor.svg",
+      "css": ["\\bph-bold\\b", "phosphor-icons"],
+      "scripts": ["@phosphor-icons/web"]
+    },
+    {
+      "name": "Feather Icons",
+      "categories": ["primary-fonts"],
+      "website": "https://feathericons.com",
+      "icon": "feather.svg",
+      "js": {
+        "feather.replace": ""
+      },
+      "scripts": ["/feather-icons"]
+    },
+    {
+      "name": "Ionicons",
+      "categories": ["primary-fonts"],
+      "website": "https://ionic.io/ionicons",
+      "icon": "ionicons.svg",
+      "html": ["<ion-icon"],
+      "scripts": ["/ionicons/"]
+    },
+    {
+      "name": "Inter Font",
+      "categories": ["primary-fonts"],
+      "website": "https://rsms.me/inter/",
+      "icon": "inter.svg",
+      "css": ["font-family:\\s*['\"]?Inter\\b", "rsms\\.me/inter/"]
+    },
+    {
+      "name": "JetBrains Mono",
+      "categories": ["primary-fonts"],
+      "website": "https://www.jetbrains.com/lp/mono/",
+      "icon": "jetbrains-mono.svg",
+      "css": ["JetBrains\\s+Mono"]
+    },
+    {
+      "name": "Quicksand Font",
+      "categories": ["primary-fonts"],
+      "website": "https://fonts.google.com/specimen/Quicksand",
+      "icon": "quicksand.svg",
+      "css": ["font-family:\\s*['\"]?Quicksand\\b", "quicksand-latin-"]
+    }
+  ]
+}

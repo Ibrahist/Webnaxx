@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "category": "marketing-automation",
+  "technologies": [
+    {
+      "name": "HubSpot",
+      "categories": ["marketing-automation"],
+      "website": "https://www.hubspot.com",
+      "icon": "hubspot.svg",
+      "scripts": ["js\\.hs-scripts\\.com/", "js\\.hsforms\\.net/"],
+      "cookies": {
+        "__hstc": "",
+        "hubspotutk": ""
+      },
+      "js": {
+        "_hsq": ""
+      }
+    },
+    {
+      "name": "Mailchimp",
+      "categories": ["marketing-automation"],
+      "website": "https://mailchimp.com",
+      "icon": "mailchimp.svg",
+      "scripts": ["chimpstatic\\.com/", "list-manage\\.com/"],
+      "html": ["mc-embedded-subscribe-form"]
+    },
+    {
+      "name": "Klaviyo",
+      "categories": ["marketing-automation"],
+      "website": "https://www.klaviyo.com",
+      "icon": "klaviyo.svg",
+      "scripts": ["static\\.klaviyo\\.com/onsite/js/klaviyo\\.js"],
+      "js": {
+        "klaviyo": ""
+      }
+    },
+    {
+      "name": "Marketo",
+      "categories": ["marketing-automation"],
+      "website": "https://business.adobe.com/products/marketo/adobe-marketo.html",
+      "icon": "marketo.svg",
+      "scripts": ["munchkin\\.marketo\\.net/"],
+      "cookies": {
+        "_mkto_trk": ""
+      },
+      "js": {
+        "Munchkin": ""
+      }
+    },
+    {
+      "name": "ActiveCampaign",
+      "categories": ["marketing-automation"],
+      "website": "https://www.activecampaign.com",
+      "icon": "activecampaign.svg",
+      "scripts": ["diffuser-cdn\\.app-us1\\.com/"],
+      "js": {
+        "vgo": ""
+      }
+    },
+    {
+      "name": "Salesforce Marketing Cloud",
+      "categories": ["marketing-automation"],
+      "website": "https://www.salesforce.com/marketing/",
+      "icon": "salesforce.svg",
+      "scripts": ["collect\\.igodigital\\.com/"],
+      "js": {
+        "_etmc": ""
+      }
+    },
+    {
+      "name": "Pardot",
+      "categories": ["marketing-automation"],
+      "website": "https://www.salesforce.com/products/marketing-cloud/marketing-automation/",
+      "icon": "pardot.svg",
+      "scripts": ["pi\\.pardot\\.com/pd\\.js"],
+      "js": {
+        "piAId": ""
+      }
+    },
+    {
+      "name": "Intercom",
+      "categories": ["marketing-automation"],
+      "website": "https://www.intercom.com",
+      "icon": "intercom.svg",
+      "scripts": ["widget\\.intercom\\.io/widget/"],
+      "js": {
+        "Intercom": ""
+      }
+    },
+    {
+      "name": "Drift",
+      "categories": ["marketing-automation"],
+      "website": "https://www.salesloft.com/platform/drift",
+      "icon": "drift.svg",
+      "scripts": ["js\\.driftt\\.com/include/"],
+      "js": {
+        "drift.load": ""
+      }
+    },
+    {
+      "name": "Crisp",
+      "categories": ["marketing-automation"],
+      "website": "https://crisp.chat",
+      "icon": "crisp.svg",
+      "scripts": ["client\\.crisp\\.chat/l\\.js"],
+      "js": {
+        "$crisp": ""
+      }
+    },
+    {
+      "name": "Zendesk",
+      "categories": ["marketing-automation"],
+      "website": "https://www.zendesk.com",
+      "icon": "zendesk.svg",
+      "scripts": ["static\\.zdassets\\.com/ekr/snippet\\.js"],
+      "js": {
+        "zE": ""
+      }
+    },
+    {
+      "name": "Brevo",
+      "categories": ["marketing-automation"],
+      "website": "https://www.brevo.com",
+      "icon": "brevo.svg",
+      "scripts": ["sibautomation\\.com/sa\\.js", "assets\\.sendinblue\\.com/"],
+      "js": {
+        "sendinblue": ""
+      }
+    },
+    {
+      "name": "ConvertKit",
+      "categories": ["marketing-automation"],
+      "website": "https://kit.com",
+      "icon": "convertkit.svg",
+      "scripts": ["f\\.convertkit\\.com/", "cdn\\.convertkit\\.com/"],
+      "html": ["data-sv-form"]
+    },
+    {
+      "name": "Customer.io",
+      "categories": ["marketing-automation"],
+      "website": "https://customer.io",
+      "icon": "customerio.svg",
+      "scripts": ["assets\\.customer\\.io/assets/track\\.js"],
+      "js": {
+        "_cio": ""
+      }
+    },
+    {
+      "name": "Braze",
+      "categories": ["marketing-automation"],
+      "website": "https://www.braze.com",
+      "icon": "braze.svg",
+      "scripts": ["js\\.appboycdn\\.com/"],
+      "js": {
+        "braze.initialize": "",
+        "appboy": ""
+      }
+    },
+    {
+      "name": "Drip",
+      "categories": ["marketing-automation"],
+      "website": "https://www.drip.com",
+      "icon": "drip.svg",
+      "scripts": ["tag\\.getdrip\\.com/"],
+      "js": {
+        "_dcq": ""
+      }
+    }
+  ]
+}

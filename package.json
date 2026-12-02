@@ -26,6 +26,7 @@
     "check:privacy": "node scripts/check-privacy.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "check:manifest": "node scripts/check-manifest.mjs",
+    "validate:fingerprints": "pnpm --filter @webnaxx/fingerprints validate",
     "ci:local": "node scripts/ci-local.mjs"
   },
   "devDependencies": {

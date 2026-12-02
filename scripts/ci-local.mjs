@@ -9,6 +9,7 @@ const steps = [
   ['lint'],
   ['format:check'],
   ['typecheck'],
+  ['validate:fingerprints'],
   ['test:coverage'],
   [
     '--filter',

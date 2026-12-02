@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "category": "ui-frameworks",
+  "technologies": [
+    {
+      "name": "Tailwind CSS",
+      "categories": ["ui-frameworks"],
+      "website": "https://tailwindcss.com",
+      "icon": "tailwind.svg",
+      "css": ["--tw-border-spacing-x", "--tw-ring-offset-shadow", "/tailwindcss"],
+      "html": ["class=\"[^\"]*(?:flex|grid)\\s+[^\"']*(?:px-|py-|bg-|text-)"]
+    },
+    {
+      "name": "Bootstrap",
+      "categories": ["ui-frameworks"],
+      "website": "https://getbootstrap.com",
+      "icon": "bootstrap.svg",
+      "css": ["--bs-primary", "/bootstrap(?:\\.min)?\\.css"],
+      "scripts": ["/bootstrap(?:\\.bundle)?(?:\\.min)?\\.js"],
+      "js": {
+        "bootstrap.Tooltip.VERSION": "^([\\d.]+)\\;version:\\1"
+      }
+    },
+    {
+      "name": "Material UI",
+      "categories": ["ui-frameworks"],
+      "website": "https://mui.com",
+      "icon": "mui.svg",
+      "html": ["class=\"[^\"]*Mui[A-Z][a-zA-Z]+-root"],
+      "css": ["\\.MuiButton-root", "\\.MuiTypography-root"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Bulma",
+      "categories": ["ui-frameworks"],
+      "website": "https://bulma.io",
+      "icon": "bulma.svg",
+      "css": ["/bulma(?:\\.min)?\\.css", "\\.is-primary\\.button"]
+    },
+    {
+      "name": "Ant Design",
+      "categories": ["ui-frameworks"],
+      "website": "https://ant.design",
+      "icon": "antd.svg",
+      "html": ["class=\"[^\"]*ant-btn"],
+      "css": ["\\.ant-btn", "\\.ant-layout"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Chakra UI",
+      "categories": ["ui-frameworks"],
+      "website": "https://chakra-ui.com",
+      "icon": "chakra.svg",
+      "html": ["class=\"[^\"]*chakra-"],
+      "css": ["--chakra-colors-"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Foundation",
+      "categories": ["ui-frameworks"],
+      "website": "https://get.foundation",
+      "icon": "foundation.svg",
+      "css": ["/foundation(?:\\.min)?\\.css"],
+      "js": {
+        "Foundation.version": "^([\\d.]+)\\;version:\\1"
+      }
+    },
+    {
+      "name": "Semantic UI",
+      "categories": ["ui-frameworks"],
+      "website": "https://semantic-ui.com",
+      "icon": "semanticui.svg",
+      "css": ["/semantic(?:\\.min)?\\.css", "\\.ui\\.primary\\.button"]
+    },
+    {
+      "name": "daisyUI",
+      "categories": ["ui-frameworks"],
+      "website": "https://daisyui.com",
+      "icon": "daisyui.svg",
+      "css": ["data-theme=", "--fallback-p", "/daisyui"],
+      "implies": ["Tailwind CSS"]
+    },
+    {
+      "name": "Vuetify",
+      "categories": ["ui-frameworks"],
+      "website": "https://vuetifyjs.com",
+      "icon": "vuetify.svg",
+      "html": ["class=\"[^\"]*v-application"],
+      "css": ["\\.v-btn\\b", "\\.v-application"],
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "PrimeVue",
+      "categories": ["ui-frameworks"],
+      "website": "https://primevue.org",
+      "icon": "primevue.svg",
+      "css": ["\\.p-button\\b", "--p-primary-"],
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "Shoelace",
+      "categories": ["ui-frameworks"],
+      "website": "https://shoelace.style",
+      "icon": "shoelace.svg",
+      "html": ["<sl-button", "<sl-dialog"],
+      "css": ["--sl-color-primary-"],
+      "scripts": ["/@shoelace-style/shoelace"]
+    },
+    {
+      "name": "Radix UI",
+      "categories": ["ui-frameworks"],
+      "website": "https://www.radix-ui.com",
+      "icon": "radix.svg",
+      "html": ["data-radix-popper-content-wrapper", "id=\"radix-:"],
+      "implies": ["React"]
+    },
+    {
+      "name": "shadcn/ui",
+      "categories": ["ui-frameworks"],
+      "website": "https://ui.shadcn.com",
+      "icon": "shadcn.svg",
+      "css": ["--radius:\\s*0\\.5rem", "--primary:\\s*"],
+      "html": ["data-slot=\"button\""],
+      "implies": ["Tailwind CSS", "Radix UI"]
+    },
+    {
+      "name": "Mantine",
+      "categories": ["ui-frameworks"],
+      "website": "https://mantine.dev",
+      "icon": "mantine.svg",
+      "html": ["data-mantine-color-scheme"],
+      "css": ["\\.mantine-Button-root", "--mantine-color-"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Element Plus",
+      "categories": ["ui-frameworks"],
+      "website": "https://element-plus.org",
+      "icon": "elementplus.svg",
+      "css": ["\\.el-button\\b", "--el-color-primary"],
+      "implies": ["Vue.js"]
+    }
+  ]
+}
