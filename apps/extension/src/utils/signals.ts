@@ -5,6 +5,7 @@ import type { ExtensionSettings, TabNetworkBuffer } from '../types/messages.js'
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
   theme: 'dark',
+  locale: 'en',
   enabledCategories: [...FINGERPRINT_CATEGORIES],
   ignoredHosts: [],
   enableDeepProbes: false,

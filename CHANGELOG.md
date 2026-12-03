@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to **Webnaxx** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-03
+
+### Added
+
+- Cross-browser Manifest V3 extension packages for **Chrome**, **Brave** (Chromium), **Edge**, and **Firefox** (`background.service_worker` on Chromium; `background.scripts` + `browser_specific_settings.gecko` on Firefox).
+- Standalone TypeScript detection engine (`@webnaxx/detector`) supporting HTTP headers, cookies, `<meta>` tags, script/stylesheet/XHR URLs, HTML, CSS rules/variables, DOM selectors, main-world JS globals (`window.postMessage`), regex version extraction, confidence aggregation, `implies`, and `excludes`.
+- Versioned JSON fingerprint database (`@webnaxx/fingerprints`) with **209 technologies** across 13 categories, Draft-07 JSON Schema validation, and a license-gated community importer.
+- Weighted font provenance analyzer (`Google Fonts`, `Adobe Fonts`, `self-hosted`, `system`) and CIELAB ($\Delta E_{76}$) primary color clustering with click-to-copy HEX swatches.
+- Background `webRequest` observer, on-demand `activeTab` script injection, SPA route-change detection, toolbar badge counter, and opt-in rate-limited same-origin probes (`/robots.txt`, `/wp-json`).
+- Nuxt 3 + Vue 3 + Pinia + Tailwind CSS UI featuring bundled Quicksand WOFF2 fonts (SIL OFL 1.1), WCAG AA dark/light themes, custom SVG brand icon (`16`, `32`, `48`, `128` px PNGs + SVG favicon), interactive `/about` tool overview, and `/options` settings.
+- Automated CI and release workflows enforcing ESLint, Prettier, `vue-tsc`, Vitest coverage, fingerprint validation, `web-ext lint`, bundle budgets, and zero-network privacy checks.
+
+[0.1.0]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.0

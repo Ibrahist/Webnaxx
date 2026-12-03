@@ -2,9 +2,11 @@
 import type { CategoryId, ScanResult, ScanSignals, TechnologyFingerprint } from '@webnaxx/detector'
 
 export type ThemeMode = 'dark' | 'light'
+export type LocaleCode = 'en' | 'sw'
 
 export interface ExtensionSettings {
   theme: ThemeMode
+  locale: LocaleCode
   enabledCategories: CategoryId[]
   ignoredHosts: string[]
   enableDeepProbes: boolean

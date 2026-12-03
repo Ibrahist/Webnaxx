@@ -38,6 +38,11 @@ function checkChromiumManifest(target) {
   if (inlineScripts.length > 0) {
     throw new Error(`${target}: index.html contains ${inlineScripts.length} inline script(s)`)
   }
+  if (html.includes('@vite/client') || html.includes('node_modules')) {
+    throw new Error(
+      `${target}: index.html contains dev-server references (@vite/client or node_modules)`,
+    )
+  }
 
   console.log(`[${target}] Manifest V3 permission & CSP check passed.`)
 }

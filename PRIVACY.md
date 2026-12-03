@@ -13,7 +13,7 @@ Webnaxx is built with a strict **zero-network, local-only** privacy architecture
 Webnaxx uses `browser.storage.local` strictly on your device to remember preferences such as:
 
 - Selected UI theme (`dark` or `light`)
-- Per-site ignore rules, category toggles, and opt-in deep probe settings (added in later phases)
+- Per-site ignore rules, category toggles, and opt-in deep probe settings
 
 ## Permissions Explained
 

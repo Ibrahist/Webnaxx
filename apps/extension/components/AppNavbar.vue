@@ -42,7 +42,7 @@
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
-          class="px-2.5 py-1.5 rounded-wnx transition-colors"
+          class="px-2 py-1.5 rounded-wnx transition-colors"
           :class="
             route.path === item.to
               ? 'bg-wnx-primary text-white font-bold'
@@ -50,16 +50,27 @@
           "
           :aria-current="route.path === item.to ? 'page' : undefined"
         >
-          {{ item.label }}
+          {{ t(item.key) }}
         </NuxtLink>
 
         <button
           type="button"
-          class="px-2.5 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors"
+          class="px-2 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors font-mono-version uppercase"
+          :aria-label="
+            store.locale === 'en' ? 'Switch language to Swahili' : 'Switch language to English'
+          "
+          @click="store.setLocale(store.locale === 'en' ? 'sw' : 'en')"
+        >
+          {{ store.locale }}
+        </button>
+
+        <button
+          type="button"
+          class="px-2 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors"
           :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
           @click="store.toggleTheme()"
         >
-          {{ store.theme === 'dark' ? 'Light' : 'Dark' }}
+          {{ store.theme === 'dark' ? t('nav.light') : t('nav.dark') }}
         </button>
       </nav>
     </div>
@@ -70,6 +81,7 @@
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
+import { useI18n } from '~/composables/useI18n'
 import { useExtensionStore } from '~/stores/extension'
 
 withDefaults(
@@ -83,10 +95,11 @@ withDefaults(
 
 const route = useRoute()
 const store = useExtensionStore()
+const { t } = useI18n()
 
 const navItems = [
-  { to: '/', label: 'Popup' },
-  { to: '/about', label: 'About' },
-  { to: '/options', label: 'Options' },
+  { to: '/', key: 'nav.popup' },
+  { to: '/about', key: 'nav.about' },
+  { to: '/options', key: 'nav.options' },
 ]
 </script>

@@ -1,169 +1,309 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div class="min-w-[380px] min-h-[460px] flex flex-col">
+  <div class="min-w-[380px] min-h-[520px] flex flex-col">
     <AppNavbar compact />
-    <main class="w-full max-w-[440px] mx-auto p-4 flex flex-col gap-3.5 flex-1">
+
+    <main class="w-full max-w-[460px] mx-auto p-4 flex flex-col gap-3 flex-1">
+      <!-- Web Preview Banner -->
       <div
         v-if="store.activeTab.tabId === null"
         class="rounded-wnx-lg bg-wnx-surface border border-wnx-border px-3 py-2 flex items-center justify-between gap-2"
       >
-        <span class="text-xs text-wnx-muted">Viewing popup in web preview</span>
-        <NuxtLink
-          to="/about"
-          class="px-2.5 py-1 rounded-wnx text-xs font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black shrink-0"
-        >
-          Full Tool Details
-        </NuxtLink>
+        <span class="text-xs text-wnx-muted">{{ t('popup.webPreviewBanner') }}</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            v-if="!store.scanResult"
+            type="button"
+            class="px-2.5 py-1 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white"
+            @click="store.loadDemoScan()"
+          >
+            {{ t('popup.loadDemo') }}
+          </button>
+          <NuxtLink
+            to="/about"
+            class="px-2.5 py-1 rounded-wnx text-xs font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black"
+          >
+            {{ t('popup.fullDetails') }}
+          </NuxtLink>
+        </div>
       </div>
 
-      <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 shadow-wnx-sm">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="text-xs font-bold uppercase tracking-wider text-wnx-muted">
-            Active Tab
+      <!-- Active Tab Card -->
+      <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-wnx-muted">
+            {{ t('popup.activeTab') }}
           </span>
-          <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-wnx-accent text-wnx-black">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black">
             {{
               store.scanResult
-                ? `${store.scanResult.technologies.length} Detected`
+                ? t('popup.detectedCount', { count: store.scanResult.technologies.length })
                 : store.pingOk
-                  ? 'Worker Online'
-                  : 'Local Preview'
+                  ? t('popup.workerOnline')
+                  : t('popup.localPreview')
             }}
           </span>
         </div>
 
-        <p class="text-sm font-semibold truncate" :title="store.activeTab.title">
-          {{ store.activeTab.title || 'Loading tab...' }}
+        <p class="text-sm font-bold truncate" :title="store.activeTab.title">
+          {{ store.scanResult?.title || store.activeTab.title || 'Loading...' }}
         </p>
-        <p class="text-xs text-wnx-muted truncate mt-0.5 font-mono-version">
-          {{ store.activeTab.url || 'No active URL' }}
+        <p class="text-[11px] text-wnx-muted truncate mt-0.5 font-mono-version">
+          {{ store.scanResult?.url || store.activeTab.url || '—' }}
         </p>
-        <p class="text-xs mt-1.5 text-wnx-text">
-          {{ store.scanning ? 'Scanning page signals...' : store.activeTab.message }}
+        <p aria-live="polite" class="text-xs mt-1 text-wnx-text">
+          {{ store.scanning ? t('popup.scanning') : store.activeTab.message }}
         </p>
+      </section>
+
+      <!-- Search + Export Controls -->
+      <section v-if="store.scanResult" class="flex flex-col gap-2">
+        <div class="flex items-center gap-1.5">
+          <label for="wnx-search" class="sr-only">{{ t('popup.searchPlaceholder') }}</label>
+          <input
+            id="wnx-search"
+            ref="searchInput"
+            v-model="searchQuery"
+            type="search"
+            :placeholder="t('popup.searchPlaceholder')"
+            class="flex-1 px-3 py-1.5 rounded-wnx text-xs bg-wnx-surface border border-wnx-border text-wnx-text placeholder:text-wnx-muted"
+          />
+          <button
+            v-if="searchQuery"
+            type="button"
+            class="px-2.5 py-1.5 rounded-wnx text-xs font-semibold bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated"
+            @click="searchQuery = ''"
+          >
+            {{ t('popup.clearSearch') }}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1">
+            <span class="text-[11px] font-semibold text-wnx-muted mr-1">
+              {{ t('popup.exportLabel') }}:
+            </span>
+            <button
+              type="button"
+              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
+              @click="downloadExport('json')"
+            >
+              JSON
+            </button>
+            <button
+              type="button"
+              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
+              @click="downloadExport('csv')"
+            >
+              CSV
+            </button>
+            <button
+              type="button"
+              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
+              @click="downloadExport('md')"
+            >
+              MD
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="px-2.5 py-1 rounded-wnx text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black transition-colors"
+            @click="copySummary()"
+          >
+            {{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}
+          </button>
+        </div>
+      </section>
+
+      <!-- Category-Grouped Cards -->
+      <section
+        v-if="store.scanResult"
+        class="flex flex-col gap-2.5 max-h-[340px] overflow-y-auto pr-0.5"
+        aria-label="Detected technologies by category"
+      >
+        <p
+          v-if="visibleCategories.length === 0"
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 text-xs text-wnx-muted"
+        >
+          {{ t('popup.noResults', { query: searchQuery }) }}
+        </p>
+
+        <article
+          v-for="cat in visibleCategories"
+          :key="cat.id"
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border overflow-hidden shadow-wnx-sm"
+        >
+          <button
+            type="button"
+            class="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-wnx-elevated transition-colors"
+            :aria-expanded="!collapsed.has(cat.id)"
+            @click="toggleCategory(cat.id)"
+          >
+            <span class="text-xs font-bold">{{ t(`categories.${cat.id}`) }}</span>
+            <span
+              class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white font-mono-version"
+            >
+              {{ cat.count }}
+            </span>
+          </button>
+
+          <div v-show="!collapsed.has(cat.id)" class="px-3 pb-3 pt-1 flex flex-col gap-2">
+            <!-- Special Font Provenance List inside primary-fonts -->
+            <ul v-if="cat.id === 'primary-fonts' && filteredFonts.length > 0" class="space-y-1.5">
+              <li
+                v-for="font in filteredFonts"
+                :key="font.family"
+                class="flex items-center justify-between gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
+              >
+                <div class="min-w-0">
+                  <p class="text-xs font-bold truncate">{{ font.family }}</p>
+                  <p class="text-[11px] text-wnx-muted font-mono-version truncate">
+                    {{ font.weights.join(', ') }} · {{ font.usagePercent }}%
+                  </p>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black shrink-0"
+                >
+                  {{ t(`fonts.${font.source}`) }}
+                </span>
+              </li>
+            </ul>
+
+            <!-- Special CIELAB Color Swatches inside primary-colors -->
+            <div
+              v-if="cat.id === 'primary-colors' && filteredColors.length > 0"
+              class="space-y-1.5"
+            >
+              <div class="flex items-center justify-between">
+                <button
+                  type="button"
+                  class="text-[11px] font-semibold text-wnx-link hover:underline font-mono-version"
+                  @click="cycleColorFormat()"
+                >
+                  {{ t('popup.colorFormatToggle', { format: colorFormat.toUpperCase() }) }}
+                </button>
+                <span
+                  v-if="copiedColorValue"
+                  aria-live="polite"
+                  class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-wnx-accent text-wnx-black"
+                >
+                  {{ t('popup.copiedColor', { value: copiedColorValue }) }}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  v-for="color in filteredColors"
+                  :key="color.hex"
+                  type="button"
+                  class="flex items-center gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2 py-1.5 text-left hover:border-wnx-link transition-colors"
+                  :title="`${color.hex} | ${color.rgb} | ${color.hsl}`"
+                  @click="copyColor(color[colorFormat])"
+                >
+                  <span
+                    class="w-5 h-5 rounded-md border border-wnx-border shrink-0"
+                    :style="{ backgroundColor: color.hex }"
+                  />
+                  <span class="min-w-0">
+                    <span class="block text-[11px] font-mono-version font-bold truncate">
+                      {{ color[colorFormat] }}
+                    </span>
+                    <span class="block text-[10px] text-wnx-muted truncate">
+                      {{ t(`colors.${color.role}`) }} · {{ color.percentage }}%
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Technology Items -->
+            <ul v-if="cat.items.length > 0" class="space-y-1.5">
+              <li
+                v-for="tech in cat.items"
+                :key="`${cat.id}-${tech.id}`"
+                class="rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-2 flex flex-col gap-1.5"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <TechIconBadge :name="tech.name" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <a
+                          v-if="sanitizeWebsiteUrl(tech.website)"
+                          :href="sanitizeWebsiteUrl(tech.website)"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-bold text-wnx-link hover:underline truncate"
+                          :aria-label="t('popup.visitWebsite', { name: tech.name })"
+                        >
+                          {{ tech.name }}
+                        </a>
+                        <span v-else class="text-xs font-bold truncate">{{ tech.name }}</span>
+
+                        <span
+                          v-if="tech.version"
+                          class="px-1.5 py-0.5 rounded bg-wnx-surface border border-wnx-border text-[10px] font-mono-version font-semibold shrink-0"
+                        >
+                          v{{ tech.version }}
+                        </span>
+                      </div>
+                      <p
+                        v-if="tech.impliedBy && tech.impliedBy.length > 0"
+                        class="text-[10px] text-wnx-muted truncate"
+                      >
+                        {{ t('popup.impliedBy', { source: tech.impliedBy.join(', ') }) }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-wnx-accent text-wnx-black shrink-0 font-mono-version"
+                    :title="t('popup.confidence', { score: tech.confidence })"
+                  >
+                    {{ tech.confidence }}%
+                  </span>
+                </div>
+
+                <!-- Confidence progress indicator -->
+                <div
+                  class="w-full h-1 rounded-full bg-wnx-surface overflow-hidden"
+                  role="progressbar"
+                  :aria-valuenow="tech.confidence"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  :aria-label="t('popup.confidence', { score: tech.confidence })"
+                >
+                  <div
+                    class="h-full rounded-full transition-all"
+                    :class="tech.confidence >= 80 ? 'bg-wnx-accent' : 'bg-wnx-primary'"
+                    :style="{ width: `${tech.confidence}%` }"
+                  />
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
       </section>
 
       <section
-        class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3.5 flex-1 flex flex-col gap-2 max-h-[250px] overflow-y-auto"
+        v-else
+        class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-4 flex-1 flex items-center justify-center text-center"
       >
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold">Detected Stack</h2>
-          <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-wnx-primary text-white">
-            Local MV3
-          </span>
-        </div>
-
-        <ul v-if="store.scanResult && store.scanResult.technologies.length > 0" class="space-y-1.5">
-          <li
-            v-for="tech in store.scanResult.technologies"
-            :key="tech.id"
-            class="flex items-center justify-between rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
-          >
-            <div class="min-w-0">
-              <p class="text-xs font-bold truncate">{{ tech.name }}</p>
-              <p class="text-[11px] text-wnx-muted truncate">
-                {{ tech.categories.join(', ') }}
-              </p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span
-                v-if="tech.version"
-                class="text-[11px] font-mono-version text-wnx-link font-semibold"
-              >
-                {{ tech.version }}
-              </span>
-              <span
-                class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-wnx-accent text-wnx-black"
-              >
-                {{ tech.confidence }}%
-              </span>
-            </div>
-          </li>
-        </ul>
-
-        <p v-else class="text-xs text-wnx-muted leading-relaxed">
-          Click Re-scan on an HTTP/HTTPS tab to inspect DOM selectors, main-world JS globals,
-          stylesheets, cookies, and response headers locally.
+        <p class="text-xs text-wnx-muted leading-relaxed">
+          {{ t('popup.emptyHint') }}
         </p>
-
-        <div
-          v-if="store.scanResult && store.scanResult.fonts.length > 0"
-          class="pt-2 border-t border-wnx-border"
-        >
-          <h3 class="text-xs font-bold uppercase tracking-wider text-wnx-muted mb-1.5">
-            Primary Fonts
-          </h3>
-          <ul class="space-y-1">
-            <li
-              v-for="font in store.scanResult.fonts"
-              :key="font.family"
-              class="flex items-center justify-between rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
-            >
-              <div class="min-w-0">
-                <p class="text-xs font-bold truncate">{{ font.family }}</p>
-                <p class="text-[11px] text-wnx-muted font-mono-version truncate">
-                  {{ font.weights.join(', ') }}
-                </p>
-              </div>
-              <span
-                class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-wnx-surface border border-wnx-border shrink-0"
-              >
-                {{ font.source }}
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div
-          v-if="store.scanResult && store.scanResult.colors.length > 0"
-          class="pt-2 border-t border-wnx-border"
-        >
-          <div class="flex items-center justify-between mb-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-wnx-muted">
-              Primary Colors
-            </h3>
-            <span
-              v-if="copiedHex"
-              class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-wnx-accent text-wnx-black"
-            >
-              Copied {{ copiedHex }}
-            </span>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button
-              v-for="color in store.scanResult.colors"
-              :key="color.hex"
-              type="button"
-              class="flex items-center gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2 py-1.5 text-left hover:border-wnx-link transition-colors"
-              :title="`Copy ${color.hex} (${color.rgb} / ${color.hsl})`"
-              @click="copyColor(color.hex)"
-            >
-              <span
-                class="w-5 h-5 rounded-md border border-wnx-border shrink-0"
-                :style="{ backgroundColor: color.hex }"
-              />
-              <span class="min-w-0">
-                <span class="block text-[11px] font-mono-version font-bold truncate">
-                  {{ color.hex }}
-                </span>
-                <span class="block text-[10px] text-wnx-muted capitalize truncate">
-                  {{ color.role }} · {{ color.percentage }}%
-                </span>
-              </span>
-            </button>
-          </div>
-        </div>
       </section>
 
       <footer class="flex items-center justify-between pt-1">
-        <span class="text-xs text-wnx-muted">Zero-network privacy mode</span>
+        <span class="text-[11px] text-wnx-muted">{{ t('popup.zeroPrivacy') }}</span>
         <button
           type="button"
           :disabled="store.scanning || store.activeTab.status === 'unsupported'"
           class="px-3.5 py-2 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors"
           @click="store.scanActiveTab(true)"
         >
-          {{ store.scanning ? 'Scanning...' : 'Re-scan' }}
+          {{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}
         </button>
       </footer>
     </main>
@@ -171,21 +311,182 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import type { DetectedTechnology } from '@webnaxx/detector'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+import {
+  formatAsCsv,
+  formatAsJson,
+  formatAsMarkdown,
+  formatShareableSummary,
+  sanitizeWebsiteUrl,
+} from '~/src/utils/export'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()
-const copiedHex = ref('')
+const { t } = useI18n()
 
-async function copyColor(hex: string) {
-  try {
-    await navigator.clipboard.writeText(hex)
-    copiedHex.value = hex
-    window.setTimeout(() => {
-      if (copiedHex.value === hex) copiedHex.value = ''
-    }, 1500)
-  } catch {
-    copiedHex.value = hex
+const searchQuery = ref('')
+const searchInput = ref<HTMLInputElement | null>(null)
+const collapsed = ref(new Set<CategoryId>())
+const colorFormat = ref<'hex' | 'rgb' | 'hsl'>('hex')
+const copiedColorValue = ref('')
+const summaryCopied = ref(false)
+
+function onKeyDown(e: KeyboardEvent) {
+  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+    e.preventDefault()
+    searchInput.value?.focus()
   }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeyDown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
+
+function toggleCategory(id: CategoryId) {
+  const next = new Set(collapsed.value)
+  if (next.has(id)) next.delete(id)
+  else next.add(id)
+  collapsed.value = next
+}
+
+function cycleColorFormat() {
+  const order: Array<'hex' | 'rgb' | 'hsl'> = ['hex', 'rgb', 'hsl']
+  const idx = order.indexOf(colorFormat.value)
+  colorFormat.value = order[(idx + 1) % order.length] ?? 'hex'
+}
+
+const normalizedQuery = computed(() => searchQuery.value.trim().toLowerCase())
+
+const filteredFonts = computed(() => {
+  const fonts = store.scanResult?.fonts ?? []
+  const q = normalizedQuery.value
+  if (!q) return fonts
+  return fonts.filter(
+    (f) => f.family.toLowerCase().includes(q) || f.source.toLowerCase().includes(q),
+  )
+})
+
+const filteredColors = computed(() => {
+  const colors = store.scanResult?.colors ?? []
+  const q = normalizedQuery.value
+  if (!q) return colors
+  return colors.filter(
+    (c) =>
+      c.hex.toLowerCase().includes(q) ||
+      c.rgb.toLowerCase().includes(q) ||
+      c.role.toLowerCase().includes(q),
+  )
+})
+
+const visibleCategories = computed(() => {
+  const res = store.scanResult
+  if (!res) return []
+  const q = normalizedQuery.value
+  const enabled = new Set(store.settings.enabledCategories)
+
+  const cards: Array<{ id: CategoryId; items: DetectedTechnology[]; count: number }> = []
+
+  for (const catId of FINGERPRINT_CATEGORIES) {
+    if (!enabled.has(catId)) continue
+
+    let items = res.grouped[catId] ?? []
+    // Synthesize overall tech-stack summary from top primary technologies if no explicit meta-stack matched
+    if (catId === 'tech-stack' && items.length === 0) {
+      const summaryPool = res.technologies.filter((tech) =>
+        tech.categories.some((c) =>
+          [
+            'javascript-frameworks',
+            'cms',
+            'programming-languages',
+            'ui-frameworks',
+            'cdn',
+          ].includes(c),
+        ),
+      )
+      items = summaryPool.slice(0, 5)
+    }
+
+    if (q) {
+      items = items.filter(
+        (item) =>
+          item.name.toLowerCase().includes(q) ||
+          (item.version?.toLowerCase().includes(q) ?? false) ||
+          catId.toLowerCase().includes(q),
+      )
+    }
+
+    let extraCount = 0
+    if (catId === 'primary-fonts') extraCount = filteredFonts.value.length
+    if (catId === 'primary-colors') extraCount = filteredColors.value.length
+
+    const count = items.length + extraCount
+    if (count > 0) {
+      cards.push({ id: catId, items, count })
+    }
+  }
+
+  return cards
+})
+
+async function copyColor(value: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+  } catch {
+    // Fallback silent in non-HTTPS contexts
+  }
+  copiedColorValue.value = value
+  window.setTimeout(() => {
+    if (copiedColorValue.value === value) copiedColorValue.value = ''
+  }, 1500)
+}
+
+async function copySummary() {
+  if (!store.scanResult) return
+  try {
+    await navigator.clipboard.writeText(formatShareableSummary(store.scanResult))
+  } catch {
+    // Ignore clipboard failure
+  }
+  summaryCopied.value = true
+  window.setTimeout(() => {
+    summaryCopied.value = false
+  }, 1500)
+}
+
+function downloadExport(format: 'json' | 'csv' | 'md') {
+  if (!store.scanResult) return
+  const host = (() => {
+    try {
+      return new URL(store.scanResult.url).hostname.replace(/[^a-z0-9.-]/gi, '_')
+    } catch {
+      return 'scan'
+    }
+  })()
+
+  const content =
+    format === 'json'
+      ? formatAsJson(store.scanResult)
+      : format === 'csv'
+        ? formatAsCsv(store.scanResult)
+        : formatAsMarkdown(store.scanResult)
+
+  const mime =
+    format === 'json'
+      ? 'application/json;charset=utf-8'
+      : format === 'csv'
+        ? 'text/csv;charset=utf-8'
+        : 'text/markdown;charset=utf-8'
+
+  const blob = new Blob([content], { type: mime })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `webnaxx-${host}.${format}`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
 }
 </script>

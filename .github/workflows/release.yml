@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: MIT
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Build, Verify & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Verify tag matches package versions
+        shell: bash
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          ROOT_VERSION=$(node -p "require('./package.json').version")
+          EXT_VERSION=$(node -p "require('./apps/extension/package.json').version")
+          if [ "$TAG_VERSION" != "$ROOT_VERSION" ] || [ "$TAG_VERSION" != "$EXT_VERSION" ]; then
+            echo "Tag $TAG_VERSION does not match package.json ($ROOT_VERSION) / extension ($EXT_VERSION)"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run quality & unit checks
+        run: |
+          pnpm lint
+          pnpm format:check
+          pnpm typecheck
+          pnpm validate:fingerprints
+          pnpm test:coverage
+
+      - name: Build and zip all browser targets
+        run: |
+          pnpm --filter @webnaxx/extension exec node scripts/build-extension.mjs --all --zip
+          pnpm check:manifest
+          pnpm check:budget
+          pnpm check:privacy
+
+      - name: Verify manifest versions match tag
+        shell: bash
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          for target in chrome firefox edge; do
+            MANIFEST_VER=$(node -p "require('./dist/$target/manifest.json').version")
+            if [ "$MANIFEST_VER" != "$TAG_VERSION" ]; then
+              echo "$target manifest version $MANIFEST_VER != $TAG_VERSION"
+              exit 1
+            fi
+          done
+
+      - name: Package source archive & SHA-256 checksums
+        shell: bash
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          git archive --format=zip --output="dist/zips/webnaxx-source-v${TAG_VERSION}.zip" HEAD
+          (cd dist/zips && sha256sum *.zip > SHA256SUMS.txt)
+          cat dist/zips/SHA256SUMS.txt
+
+      - name: Extract changelog notes
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ver = (process.env.TAG_VERSION || "").replace(/^v/, "");
+            const md = fs.readFileSync("CHANGELOG.md", "utf8");
+            const escaped = ver.replace(/\./g, "\\.");
+            const re = new RegExp(`## \\[${escaped}\\][^\\n]*\\n([\\s\\S]*?)(?=\\n## \\[|\\n\\[${escaped}\\]:|$)`);
+            const match = md.match(re);
+            const notes = match ? match[1].trim() : `Release v${ver}`;
+            fs.writeFileSync("release-notes.md", notes + "\n");
+          '
+        env:
+          TAG_VERSION: ${{ github.ref_name }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release-notes.md
+          files: |
+            dist/zips/*.zip
+            dist/zips/SHA256SUMS.txt
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/zips/*.zip

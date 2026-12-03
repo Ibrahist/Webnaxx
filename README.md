@@ -1,8 +1,7 @@
 # Webnaxx
 
-[![CI](https://img.shields.io/github/actions/workflow/status/webnaxx/webnaxx/ci.yml?label=CI)](.github/workflows/ci.yml)
-[![E2E](https://img.shields.io/badge/E2E-Phase%206-lightgrey)](#roadmap)
-[![CodeQL](https://img.shields.io/badge/CodeQL-Phase%206-lightgrey)](#roadmap)
+[![CI](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ibrahist/Webnaxx?label=Release&color=2563EB)](https://github.com/Ibrahist/Webnaxx/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FACC15.svg)](LICENSE)
 
 > **Free & open-source cross-browser website technology detector.**  
@@ -12,10 +11,202 @@
 
 ## Features
 
-- **13 Detection Categories** _(Phases 2–4)_: Tech stack summary, primary fonts, primary colors, UI frameworks, analytics, CMS, CDN, marketing automation, advertising, JS frameworks, JS libraries, programming languages, and miscellaneous infrastructure.
-- **Cross-Browser MV3**: Single codebase building for **Chrome**, **Brave** (via Chromium build), **Edge**, and **Firefox**.
-- **Privacy-First**: Bundled Quicksand WOFF2 fonts (SIL OFL 1.1), zero external requests, strict MV3 CSP (`script-src 'self'`).
-- **Accessible Brand Design**: High-contrast dark (default) and light themes using `#0A0A0A` black, `#2563EB` / `#60A5FA` blue, and `#FACC15` yellow ([`docs/DESIGN.md`](docs/DESIGN.md)).
+- **13 Detection Categories (209 Built-in Signatures):**
+  1. Tech stack summary
+  2. Primary fonts (family, weights, and source: Google Fonts, Adobe Fonts, self-hosted, system)
+  3. Primary colors (CIELAB-clustered palette in HEX/RGB/HSL with suggested role and click-to-copy)
+  4. UI frameworks (Tailwind CSS, Bootstrap, Material UI, Bulma, Ant Design, Chakra UI, etc.)
+  5. Analytics (Google Analytics, GTM, Plausible, Matomo, Hotjar, Mixpanel, PostHog, etc.)
+  6. CMS (WordPress, Shopify, Drupal, Wix, Webflow, Ghost, WooCommerce, etc.)
+  7. CDN (Cloudflare, Fastly, CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.)
+  8. Marketing automation (HubSpot, Mailchimp, Klaviyo, Marketo, Intercom, etc.)
+  9. Advertising (Google Ads, Meta Pixel, TikTok Pixel, AdSense, LinkedIn Insight, etc.)
+  10. JavaScript frameworks (React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, etc.)
+  11. JavaScript libraries (jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, etc.)
+  12. Programming languages (PHP, Python, Ruby, Java, .NET, Node.js, Go, Rust, etc.)
+  13. Miscellaneous (Nginx, Apache, Laravel, Express, Stripe, PWA, HTTP/3, HSTS, CSP, etc.)
+- **Multi-Signal Engine:** Analyzes HTTP response headers, cookies, `<meta>` tags, loaded script/stylesheet/XHR URLs, HTML, CSS variables, DOM selectors, and main-world JavaScript globals (`window.postMessage`) with transitive `implies` and `excludes` rules.
+- **Cross-Browser MV3:** Single codebase building for **Google Chrome**, **Brave**, **Microsoft Edge**, and **Mozilla Firefox**.
+- **Privacy-First:** Bundled Quicksand WOFF2 fonts (SIL OFL 1.1), zero telemetry, zero remote assets, and strict MV3 CSP (`script-src 'self'`).
+- **Accessible Brand Design:** High-contrast dark (default) and light themes using `#0A0A0A` black, `#2563EB` / `#60A5FA` blue, and `#FACC15` yellow ([`docs/DESIGN.md`](docs/DESIGN.md)).
+
+---
+
+## Install in All Browsers
+
+You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest for testing) or by **building from source**.
+
+### Option A: Install from GitHub Releases (Recommended for Testing)
+
+1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
+2. Download the archive for your browser:
+   - **Chrome / Brave:** `webnaxx-chrome-v0.1.0.zip`
+   - **Microsoft Edge:** `webnaxx-edge-v0.1.0.zip`
+   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.0.zip`
+3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
+4. Load the extracted folder using the browser-specific steps below.
+
+---
+
+### Option B: Build from Source
+
+Prerequisites: **Node.js >= 22** and **pnpm >= 10**.
+
+```bash
+git clone https://github.com/Ibrahist/Webnaxx.git
+cd Webnaxx
+pnpm install
+pnpm build:all
+```
+
+This generates unpacked extension folders under `dist/`:
+
+- `dist/chrome` (for Google Chrome & Brave)
+- `dist/edge` (for Microsoft Edge)
+- `dist/firefox` (for Mozilla Firefox)
+
+---
+
+### Browser-by-Browser Loading Guide
+
+#### 1. Google Chrome
+
+1. Open `chrome://extensions` in the address bar.
+2. Toggle **Developer mode** ON (top-right corner).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome` if built from source).
+5. Pin **Webnaxx** from the Extensions toolbar puzzle icon, visit any website (`https://...`), and click the Webnaxx icon to scan.
+
+#### 2. Brave Browser
+
+Brave uses the Chromium extension engine and runs the Chrome build natively.
+
+1. Open `brave://extensions` in the address bar.
+2. Toggle **Developer mode** ON (top-right corner).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome`).
+5. Click the puzzle icon in Brave's toolbar to pin **Webnaxx**, open any webpage, and click the icon to inspect its stack, fonts, and colors.
+
+#### 3. Microsoft Edge
+
+1. Open `edge://extensions` in the address bar.
+2. Toggle **Developer mode** ON (left sidebar or top toggle).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-edge` folder (or `dist/edge`).
+5. Pin **Webnaxx** to the Edge toolbar and click it on any HTTP/HTTPS page to run a local scan.
+
+#### 4. Mozilla Firefox
+
+1. Open `about:debugging#/runtime/this-firefox` in the address bar.
+2. Click **Load Temporary Add-on...**.
+3. Open the extracted `webnaxx-firefox` folder (or `dist/firefox`) and select **`manifest.json`**.
+4. Click the puzzle/extensions icon in Firefox's toolbar, open **Webnaxx**, and test on any HTTP/HTTPS website.
+   > **Note:** Temporary add-ons remain active until Firefox restarts. For persistent installation across restarts, use a signed `.xpi` from Firefox Add-ons (AMO) or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
+
+---
+
+### Verify Installation
+
+1. Visit any public HTTP/HTTPS site (for example, `https://nuxt.com`, `https://wordpress.org`, or `https://tailwindcss.com`).
+2. Click the **Webnaxx** toolbar icon and click **Re-scan** if needed.
+3. Confirm that:
+   - The toolbar badge updates with the yellow/black count of detected technologies.
+   - Detected technologies show confidence scores (`0–100%`) and versions where available.
+   - **Primary Fonts** and **Primary Colors** swatches populate (click any swatch to copy its HEX value).
+   - Switching **Light / Dark** in the navbar updates the theme immediately.
+
+> **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
+
+---
+
+---
+
+## Install in All Browsers
+
+You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest for testing) or by **building from source**.
+
+### Option A: Install from GitHub Releases (Recommended for Testing)
+
+1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
+2. Download the archive for your browser:
+   - **Chrome / Brave:** `webnaxx-chrome-v0.1.0.zip`
+   - **Microsoft Edge:** `webnaxx-edge-v0.1.0.zip`
+   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.0.zip`
+3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
+4. Load the extracted folder using the browser-specific steps below.
+
+---
+
+### Option B: Build from Source
+
+Prerequisites: **Node.js >= 22** and **pnpm >= 10**.
+
+```bash
+git clone https://github.com/Ibrahist/Webnaxx.git
+cd Webnaxx
+pnpm install
+pnpm build:all
+```
+
+This generates unpacked extension folders under `dist/`:
+
+- `dist/chrome` (for Google Chrome & Brave)
+- `dist/edge` (for Microsoft Edge)
+- `dist/firefox` (for Mozilla Firefox)
+
+---
+
+### Browser-by-Browser Loading Guide
+
+#### 1. Google Chrome
+
+1. Open `chrome://extensions` in the address bar.
+2. Toggle **Developer mode** ON (top-right corner).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome` if built from source).
+5. Pin **Webnaxx** from the Extensions toolbar puzzle icon, visit any website (`https://...`), and click the Webnaxx icon to scan.
+
+#### 2. Brave Browser
+
+Brave uses the Chromium extension engine and runs the Chrome build natively.
+
+1. Open `brave://extensions` in the address bar.
+2. Toggle **Developer mode** ON (top-right corner).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome`).
+5. Click the puzzle icon in Brave's toolbar to pin **Webnaxx**, open any webpage, and click the icon to inspect its stack, fonts, and colors.
+
+#### 3. Microsoft Edge
+
+1. Open `edge://extensions` in the address bar.
+2. Toggle **Developer mode** ON (left sidebar or top toggle).
+3. Click **Load unpacked**.
+4. Select the extracted `webnaxx-edge` folder (or `dist/edge`).
+5. Pin **Webnaxx** to the Edge toolbar and click it on any HTTP/HTTPS page to run a local scan.
+
+#### 4. Mozilla Firefox
+
+1. Open `about:debugging#/runtime/this-firefox` in the address bar.
+2. Click **Load Temporary Add-on...**.
+3. Open the extracted `webnaxx-firefox` folder (or `dist/firefox`) and select **`manifest.json`**.
+4. Click the puzzle/extensions icon in Firefox's toolbar, open **Webnaxx**, and test on any HTTP/HTTPS website.
+   > **Note:** Temporary add-ons remain active until Firefox restarts. For persistent installation across restarts, use a signed `.xpi` from Firefox Add-ons (AMO) or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
+
+---
+
+### Verify Installation
+
+1. Visit any public HTTP/HTTPS site (for example, `https://nuxt.com`, `https://wordpress.org`, or `https://tailwindcss.com`).
+2. Click the **Webnaxx** toolbar icon and click **Re-scan** if needed.
+3. Confirm that:
+   - The toolbar badge updates with the yellow/black count of detected technologies.
+   - Detected technologies show confidence scores (`0–100%`) and versions where available.
+   - **Primary Fonts** and **Primary Colors** swatches populate (click any swatch to copy its HEX value).
+   - Switching **Light / Dark** in the navbar updates the theme immediately.
+
+> **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
+
+---
 
 ## Architecture & Build Pipeline Choice
 
@@ -25,7 +216,7 @@ To satisfy both **Nuxt 3 (`ssr: false`, `nuxt generate`)** for the extension UI 
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------- |
 | **WXT**                                            | Great DX & HMR for extension scripts                                                                                                                                                                                                      | Adds another abstraction over Vite; Nuxt 3 static generation + strict inline-script stripping still needs custom hooks | Not chosen |
 | **`vite-plugin-web-extension`**                    | Single Vite config for standard HTML pages                                                                                                                                                                                                | Assumes Vite owns HTML entrypoints directly, fighting `nuxt generate` + Nitro static output                            | Not chosen |
-| **Nuxt 3 (`nuxt generate`) + Vite (`vite.build`)** | Full Nuxt 3 + Pinia + VueUse + Tailwind UI; deterministic IIFE bundles for MV3 `background`, `content`, and `injected`; automatic MV3 inline-script externalization and relative-path normalization; single `pnpm build:<target>` command | Slightly custom build script (~160 lines)                                                                              | **Chosen** |
+| **Nuxt 3 (`nuxt generate`) + Vite (`vite.build`)** | Full Nuxt 3 + Pinia + VueUse + Tailwind UI; deterministic IIFE bundles for MV3 `background`, `content`, and `injected`; automatic MV3 inline-script externalization and relative-path normalization; single `pnpm build:<target>` command | Slightly custom build script                                                                                           | **Chosen** |
 
 ## Permissions Rationale
 
@@ -42,18 +233,18 @@ Webnaxx requests the minimum permissions needed for local inspection:
 ```text
 apps/extension/        # Nuxt 3 UI, MV3 background/content/injected scripts, manifest & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
-packages/fingerprints/ # Versioned JSON fingerprint database & schema (Phase 2)
-docs/                  # Design tokens & architecture documentation
+packages/fingerprints/ # Versioned JSON fingerprint database & schema (209 technologies)
+docs/                  # Design tokens & reproducible build documentation
 scripts/               # Local CI, privacy, bundle budget, and manifest verification scripts
 ```
 
-## Build & Development Commands
+## Development & Verification Commands
 
 ```bash
 # Install dependencies
 pnpm install
 
-# Start Nuxt UI dev preview
+# Start Nuxt UI web preview (http://localhost:3000)
 pnpm dev
 
 # Build extension packages
@@ -66,32 +257,13 @@ pnpm build:all
 pnpm zip
 
 # Quality & verification
+pnpm validate:fingerprints
 pnpm lint
 pnpm format:check
 pnpm typecheck
 pnpm test
 pnpm ci:local
 ```
-
-## Install from Source
-
-1. Run `pnpm install` and `pnpm build:chrome` (or `build:edge` / `build:firefox`).
-2. **Chrome / Brave / Edge:** Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select `dist/chrome` (or `dist/edge`).
-3. **Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `dist/firefox/manifest.json`.
-
-## Screenshots
-
-_Popup and Options UI screenshots will be added in Phase 5 once the full detector cards and palettes are complete._
-
-## Roadmap
-
-- **Phase 1 (Complete):** Monorepo scaffolding, Quicksand + black/blue/yellow design system, Nuxt 3 + Vite MV3 build pipeline, minimal popup/options in Chrome/Edge/Brave/Firefox, base `ci.yml`.
-- **Phase 2:** Detector core, JSON Schema & category fingerprints, unit tests, CI fingerprint validation.
-- **Phase 3:** Content & main-world injected scripts, background `webRequest` header/cookie capture.
-- **Phase 4:** Visible font & CIELAB color palette extraction.
-- **Phase 5:** Full popup cards, search/export (JSON/CSV/Markdown), options page, English & Swahili i18n.
-- **Phase 6:** Playwright E2E tests against local fixtures, performance profiling, CodeQL/security workflow.
-- **Phase 7:** Automated GitHub Releases & Chrome/Firefox/Edge store publishing workflows.
 
 ## FAQ
 
