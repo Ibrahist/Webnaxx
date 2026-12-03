@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "category": "cookie-compliance",
+  "technologies": [
+    {
+      "name": "Didomi",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.didomi.io",
+      "icon": "didomi.svg",
+      "scripts": ["sdk\\.privacy-center\\.org/"],
+      "cookies": { "didomi_token": "" },
+      "js": { "Didomi": "" }
+    },
+    {
+      "name": "Complianz",
+      "categories": ["cookie-compliance", "wordpress-plugins"],
+      "website": "https://complianz.io",
+      "icon": "complianz.svg",
+      "scripts": ["complianz-gdpr"],
+      "cookies": { "cmplz_policy_id": "" },
+      "html": ["cmplz-cookiebanner-container"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Cookie Notice",
+      "categories": ["cookie-compliance", "wordpress-plugins"],
+      "website": "https://hu-manity.co",
+      "icon": "cookie-notice.svg",
+      "scripts": ["cookie-notice/js/front"],
+      "cookies": { "cookie_notice_accepted": "" },
+      "html": ["id=\"cookie-notice\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Borlabs Cookie",
+      "categories": ["cookie-compliance", "wordpress-plugins"],
+      "website": "https://borlabs.io",
+      "icon": "borlabs.svg",
+      "scripts": ["borlabs-cookie"],
+      "cookies": { "borlabs-cookie": "" },
+      "js": { "BorlabsCookie": "" },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Quantcast Choice",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.quantcast.com/products/choice-consent-management-platform/",
+      "icon": "quantcast.svg",
+      "scripts": ["quantcast\\.mgr\\.consensu\\.org/"],
+      "js": { "__tcfapi": "\\;confidence:40" }
+    },
+    {
+      "name": "Axeptio",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.axeptio.eu",
+      "icon": "axeptio.svg",
+      "scripts": ["static\\.axept\\.io/sdk\\.js"],
+      "cookies": { "axeptio_cookies": "" },
+      "js": { "axeptioSettings": "" }
+    },
+    {
+      "name": "Termly",
+      "categories": ["cookie-compliance"],
+      "website": "https://termly.io",
+      "icon": "termly.svg",
+      "scripts": ["app\\.termly\\.io/resource-blocker/"],
+      "js": { "Termly": "" }
+    },
+    {
+      "name": "Iubenda",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.iubenda.com",
+      "icon": "iubenda.svg",
+      "scripts": ["cdn\\.iubenda\\.com/cs/iubenda_cs\\.js"],
+      "cookies": { "_iub_cs-": "" },
+      "js": { "_iub": "" }
+    },
+    {
+      "name": "Civic Cookie Control",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.civicuk.com/cookie-control",
+      "icon": "civic.svg",
+      "scripts": ["cc\\.cdn\\.civiccomputing\\.com/"],
+      "cookies": { "CookieControl": "" },
+      "js": { "CookieControl": "" }
+    },
+    {
+      "name": "Klaro",
+      "categories": ["cookie-compliance"],
+      "website": "https://heyklaro.com",
+      "icon": "klaro.svg",
+      "scripts": ["klaro\\.js"],
+      "cookies": { "klaro": "" },
+      "js": { "klaro": "" }
+    },
+    {
+      "name": "CookieFirst",
+      "categories": ["cookie-compliance"],
+      "website": "https://cookiefirst.com",
+      "icon": "cookiefirst.svg",
+      "scripts": ["consent\\.cookiefirst\\.com/"],
+      "cookies": { "cookiefirst-consent": "" },
+      "js": { "CookieFirst": "" }
+    },
+    {
+      "name": "Cookie Information",
+      "categories": ["cookie-compliance"],
+      "website": "https://cookieinformation.com",
+      "icon": "cookieinformation.svg",
+      "scripts": ["policy\\.app\\.cookieinformation\\.com/"],
+      "cookies": { "CookieInformationConsent": "" },
+      "js": { "CookieInformation": "" }
+    },
+    {
+      "name": "Sourcepoint",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.sourcepoint.com",
+      "icon": "sourcepoint.svg",
+      "scripts": ["cdn\\.privacy-mgmt\\.com/"],
+      "js": { "_sp_": "" }
+    },
+    {
+      "name": "Ketch",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.ketch.com",
+      "icon": "ketch.svg",
+      "scripts": ["global\\.ketchcdn\\.com/"],
+      "js": { "ketch": "" }
+    },
+    {
+      "name": "ConsentManager",
+      "categories": ["cookie-compliance"],
+      "website": "https://www.consentmanager.net",
+      "icon": "consentmanager.svg",
+      "scripts": ["cdn\\.consentmanager\\.net/"],
+      "cookies": { "__cmpconsent": "" },
+      "js": { "cmpmngr": "" }
+    }
+  ]
+}

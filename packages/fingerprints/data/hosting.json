@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "category": "hosting",
+  "technologies": [
+    {
+      "name": "Hostinger",
+      "categories": ["hosting"],
+      "website": "https://www.hostinger.com",
+      "icon": "hostinger.svg",
+      "headers": {
+        "server": ["^hpanel"],
+        "x-hcdn-cache-status": ""
+      }
+    },
+    {
+      "name": "SiteGround",
+      "categories": ["hosting"],
+      "website": "https://www.siteground.com",
+      "icon": "siteground.svg",
+      "headers": {
+        "x-sg-": "",
+        "sg-optimizer-worker": ""
+      }
+    },
+    {
+      "name": "Bluehost",
+      "categories": ["hosting"],
+      "website": "https://www.bluehost.com",
+      "icon": "bluehost.svg",
+      "headers": {
+        "x-bluehost-": ""
+      }
+    },
+    {
+      "name": "GoDaddy Hosting",
+      "categories": ["hosting"],
+      "website": "https://www.godaddy.com",
+      "icon": "godaddy.svg",
+      "headers": {
+        "x-godaddy-": ""
+      },
+      "scripts": ["secureserver\\.net/"]
+    },
+    {
+      "name": "DreamHost",
+      "categories": ["hosting"],
+      "website": "https://www.dreamhost.com",
+      "icon": "dreamhost.svg",
+      "headers": {
+        "x-dh-": ""
+      },
+      "url": ["\\.dreamhosters\\.com$"]
+    },
+    {
+      "name": "Namecheap Hosting",
+      "categories": ["hosting"],
+      "website": "https://www.namecheap.com",
+      "icon": "namecheap.svg",
+      "headers": {
+        "x-nc-": ""
+      }
+    },
+    {
+      "name": "OVHcloud",
+      "categories": ["hosting"],
+      "website": "https://www.ovhcloud.com",
+      "icon": "ovhcloud.svg",
+      "headers": {
+        "x-ovh-": ""
+      },
+      "url": ["\\.ovh\\.net$"]
+    },
+    {
+      "name": "Hetzner",
+      "categories": ["hosting"],
+      "website": "https://www.hetzner.com",
+      "icon": "hetzner.svg",
+      "headers": {
+        "x-hetzner-": ""
+      },
+      "url": ["\\.your-server\\.de$"]
+    },
+    {
+      "name": "Linode (Akamai)",
+      "categories": ["hosting"],
+      "website": "https://www.linode.com",
+      "icon": "linode.svg",
+      "headers": {
+        "x-linode-": ""
+      },
+      "url": ["\\.linodeobjects\\.com"]
+    },
+    {
+      "name": "Amazon S3",
+      "categories": ["hosting"],
+      "website": "https://aws.amazon.com/s3/",
+      "icon": "aws-s3.svg",
+      "headers": {
+        "server": ["^AmazonS3$"],
+        "x-amz-request-id": ""
+      },
+      "url": ["\\.s3[.-].*\\.amazonaws\\.com"]
+    },
+    {
+      "name": "Amazon EC2",
+      "categories": ["hosting"],
+      "website": "https://aws.amazon.com/ec2/",
+      "icon": "aws-ec2.svg",
+      "url": ["\\.compute\\.amazonaws\\.com$"]
+    },
+    {
+      "name": "Google Cloud Storage",
+      "categories": ["hosting"],
+      "website": "https://cloud.google.com/storage",
+      "icon": "gcs.svg",
+      "headers": {
+        "server": ["^UploadServer$"],
+        "x-goog-": ""
+      },
+      "url": ["storage\\.googleapis\\.com"]
+    },
+    {
+      "name": "Azure App Service",
+      "categories": ["hosting"],
+      "website": "https://azure.microsoft.com/products/app-service",
+      "icon": "azure.svg",
+      "headers": {
+        "x-azure-ref": ""
+      },
+      "url": ["\\.azurewebsites\\.net$"]
+    },
+    {
+      "name": "Firebase Hosting",
+      "categories": ["hosting"],
+      "website": "https://firebase.google.com/docs/hosting",
+      "icon": "firebase.svg",
+      "headers": {
+        "x-firebase-hosting": ""
+      },
+      "url": ["\\.web\\.app$", "\\.firebaseapp\\.com$"],
+      "implies": ["Firebase"]
+    },
+    {
+      "name": "Cloudflare Workers",
+      "categories": ["hosting", "paas"],
+      "website": "https://workers.cloudflare.com",
+      "icon": "cloudflare-workers.svg",
+      "headers": {
+        "cf-worker": ""
+      },
+      "url": ["\\.workers\\.dev$"],
+      "implies": ["Cloudflare"]
+    }
+  ]
+}

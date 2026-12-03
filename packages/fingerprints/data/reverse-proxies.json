@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "category": "reverse-proxies",
+  "technologies": [
+    {
+      "name": "Squid",
+      "categories": ["reverse-proxies"],
+      "website": "https://www.squid-cache.org",
+      "icon": "squid.svg",
+      "headers": {
+        "server": ["^squid(?:/([\\d.]+))?\\;version:\\1"],
+        "x-squid-error": ""
+      }
+    },
+    {
+      "name": "Apache Traffic Server",
+      "categories": ["reverse-proxies"],
+      "website": "https://trafficserver.apache.org",
+      "icon": "ats.svg",
+      "headers": {
+        "server": ["^ATS(?:/([\\d.]+))?\\;version:\\1"],
+        "via": ["ApacheTrafficServer"]
+      }
+    },
+    {
+      "name": "Kong",
+      "categories": ["reverse-proxies"],
+      "website": "https://konghq.com",
+      "icon": "kong.svg",
+      "headers": {
+        "server": ["^kong(?:/([\\d.]+))?\\;version:\\1"],
+        "x-kong-proxy-latency": "",
+        "via": ["kong/"]
+      }
+    },
+    {
+      "name": "YARP",
+      "categories": ["reverse-proxies"],
+      "website": "https://microsoft.github.io/reverse-proxy/",
+      "icon": "yarp.svg",
+      "headers": {
+        "server": ["^YARP$"],
+        "x-powered-by": ["^YARP$"]
+      },
+      "implies": [".NET"]
+    },
+    {
+      "name": "BunkerWeb",
+      "categories": ["reverse-proxies", "security"],
+      "website": "https://www.bunkerweb.io",
+      "icon": "bunkerweb.svg",
+      "headers": {
+        "server": ["^BunkerWeb"]
+      },
+      "implies": ["Nginx"]
+    },
+    {
+      "name": "AWS Elastic Load Balancing",
+      "categories": ["reverse-proxies"],
+      "website": "https://aws.amazon.com/elasticloadbalancing/",
+      "icon": "aws-elb.svg",
+      "headers": {
+        "server": ["^awselb/"]
+      },
+      "cookies": {
+        "AWSALB": "",
+        "AWSALBCORS": ""
+      }
+    },
+    {
+      "name": "Azure Front Door",
+      "categories": ["reverse-proxies", "cdn"],
+      "website": "https://azure.microsoft.com/products/frontdoor",
+      "icon": "azure-frontdoor.svg",
+      "headers": {
+        "x-fd-healthprobe": "",
+        "x-azure-ref": ""
+      }
+    },
+    {
+      "name": "Google Cloud Load Balancing",
+      "categories": ["reverse-proxies"],
+      "website": "https://cloud.google.com/load-balancing",
+      "icon": "gcp-lb.svg",
+      "headers": {
+        "via": ["^1\\.1 google$"]
+      }
+    },
+    {
+      "name": "Pomerium",
+      "categories": ["reverse-proxies", "security"],
+      "website": "https://www.pomerium.com",
+      "icon": "pomerium.svg",
+      "headers": {
+        "x-pomerium-": ""
+      },
+      "cookies": {
+        "_pomerium": ""
+      },
+      "implies": ["Go"]
+    },
+    {
+      "name": "Pingora",
+      "categories": ["reverse-proxies"],
+      "website": "https://github.com/cloudflare/pingora",
+      "icon": "pingora.svg",
+      "headers": {
+        "server": ["^Pingora"]
+      },
+      "implies": ["Rust"]
+    },
+    {
+      "name": "F5 BIG-IP",
+      "categories": ["reverse-proxies", "security"],
+      "website": "https://www.f5.com/products/big-ip-services",
+      "icon": "f5.svg",
+      "headers": {
+        "server": ["^BigIP$"]
+      },
+      "cookies": {
+        "BIGipServer": ""
+      }
+    },
+    {
+      "name": "Citrix NetScaler",
+      "categories": ["reverse-proxies"],
+      "website": "https://www.netscaler.com",
+      "icon": "netscaler.svg",
+      "headers": {
+        "via": ["NS-CACHE"]
+      },
+      "cookies": {
+        "NSC_": ""
+      }
+    },
+    {
+      "name": "APISIX",
+      "categories": ["reverse-proxies"],
+      "website": "https://apisix.apache.org",
+      "icon": "apisix.svg",
+      "headers": {
+        "server": ["^APISIX(?:/([\\d.]+))?\\;version:\\1"]
+      }
+    },
+    {
+      "name": "KrakenD",
+      "categories": ["reverse-proxies"],
+      "website": "https://www.krakend.io",
+      "icon": "krakend.svg",
+      "headers": {
+        "x-krakend": ""
+      },
+      "implies": ["Go"]
+    },
+    {
+      "name": "Tyk",
+      "categories": ["reverse-proxies"],
+      "website": "https://tyk.io",
+      "icon": "tyk.svg",
+      "headers": {
+        "x-tyk-": ""
+      },
+      "implies": ["Go"]
+    }
+  ]
+}

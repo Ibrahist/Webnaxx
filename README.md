@@ -11,7 +11,7 @@
 
 ## Features
 
-- **24 Detection Categories (374 Built-in Signatures):**
+- **28 Detection Categories (434 Built-in Signatures):**
   1. Tech stack summary
   2. Primary fonts (family, weights, and source: Google Fonts, Adobe Fonts, self-hosted, system)
   3. Primary colors (CIELAB-clustered palette in HEX/RGB/HSL with suggested role and click-to-copy)
@@ -25,17 +25,21 @@
   11. CDN (Cloudflare, Fastly, CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.)
   12. Performance (Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket, Partytown, Quicklink, HTTP/3, etc.)
   13. Marketing automation (HubSpot, Mailchimp, Klaviyo, Marketo, Intercom, etc.)
-  14. Advertising (Google Ads, Meta Pixel, TikTok Pixel, AdSense, LinkedIn Insight, etc.)
-  15. Tag managers (Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.)
-  16. JavaScript frameworks (React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, etc.)
-  17. JavaScript libraries (jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, etc.)
-  18. WordPress plugins (Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.)
-  19. Programming languages (PHP, Python, Ruby, Java, .NET, Node.js, Go, Rust, etc.)
-  20. Web servers (Nginx, Apache HTTP Server, LiteSpeed, Caddy, Microsoft IIS, Envoy, etc.)
-  21. Databases (PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, etc.)
-  22. PaaS (Vercel, Netlify, Heroku, Cloudflare Pages, Render, Railway, Fly.io, etc.)
-  23. Security (Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, etc.)
-  24. Miscellaneous (Laravel, Express, Stripe, PWA, etc.)
+  14. Live chat (LiveChat, Tawk.to, Crisp, Intercom, Zendesk, Freshchat, Tidio, Olark, etc.)
+  15. Advertising (Google Ads, Meta Pixel, TikTok Pixel, AdSense, LinkedIn Insight, etc.)
+  16. Tag managers (Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.)
+  17. JavaScript frameworks (React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, etc.)
+  18. JavaScript libraries (jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, etc.)
+  19. WordPress plugins (Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.)
+  20. Programming languages (PHP, Python, Ruby, Java, .NET, Node.js, Go, Rust, etc.)
+  21. Web servers (Nginx, Apache HTTP Server, LiteSpeed, Caddy, Microsoft IIS, Envoy, etc.)
+  22. Reverse proxies (Nginx, HAProxy, Traefik, Varnish, Envoy, Kong, Squid, AWS ELB, etc.)
+  23. Databases (PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, etc.)
+  24. PaaS (Vercel, Netlify, Heroku, Cloudflare Pages, Render, Railway, Fly.io, etc.)
+  25. Hosting (Hostinger, SiteGround, AWS S3/EC2, Azure App Service, Firebase Hosting, Cloudflare Workers, etc.)
+  26. Security (Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, etc.)
+  27. Cookie compliance (OneTrust, Cookiebot, CookieYes, Didomi, Complianz, Osano, Usercentrics, etc.)
+  28. Miscellaneous (Laravel, Express, Stripe, PWA, etc.)
 - **Multi-Signal Engine:** Analyzes HTTP response headers, cookies, `<meta>` tags, loaded script/stylesheet/XHR URLs, HTML, CSS variables, DOM selectors, and main-world JavaScript globals (`window.postMessage`) with transitive `implies` and `excludes` rules.
 - **Cross-Browser MV3:** Single codebase building for **Google Chrome**, **Brave**, **Microsoft Edge**, and **Mozilla Firefox**.
 - **Privacy-First:** Bundled Quicksand WOFF2 fonts (SIL OFL 1.1), zero telemetry, zero remote assets, and strict MV3 CSP (`script-src 'self'`).
@@ -155,7 +159,7 @@ Webnaxx requests the minimum permissions needed for local inspection:
 ```text
 apps/extension/        # Nuxt 3 UI, MV3 background/content/injected scripts, manifest & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
-packages/fingerprints/ # Versioned JSON fingerprint database & schema (374 technologies)
+packages/fingerprints/ # Versioned JSON fingerprint database & schema (434 technologies)
 docs/                  # Design tokens & reproducible build documentation
 scripts/               # Local CI, privacy, bundle budget, and manifest verification scripts
 ```

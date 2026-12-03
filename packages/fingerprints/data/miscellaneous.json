@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "Nginx",
-      "categories": ["miscellaneous", "web-servers"],
+      "categories": ["miscellaneous", "web-servers", "reverse-proxies"],
       "website": "https://nginx.org",
       "icon": "nginx.svg",
       "headers": {
@@ -32,7 +32,7 @@
     },
     {
       "name": "Caddy",
-      "categories": ["miscellaneous", "web-servers"],
+      "categories": ["miscellaneous", "web-servers", "reverse-proxies"],
       "website": "https://caddyserver.com",
       "icon": "caddy.svg",
       "headers": {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Envoy",
-      "categories": ["miscellaneous", "web-servers"],
+      "categories": ["miscellaneous", "web-servers", "reverse-proxies"],
       "website": "https://www.envoyproxy.io",
       "icon": "envoy.svg",
       "headers": {

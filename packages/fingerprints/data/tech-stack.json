@@ -98,7 +98,7 @@
     },
     {
       "name": "Cloudflare Pages",
-      "categories": ["tech-stack"],
+      "categories": ["tech-stack", "hosting"],
       "website": "https://pages.cloudflare.com",
       "icon": "cloudflare.svg",
       "headers": {
@@ -110,7 +110,7 @@
     },
     {
       "name": "GitHub Pages",
-      "categories": ["tech-stack"],
+      "categories": ["tech-stack", "hosting"],
       "website": "https://pages.github.com",
       "icon": "github.svg",
       "headers": {
@@ -120,7 +120,7 @@
     },
     {
       "name": "AWS Amplify",
-      "categories": ["tech-stack"],
+      "categories": ["tech-stack", "hosting"],
       "website": "https://aws.amazon.com/amplify/",
       "icon": "amplify.svg",
       "url": ["\\.amplifyapp\\.com"]

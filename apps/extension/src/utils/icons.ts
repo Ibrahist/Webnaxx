@@ -18,9 +18,13 @@ export const CATEGORY_ICON_CLASS: Record<CategoryId, string> = {
   'tag-managers': 'bi-tags-fill',
   databases: 'bi-database-fill',
   paas: 'bi-cloud-upload-fill',
+  hosting: 'bi-hdd-network-fill',
   security: 'bi-shield-check',
+  'cookie-compliance': 'bi-cookie',
   cdn: 'bi-cloud-arrow-down-fill',
+  'reverse-proxies': 'bi-arrow-left-right',
   'marketing-automation': 'bi-megaphone-fill',
+  'live-chat': 'bi-chat-dots-fill',
   advertising: 'bi-badge-ad-fill',
   'javascript-frameworks': 'bi-braces-asterisk',
   'javascript-libraries': 'bi-box-seam-fill',
@@ -64,12 +68,20 @@ const TECHNOLOGY_ICON_MAP: Array<[RegExp, string]> = [
     'bi-database-fill',
   ],
   [
-    /vercel|netlify|heroku|render|fly\.io|railway|digitalocean|cloudways|pantheon|wp engine|kinsta|platform\.sh|koyeb|glitch|deno deploy/i,
+    /vercel|netlify|heroku|render|fly\.io|railway|digitalocean|cloudways|pantheon|wp engine|kinsta|platform\.sh|koyeb|glitch|deno deploy|hostinger|siteground|bluehost|godaddy|dreamhost|namecheap|ovhcloud|hetzner|linode/i,
     'bi-cloud-upload-fill',
   ],
   [
-    /datadome|human|akamai bot|modsecurity|arkose|onetrust|cookiebot|cookieyes|osano|trustarc|usercentrics|auth0|clerk|hsts|content security policy|turnstile|hcaptcha|akismet/i,
+    /didomi|complianz|cookie notice|borlabs|quantcast choice|axeptio|termly|iubenda|civic cookie|klaro|cookiefirst|cookie information|sourcepoint|ketch|consentmanager/i,
+    'bi-cookie',
+  ],
+  [
+    /datadome|human|akamai bot|modsecurity|arkose|onetrust|cookiebot|cookieyes|osano|trustarc|usercentrics|auth0|clerk|hsts|content security policy|turnstile|hcaptcha|akismet|bunkerweb|pomerium|f5 big-ip/i,
     'bi-shield-check',
+  ],
+  [
+    /squid|apache traffic server|kong|yarp|pingora|citrix netscaler|apisix|krakend|tyk|aws elastic load|azure front door|google cloud load/i,
+    'bi-arrow-left-right',
   ],
   [
     /tealium|adobe experience|matomo tag|piwik pro|commanders act|ensighten|rudderstack|snowplow|jitsu|zaraz|freshpaint|qubit|signal tag|opentag|observepoint/i,
@@ -91,7 +103,10 @@ const TECHNOLOGY_ICON_MAP: Array<[RegExp, string]> = [
     /bricks|oxygen|brizy|framer|carrd|unbounce|instapage|leadpages|shogun|gempages|pagefly/i,
     'bi-columns-gap',
   ],
-  [/intercom|drift|crisp|zendesk/i, 'bi-chat-dots-fill'],
+  [
+    /intercom|drift|crisp|zendesk|livechat|tawk\.to|freshchat|tidio|olark|gorgias|help scout|chatwoot|smartsupp|jivochat|front chat|userlike|pure chat|comm100|liveperson/i,
+    'bi-chat-dots-fill',
+  ],
   [
     /mailchimp|klaviyo|brevo|convertkit|customer\.io|hubspot|marketo|activecampaign|pardot|braze|drip/i,
     'bi-envelope-fill',

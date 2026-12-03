@@ -79,7 +79,7 @@
     },
     {
       "name": "Intercom",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "live-chat"],
       "website": "https://www.intercom.com",
       "icon": "intercom.svg",
       "scripts": ["widget\\.intercom\\.io/widget/"],
@@ -89,7 +89,7 @@
     },
     {
       "name": "Drift",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "live-chat"],
       "website": "https://www.salesloft.com/platform/drift",
       "icon": "drift.svg",
       "scripts": ["js\\.driftt\\.com/include/"],
@@ -99,7 +99,7 @@
     },
     {
       "name": "Crisp",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "live-chat"],
       "website": "https://crisp.chat",
       "icon": "crisp.svg",
       "scripts": ["client\\.crisp\\.chat/l\\.js"],
@@ -109,7 +109,7 @@
     },
     {
       "name": "Zendesk",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "live-chat"],
       "website": "https://www.zendesk.com",
       "icon": "zendesk.svg",
       "scripts": ["static\\.zdassets\\.com/ekr/snippet\\.js"],

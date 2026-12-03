@@ -61,7 +61,7 @@
     },
     {
       "name": "OneTrust",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://www.onetrust.com",
       "icon": "onetrust.svg",
       "scripts": ["cdn\\.cookielaw\\.org/scripttemplates/otSDKStub\\.js"],
@@ -70,7 +70,7 @@
     },
     {
       "name": "Cookiebot",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://www.cookiebot.com",
       "icon": "cookiebot.svg",
       "scripts": ["consent\\.cookiebot\\.com/uc\\.js"],
@@ -79,7 +79,7 @@
     },
     {
       "name": "CookieYes",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://www.cookieyes.com",
       "icon": "cookieyes.svg",
       "scripts": ["cdn-cookieyes\\.com/client_data/"],
@@ -87,7 +87,7 @@
     },
     {
       "name": "Osano",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://www.osano.com",
       "icon": "osano.svg",
       "scripts": ["cmp\\.osano\\.com/"],
@@ -95,7 +95,7 @@
     },
     {
       "name": "TrustArc",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://trustarc.com",
       "icon": "trustarc.svg",
       "scripts": ["consent\\.trustarc\\.com/"],
@@ -103,7 +103,7 @@
     },
     {
       "name": "Usercentrics",
-      "categories": ["security"],
+      "categories": ["security", "cookie-compliance"],
       "website": "https://usercentrics.com",
       "icon": "usercentrics.svg",
       "scripts": ["app\\.usercentrics\\.eu/"],

@@ -1,0 +1,129 @@
+{
+  "version": "1.0.0",
+  "category": "live-chat",
+  "technologies": [
+    {
+      "name": "LiveChat",
+      "categories": ["live-chat"],
+      "website": "https://www.livechat.com",
+      "icon": "livechat.svg",
+      "scripts": ["cdn\\.livechatinc\\.com/tracking\\.js"],
+      "js": { "LiveChatWidget": "" }
+    },
+    {
+      "name": "Tawk.to",
+      "categories": ["live-chat"],
+      "website": "https://www.tawk.to",
+      "icon": "tawkto.svg",
+      "scripts": ["embed\\.tawk\\.to/"],
+      "js": { "Tawk_API": "" }
+    },
+    {
+      "name": "Freshchat",
+      "categories": ["live-chat"],
+      "website": "https://www.freshworks.com/live-chat-software/",
+      "icon": "freshchat.svg",
+      "scripts": ["wchat\\.freshchat\\.com/", "fw-cdn\\.com/"],
+      "js": { "fcWidget": "" }
+    },
+    {
+      "name": "Tidio",
+      "categories": ["live-chat"],
+      "website": "https://www.tidio.com",
+      "icon": "tidio.svg",
+      "scripts": ["code\\.tidio\\.co/"],
+      "js": { "tidioChatApi": "" }
+    },
+    {
+      "name": "Olark",
+      "categories": ["live-chat"],
+      "website": "https://www.olark.com",
+      "icon": "olark.svg",
+      "scripts": ["static\\.olark\\.com/jsclient/loader"],
+      "js": { "olark": "" }
+    },
+    {
+      "name": "Gorgias",
+      "categories": ["live-chat"],
+      "website": "https://www.gorgias.com",
+      "icon": "gorgias.svg",
+      "scripts": ["config\\.gorgias\\.chat/"],
+      "js": { "GorgiasChat": "" }
+    },
+    {
+      "name": "Help Scout Beacon",
+      "categories": ["live-chat"],
+      "website": "https://www.helpscout.com",
+      "icon": "helpscout.svg",
+      "scripts": ["beacon-v2\\.helpscout\\.net"],
+      "js": { "Beacon": "" }
+    },
+    {
+      "name": "Chatwoot",
+      "categories": ["live-chat"],
+      "website": "https://www.chatwoot.com",
+      "icon": "chatwoot.svg",
+      "scripts": ["/packs/js/sdk\\.js"],
+      "js": {
+        "$chatwoot": "",
+        "chatwootSDK": ""
+      }
+    },
+    {
+      "name": "Smartsupp",
+      "categories": ["live-chat"],
+      "website": "https://www.smartsupp.com",
+      "icon": "smartsupp.svg",
+      "scripts": ["www\\.smartsuppchat\\.com/loader\\.js"],
+      "js": { "smartsupp": "" }
+    },
+    {
+      "name": "JivoChat",
+      "categories": ["live-chat"],
+      "website": "https://www.jivochat.com",
+      "icon": "jivochat.svg",
+      "scripts": ["code\\.jivosite\\.com/widget/"],
+      "js": { "jivo_api": "" }
+    },
+    {
+      "name": "Front Chat",
+      "categories": ["live-chat"],
+      "website": "https://front.com",
+      "icon": "front.svg",
+      "scripts": ["chat-assets\\.frontapp\\.com/"],
+      "js": { "FrontChat": "" }
+    },
+    {
+      "name": "Userlike",
+      "categories": ["live-chat"],
+      "website": "https://www.userlike.com",
+      "icon": "userlike.svg",
+      "scripts": ["userlike-cdn-widgets"],
+      "js": { "userlike": "" }
+    },
+    {
+      "name": "Pure Chat",
+      "categories": ["live-chat"],
+      "website": "https://purechat.com",
+      "icon": "purechat.svg",
+      "scripts": ["app\\.purechat\\.com/VisitorWidget/"],
+      "js": { "purechatApi": "" }
+    },
+    {
+      "name": "Comm100",
+      "categories": ["live-chat"],
+      "website": "https://www.comm100.com",
+      "icon": "comm100.svg",
+      "scripts": ["vue\\.comm100\\.com/livechat"],
+      "js": { "Comm100API": "" }
+    },
+    {
+      "name": "LivePerson",
+      "categories": ["live-chat"],
+      "website": "https://www.liveperson.com",
+      "icon": "liveperson.svg",
+      "scripts": ["lptag\\.liveperson\\.net/"],
+      "js": { "lpTag": "" }
+    }
+  ]
+}

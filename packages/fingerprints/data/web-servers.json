@@ -4,21 +4,21 @@
   "technologies": [
     {
       "name": "OpenResty",
-      "categories": ["web-servers"],
+      "categories": ["web-servers", "reverse-proxies"],
       "website": "https://openresty.org",
       "icon": "openresty.svg",
       "headers": { "server": ["^openresty(?:/([\\d.]+))?\\;version:\\1"] }
     },
     {
       "name": "Tengine",
-      "categories": ["web-servers"],
+      "categories": ["web-servers", "reverse-proxies"],
       "website": "https://tengine.taobao.org",
       "icon": "tengine.svg",
       "headers": { "server": ["^Tengine(?:/([\\d.]+))?\\;version:\\1"] }
     },
     {
       "name": "Traefik",
-      "categories": ["web-servers"],
+      "categories": ["web-servers", "reverse-proxies"],
       "website": "https://traefik.io",
       "icon": "traefik.svg",
       "headers": { "server": ["^Traefik"], "x-traefik-": "" },
@@ -26,7 +26,7 @@
     },
     {
       "name": "HAProxy",
-      "categories": ["web-servers"],
+      "categories": ["web-servers", "reverse-proxies"],
       "website": "https://www.haproxy.org",
       "icon": "haproxy.svg",
       "headers": { "server": ["^HAProxy"], "x-haproxy-": "" }
@@ -97,7 +97,7 @@
     },
     {
       "name": "Varnish",
-      "categories": ["web-servers", "performance"],
+      "categories": ["web-servers", "reverse-proxies", "performance"],
       "website": "https://varnish-cache.org",
       "icon": "varnish.svg",
       "headers": { "via": ["varnish"], "x-varnish": "" }
