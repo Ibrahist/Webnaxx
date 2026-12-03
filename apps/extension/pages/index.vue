@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div class="min-w-[380px] min-h-[520px] flex flex-col">
+  <div class="w-[720px] min-h-[480px] flex flex-col bg-wnx-bg text-wnx-text">
     <AppNavbar compact />
 
-    <main class="w-full max-w-[460px] mx-auto p-4 flex flex-col gap-3 flex-1">
+    <main class="w-full p-4 flex flex-col gap-3 flex-1">
       <!-- Web Preview Banner -->
       <div
         v-if="store.activeTab.tabId === null"
@@ -28,99 +28,128 @@
         </div>
       </div>
 
-      <!-- Active Tab Card -->
-      <section class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-wnx-muted">
-            {{ t('popup.activeTab') }}
-          </span>
-          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black">
-            {{
-              store.scanResult
-                ? t('popup.detectedCount', { count: store.scanResult.technologies.length })
-                : store.pingOk
-                  ? t('popup.workerOnline')
-                  : t('popup.localPreview')
-            }}
-          </span>
-        </div>
-
-        <p class="text-sm font-bold truncate" :title="store.activeTab.title">
-          {{ store.scanResult?.title || store.activeTab.title || 'Loading...' }}
-        </p>
-        <p class="text-[11px] text-wnx-muted truncate mt-0.5 font-mono-version">
-          {{ store.scanResult?.url || store.activeTab.url || '—' }}
-        </p>
-        <p aria-live="polite" class="text-xs mt-1 text-wnx-text">
-          {{ store.scanning ? t('popup.scanning') : store.activeTab.message }}
-        </p>
-      </section>
-
-      <!-- Search + Export Controls -->
-      <section v-if="store.scanResult" class="flex flex-col gap-2">
-        <div class="flex items-center gap-1.5">
-          <label for="wnx-search" class="sr-only">{{ t('popup.searchPlaceholder') }}</label>
-          <input
-            id="wnx-search"
-            ref="searchInput"
-            v-model="searchQuery"
-            type="search"
-            :placeholder="t('popup.searchPlaceholder')"
-            class="flex-1 px-3 py-1.5 rounded-wnx text-xs bg-wnx-surface border border-wnx-border text-wnx-text placeholder:text-wnx-muted"
-          />
-          <button
-            v-if="searchQuery"
-            type="button"
-            class="px-2.5 py-1.5 rounded-wnx text-xs font-semibold bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated"
-            @click="searchQuery = ''"
-          >
-            {{ t('popup.clearSearch') }}
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <div class="flex items-center gap-1">
-            <span class="text-[11px] font-semibold text-wnx-muted mr-1">
-              {{ t('popup.exportLabel') }}:
+      <!-- Top Bar: Active Tab Summary + Search & Export in Two Columns -->
+      <div class="grid grid-cols-2 gap-3 items-stretch">
+        <!-- Active Tab Card -->
+        <section
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm flex flex-col justify-between gap-1.5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-wnx-muted">
+              {{ t('popup.activeTab') }}
             </span>
+            <span
+              class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black"
+            >
+              {{
+                store.scanResult
+                  ? t('popup.detectedCount', { count: store.scanResult.technologies.length })
+                  : store.pingOk
+                    ? t('popup.workerOnline')
+                    : t('popup.localPreview')
+              }}
+            </span>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-sm font-bold truncate" :title="store.activeTab.title">
+              {{ store.scanResult?.title || store.activeTab.title || 'Loading...' }}
+            </p>
+            <p class="text-[11px] text-wnx-muted truncate mt-0.5 font-mono-version">
+              {{ store.scanResult?.url || store.activeTab.url || '—' }}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <p aria-live="polite" class="text-[11px] text-wnx-text truncate">
+              {{ store.scanning ? t('popup.scanning') : store.activeTab.message }}
+            </p>
             <button
               type="button"
-              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
-              @click="downloadExport('json')"
+              :disabled="store.scanning || store.activeTab.status === 'unsupported'"
+              class="px-3 py-1.5 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors shrink-0"
+              @click="store.scanActiveTab(true)"
             >
-              JSON
+              {{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}
             </button>
+          </div>
+        </section>
+
+        <!-- Search + Export Card -->
+        <section
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm flex flex-col justify-between gap-2"
+        >
+          <div class="flex items-center gap-1.5">
+            <label for="wnx-search" class="sr-only">{{ t('popup.searchPlaceholder') }}</label>
+            <input
+              id="wnx-search"
+              ref="searchInput"
+              v-model="searchQuery"
+              type="search"
+              :disabled="!store.scanResult"
+              :placeholder="t('popup.searchPlaceholder')"
+              class="flex-1 px-3 py-1.5 rounded-wnx text-xs bg-wnx-elevated border border-wnx-border text-wnx-text placeholder:text-wnx-muted disabled:opacity-50"
+            />
             <button
+              v-if="searchQuery"
               type="button"
-              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
-              @click="downloadExport('csv')"
+              class="px-2.5 py-1.5 rounded-wnx text-xs font-semibold bg-wnx-elevated border border-wnx-border hover:border-wnx-link"
+              @click="searchQuery = ''"
             >
-              CSV
-            </button>
-            <button
-              type="button"
-              class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-link"
-              @click="downloadExport('md')"
-            >
-              MD
+              {{ t('popup.clearSearch') }}
             </button>
           </div>
 
-          <button
-            type="button"
-            class="px-2.5 py-1 rounded-wnx text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black transition-colors"
-            @click="copySummary()"
-          >
-            {{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}
-          </button>
-        </div>
-      </section>
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] font-semibold text-wnx-muted mr-0.5">
+                {{ t('popup.exportLabel') }}:
+              </span>
+              <button
+                type="button"
+                :disabled="!store.scanResult"
+                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                @click="downloadExport('json')"
+              >
+                JSON
+              </button>
+              <button
+                type="button"
+                :disabled="!store.scanResult"
+                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                @click="downloadExport('csv')"
+              >
+                CSV
+              </button>
+              <button
+                type="button"
+                :disabled="!store.scanResult"
+                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                @click="downloadExport('md')"
+              >
+                MD
+              </button>
+            </div>
 
-      <!-- Category-Grouped Cards -->
+            <button
+              type="button"
+              :disabled="!store.scanResult"
+              class="px-2.5 py-1 rounded-wnx text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black disabled:opacity-50 transition-colors"
+              @click="copySummary()"
+            >
+              {{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}
+            </button>
+          </div>
+
+          <p class="text-[11px] text-wnx-muted">{{ t('popup.zeroPrivacy') }}</p>
+        </section>
+      </div>
+
+      <!-- Always-Expanded Two-Column Category Grid -->
       <section
         v-if="store.scanResult"
-        class="flex flex-col gap-2.5 max-h-[340px] overflow-y-auto pr-0.5"
         aria-label="Detected technologies by category"
+        class="w-full"
       >
         <p
           v-if="visibleCategories.length === 0"
@@ -129,183 +158,169 @@
           {{ t('popup.noResults', { query: searchQuery }) }}
         </p>
 
-        <article
-          v-for="cat in visibleCategories"
-          :key="cat.id"
-          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border overflow-hidden shadow-wnx-sm"
-        >
-          <button
-            type="button"
-            class="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-wnx-elevated transition-colors"
-            :aria-expanded="!collapsed.has(cat.id)"
-            @click="toggleCategory(cat.id)"
+        <div v-else class="grid grid-cols-2 gap-3 items-start">
+          <article
+            v-for="cat in visibleCategories"
+            :key="cat.id"
+            class="rounded-wnx-lg bg-wnx-surface border border-wnx-border overflow-hidden shadow-wnx-sm"
           >
-            <span class="text-xs font-bold">{{ t(`categories.${cat.id}`) }}</span>
-            <span
-              class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white font-mono-version"
+            <header
+              class="px-3 py-2 flex items-center justify-between gap-2 border-b border-wnx-border bg-wnx-surface"
             >
-              {{ cat.count }}
-            </span>
-          </button>
-
-          <div v-show="!collapsed.has(cat.id)" class="px-3 pb-3 pt-1 flex flex-col gap-2">
-            <!-- Special Font Provenance List inside primary-fonts -->
-            <ul v-if="cat.id === 'primary-fonts' && filteredFonts.length > 0" class="space-y-1.5">
-              <li
-                v-for="font in filteredFonts"
-                :key="font.family"
-                class="flex items-center justify-between gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
+              <h2 class="text-xs font-bold">{{ t(`categories.${cat.id}`) }}</h2>
+              <span
+                class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white font-mono-version"
               >
-                <div class="min-w-0">
-                  <p class="text-xs font-bold truncate">{{ font.family }}</p>
-                  <p class="text-[11px] text-wnx-muted font-mono-version truncate">
-                    {{ font.weights.join(', ') }} · {{ font.usagePercent }}%
-                  </p>
-                </div>
-                <span
-                  class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black shrink-0"
-                >
-                  {{ t(`fonts.${font.source}`) }}
-                </span>
-              </li>
-            </ul>
+                {{ cat.count }}
+              </span>
+            </header>
 
-            <!-- Special CIELAB Color Swatches inside primary-colors -->
-            <div
-              v-if="cat.id === 'primary-colors' && filteredColors.length > 0"
-              class="space-y-1.5"
-            >
-              <div class="flex items-center justify-between">
-                <button
-                  type="button"
-                  class="text-[11px] font-semibold text-wnx-link hover:underline font-mono-version"
-                  @click="cycleColorFormat()"
+            <div class="p-2.5 flex flex-col gap-2">
+              <!-- Font Provenance List inside primary-fonts -->
+              <ul v-if="cat.id === 'primary-fonts' && filteredFonts.length > 0" class="space-y-1.5">
+                <li
+                  v-for="font in filteredFonts"
+                  :key="font.family"
+                  class="flex items-center justify-between gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5"
                 >
-                  {{ t('popup.colorFormatToggle', { format: colorFormat.toUpperCase() }) }}
-                </button>
-                <span
-                  v-if="copiedColorValue"
-                  aria-live="polite"
-                  class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-wnx-accent text-wnx-black"
-                >
-                  {{ t('popup.copiedColor', { value: copiedColorValue }) }}
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-1.5">
-                <button
-                  v-for="color in filteredColors"
-                  :key="color.hex"
-                  type="button"
-                  class="flex items-center gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2 py-1.5 text-left hover:border-wnx-link transition-colors"
-                  :title="`${color.hex} | ${color.rgb} | ${color.hsl}`"
-                  @click="copyColor(color[colorFormat])"
-                >
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold truncate">{{ font.family }}</p>
+                    <p class="text-[11px] text-wnx-muted font-mono-version truncate">
+                      {{ font.weights.join(', ') }} · {{ font.usagePercent }}%
+                    </p>
+                  </div>
                   <span
-                    class="w-5 h-5 rounded-md border border-wnx-border shrink-0"
-                    :style="{ backgroundColor: color.hex }"
-                  />
-                  <span class="min-w-0">
-                    <span class="block text-[11px] font-mono-version font-bold truncate">
-                      {{ color[colorFormat] }}
-                    </span>
-                    <span class="block text-[10px] text-wnx-muted truncate">
-                      {{ t(`colors.${color.role}`) }} · {{ color.percentage }}%
-                    </span>
+                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black shrink-0"
+                  >
+                    {{ t(`fonts.${font.source}`) }}
                   </span>
-                </button>
-              </div>
-            </div>
+                </li>
+              </ul>
 
-            <!-- Technology Items -->
-            <ul v-if="cat.items.length > 0" class="space-y-1.5">
-              <li
-                v-for="tech in cat.items"
-                :key="`${cat.id}-${tech.id}`"
-                class="rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-2 flex flex-col gap-1.5"
+              <!-- CIELAB Color Swatches inside primary-colors -->
+              <div
+                v-if="cat.id === 'primary-colors' && filteredColors.length > 0"
+                class="space-y-1.5"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <TechIconBadge :name="tech.name" />
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5">
-                        <a
-                          v-if="sanitizeWebsiteUrl(tech.website)"
-                          :href="sanitizeWebsiteUrl(tech.website)"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-xs font-bold text-wnx-link hover:underline truncate"
-                          :aria-label="t('popup.visitWebsite', { name: tech.name })"
-                        >
-                          {{ tech.name }}
-                        </a>
-                        <span v-else class="text-xs font-bold truncate">{{ tech.name }}</span>
+                <div class="flex items-center justify-between">
+                  <button
+                    type="button"
+                    class="text-[11px] font-semibold text-wnx-link hover:underline font-mono-version"
+                    @click="cycleColorFormat()"
+                  >
+                    {{ t('popup.colorFormatToggle', { format: colorFormat.toUpperCase() }) }}
+                  </button>
+                  <span
+                    v-if="copiedColorValue"
+                    aria-live="polite"
+                    class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-wnx-accent text-wnx-black"
+                  >
+                    {{ t('popup.copiedColor', { value: copiedColorValue }) }}
+                  </span>
+                </div>
 
-                        <span
-                          v-if="tech.version"
-                          class="px-1.5 py-0.5 rounded bg-wnx-surface border border-wnx-border text-[10px] font-mono-version font-semibold shrink-0"
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button
+                    v-for="color in filteredColors"
+                    :key="color.hex"
+                    type="button"
+                    class="flex items-center gap-2 rounded-wnx bg-wnx-elevated border border-wnx-border px-2 py-1.5 text-left hover:border-wnx-link transition-colors"
+                    :title="`${color.hex} | ${color.rgb} | ${color.hsl}`"
+                    @click="copyColor(color[colorFormat])"
+                  >
+                    <span
+                      class="w-4 h-4 rounded border border-wnx-border shrink-0"
+                      :style="{ backgroundColor: color.hex }"
+                    />
+                    <span class="min-w-0">
+                      <span class="block text-[11px] font-mono-version font-bold truncate">
+                        {{ color[colorFormat] }}
+                      </span>
+                      <span class="block text-[10px] text-wnx-muted truncate">
+                        {{ t(`colors.${color.role}`) }} · {{ color.percentage }}%
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Technology Items -->
+              <ul v-if="cat.items.length > 0" class="space-y-1.5">
+                <li
+                  v-for="tech in cat.items"
+                  :key="`${cat.id}-${tech.id}`"
+                  class="rounded-wnx bg-wnx-elevated border border-wnx-border px-2.5 py-1.5 flex flex-col gap-1"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <TechIconBadge :name="tech.name" />
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <a
+                            v-if="sanitizeWebsiteUrl(tech.website)"
+                            :href="sanitizeWebsiteUrl(tech.website)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-xs font-bold text-wnx-link hover:underline truncate"
+                            :aria-label="t('popup.visitWebsite', { name: tech.name })"
+                          >
+                            {{ tech.name }}
+                          </a>
+                          <span v-else class="text-xs font-bold truncate">{{ tech.name }}</span>
+
+                          <span
+                            v-if="tech.version"
+                            class="px-1.5 py-0.5 rounded bg-wnx-surface border border-wnx-border text-[10px] font-mono-version font-semibold shrink-0"
+                          >
+                            v{{ tech.version }}
+                          </span>
+                        </div>
+                        <p
+                          v-if="tech.impliedBy && tech.impliedBy.length > 0"
+                          class="text-[10px] text-wnx-muted truncate"
                         >
-                          v{{ tech.version }}
-                        </span>
+                          {{ t('popup.impliedBy', { source: tech.impliedBy.join(', ') }) }}
+                        </p>
                       </div>
-                      <p
-                        v-if="tech.impliedBy && tech.impliedBy.length > 0"
-                        class="text-[10px] text-wnx-muted truncate"
-                      >
-                        {{ t('popup.impliedBy', { source: tech.impliedBy.join(', ') }) }}
-                      </p>
                     </div>
+
+                    <span
+                      class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-wnx-accent text-wnx-black shrink-0 font-mono-version"
+                      :title="t('popup.confidence', { score: tech.confidence })"
+                    >
+                      {{ tech.confidence }}%
+                    </span>
                   </div>
 
-                  <span
-                    class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-wnx-accent text-wnx-black shrink-0 font-mono-version"
-                    :title="t('popup.confidence', { score: tech.confidence })"
-                  >
-                    {{ tech.confidence }}%
-                  </span>
-                </div>
-
-                <!-- Confidence progress indicator -->
-                <div
-                  class="w-full h-1 rounded-full bg-wnx-surface overflow-hidden"
-                  role="progressbar"
-                  :aria-valuenow="tech.confidence"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  :aria-label="t('popup.confidence', { score: tech.confidence })"
-                >
                   <div
-                    class="h-full rounded-full transition-all"
-                    :class="tech.confidence >= 80 ? 'bg-wnx-accent' : 'bg-wnx-primary'"
-                    :style="{ width: `${tech.confidence}%` }"
-                  />
-                </div>
-              </li>
-            </ul>
-          </div>
-        </article>
+                    class="w-full h-1 rounded-full bg-wnx-surface overflow-hidden"
+                    role="progressbar"
+                    :aria-valuenow="tech.confidence"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    :aria-label="t('popup.confidence', { score: tech.confidence })"
+                  >
+                    <div
+                      class="h-full rounded-full transition-all"
+                      :class="tech.confidence >= 80 ? 'bg-wnx-accent' : 'bg-wnx-primary'"
+                      :style="{ width: `${tech.confidence}%` }"
+                    />
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section
         v-else
-        class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-4 flex-1 flex items-center justify-center text-center"
+        class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-6 flex-1 flex items-center justify-center text-center"
       >
-        <p class="text-xs text-wnx-muted leading-relaxed">
+        <p class="text-xs text-wnx-muted leading-relaxed max-w-md">
           {{ t('popup.emptyHint') }}
         </p>
       </section>
-
-      <footer class="flex items-center justify-between pt-1">
-        <span class="text-[11px] text-wnx-muted">{{ t('popup.zeroPrivacy') }}</span>
-        <button
-          type="button"
-          :disabled="store.scanning || store.activeTab.status === 'unsupported'"
-          class="px-3.5 py-2 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors"
-          @click="store.scanActiveTab(true)"
-        >
-          {{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}
-        </button>
-      </footer>
     </main>
   </div>
 </template>
@@ -329,7 +344,6 @@ const { t } = useI18n()
 
 const searchQuery = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
-const collapsed = ref(new Set<CategoryId>())
 const colorFormat = ref<'hex' | 'rgb' | 'hsl'>('hex')
 const copiedColorValue = ref('')
 const summaryCopied = ref(false)
@@ -343,13 +357,6 @@ function onKeyDown(e: KeyboardEvent) {
 
 onMounted(() => window.addEventListener('keydown', onKeyDown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
-
-function toggleCategory(id: CategoryId) {
-  const next = new Set(collapsed.value)
-  if (next.has(id)) next.delete(id)
-  else next.add(id)
-  collapsed.value = next
-}
 
 function cycleColorFormat() {
   const order: Array<'hex' | 'rgb' | 'hsl'> = ['hex', 'rgb', 'hsl']
@@ -392,7 +399,6 @@ const visibleCategories = computed(() => {
     if (!enabled.has(catId)) continue
 
     let items = res.grouped[catId] ?? []
-    // Synthesize overall tech-stack summary from top primary technologies if no explicit meta-stack matched
     if (catId === 'tech-stack' && items.length === 0) {
       const summaryPool = res.technologies.filter((tech) =>
         tech.categories.some((c) =>
