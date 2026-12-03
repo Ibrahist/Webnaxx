@@ -1,28 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <span
-    class="w-6 h-6 rounded-lg bg-wnx-surface border border-wnx-border flex items-center justify-center text-[10px] font-bold text-wnx-link shrink-0 select-none"
+    class="w-6 h-6 rounded-lg bg-wnx-surface border border-wnx-border flex items-center justify-center text-xs text-wnx-link shrink-0 select-none"
     aria-hidden="true"
   >
-    {{ monogram }}
+    <i class="bi" :class="iconClass" />
   </span>
 </template>
 
 <script setup lang="ts">
+import type { CategoryId } from '@webnaxx/fingerprints'
 import { computed } from 'vue'
+import { getTechnologyIconClass } from '~/src/utils/icons'
 
-const props = defineProps<{
-  name: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    name: string
+    categories?: CategoryId[]
+  }>(),
+  {
+    categories: () => [],
+  },
+)
 
-const monogram = computed(() => {
-  const words = props.name
-    .trim()
-    .split(/[\s.-]+/)
-    .filter(Boolean)
-  if (words.length >= 2) {
-    return `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}`.toUpperCase()
-  }
-  return props.name.slice(0, 2).toUpperCase()
-})
+const iconClass = computed(() => getTechnologyIconClass(props.name, props.categories))
 </script>

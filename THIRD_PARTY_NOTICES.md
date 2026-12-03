@@ -43,3 +43,11 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 
 - **License:** Mozilla Public License 2.0 (MPL-2.0)
 - **Usage:** Cross-browser WebExtension promise API wrapper used in extension background, content, and UI scripts.
+
+---
+
+## `bootstrap-icons`
+
+- **Copyright:** Copyright (c) 2019-2025 The Bootstrap Authors
+- **License:** MIT License
+- **Usage:** Self-hosted `bootstrap-icons.woff2` icon font bundled locally for category and technology icons with zero external requests.

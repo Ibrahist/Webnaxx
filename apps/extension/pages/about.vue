@@ -165,7 +165,7 @@
             v-for="cat in categoryList"
             :key="cat.category"
             type="button"
-            class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors"
+            class="px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors inline-flex items-center gap-1.5"
             :class="
               selectedCategory === cat.category
                 ? 'bg-wnx-primary text-white border-wnx-primary'
@@ -173,7 +173,8 @@
             "
             @click="selectedCategory = cat.category"
           >
-            {{ formatCategoryLabel(cat.category) }} ({{ cat.technologies.length }})
+            <i class="bi" :class="getCategoryIconClass(cat.category)" aria-hidden="true" />
+            <span>{{ formatCategoryLabel(cat.category) }} ({{ cat.technologies.length }})</span>
           </button>
         </div>
 
@@ -377,6 +378,7 @@ import {
   type TechnologyFingerprint,
 } from '@webnaxx/fingerprints'
 import { computed, ref } from 'vue'
+import { getCategoryIconClass } from '~/src/utils/icons'
 
 const categoryList = CATEGORY_FINGERPRINT_FILES
 const selectedCategory = ref<CategoryId>('javascript-frameworks')

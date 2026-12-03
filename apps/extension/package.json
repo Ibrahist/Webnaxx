@@ -1,6 +1,6 @@
 {
   "name": "@webnaxx/extension",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
   "dependencies": {
     "@webnaxx/detector": "workspace:*",
     "@webnaxx/fingerprints": "workspace:*",
+    "bootstrap-icons": "^1.13.2",
     "pinia": "^2.3.1",
     "webextension-polyfill": "^0.12.0"
   },

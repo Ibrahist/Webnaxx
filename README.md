@@ -40,9 +40,9 @@ You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest
 
 1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
 2. Download the archive for your browser:
-   - **Chrome / Brave:** `webnaxx-chrome-v0.1.3.zip`
-   - **Microsoft Edge:** `webnaxx-edge-v0.1.3.zip`
-   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.3.zip`
+   - **Chrome / Brave:** `webnaxx-chrome-v0.1.4.zip`
+   - **Microsoft Edge:** `webnaxx-edge-v0.1.4.zip`
+   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.4.zip`
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
 
@@ -129,9 +129,9 @@ You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest
 
 1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
 2. Download the archive for your browser:
-   - **Chrome / Brave:** `webnaxx-chrome-v0.1.3.zip`
-   - **Microsoft Edge:** `webnaxx-edge-v0.1.3.zip`
-   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.3.zip`
+   - **Chrome / Brave:** `webnaxx-chrome-v0.1.4.zip`
+   - **Microsoft Edge:** `webnaxx-edge-v0.1.4.zip`
+   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.4.zip`
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
 

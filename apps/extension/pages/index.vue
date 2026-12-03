@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div class="w-[720px] min-h-[480px] flex flex-col bg-wnx-bg text-wnx-text">
+  <div class="w-[740px] min-h-[460px] flex flex-col bg-wnx-bg text-wnx-text">
     <AppNavbar compact />
 
-    <main class="w-full p-4 flex flex-col gap-3 flex-1">
+    <main class="w-full p-3 flex flex-col gap-2.5 flex-1">
       <!-- Web Preview Banner -->
       <div
         v-if="store.activeTab.tabId === null"
@@ -29,10 +29,10 @@
       </div>
 
       <!-- Top Bar: Active Tab Summary + Search & Export in Two Columns -->
-      <div class="grid grid-cols-2 gap-3 items-stretch">
+      <div class="grid grid-cols-2 gap-2.5 items-stretch">
         <!-- Active Tab Card -->
         <section
-          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm flex flex-col justify-between gap-1.5"
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-2.5 shadow-wnx-sm flex flex-col justify-between gap-1"
         >
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-wnx-muted">
@@ -55,45 +55,52 @@
             <p class="text-sm font-bold truncate" :title="store.activeTab.title">
               {{ store.scanResult?.title || store.activeTab.title || 'Loading...' }}
             </p>
-            <p class="text-[11px] text-wnx-muted truncate mt-0.5 font-mono-version">
+            <p class="text-[11px] text-wnx-muted truncate font-mono-version">
               {{ store.scanResult?.url || store.activeTab.url || '—' }}
             </p>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex items-center justify-between gap-2 pt-0.5">
             <p aria-live="polite" class="text-[11px] text-wnx-text truncate">
               {{ store.scanning ? t('popup.scanning') : store.activeTab.message }}
             </p>
             <button
               type="button"
               :disabled="store.scanning || store.activeTab.status === 'unsupported'"
-              class="px-3 py-1.5 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors shrink-0"
+              class="px-2.5 py-1 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white transition-colors shrink-0 inline-flex items-center gap-1"
               @click="store.scanActiveTab(true)"
             >
-              {{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}
+              <i class="bi bi-arrow-clockwise" aria-hidden="true" />
+              <span>{{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}</span>
             </button>
           </div>
         </section>
 
         <!-- Search + Export Card -->
         <section
-          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-3 shadow-wnx-sm flex flex-col justify-between gap-2"
+          class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-2.5 shadow-wnx-sm flex flex-col justify-between gap-1.5"
         >
           <div class="flex items-center gap-1.5">
             <label for="wnx-search" class="sr-only">{{ t('popup.searchPlaceholder') }}</label>
-            <input
-              id="wnx-search"
-              ref="searchInput"
-              v-model="searchQuery"
-              type="search"
-              :disabled="!store.scanResult"
-              :placeholder="t('popup.searchPlaceholder')"
-              class="flex-1 px-3 py-1.5 rounded-wnx text-xs bg-wnx-elevated border border-wnx-border text-wnx-text placeholder:text-wnx-muted disabled:opacity-50"
-            />
+            <div class="relative flex-1">
+              <i
+                class="bi bi-search absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-wnx-muted pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="wnx-search"
+                ref="searchInput"
+                v-model="searchQuery"
+                type="search"
+                :disabled="!store.scanResult"
+                :placeholder="t('popup.searchPlaceholder')"
+                class="w-full pl-7 pr-2.5 py-1 rounded-wnx text-xs bg-wnx-elevated border border-wnx-border text-wnx-text placeholder:text-wnx-muted disabled:opacity-50"
+              />
+            </div>
             <button
               v-if="searchQuery"
               type="button"
-              class="px-2.5 py-1.5 rounded-wnx text-xs font-semibold bg-wnx-elevated border border-wnx-border hover:border-wnx-link"
+              class="px-2 py-1 rounded-wnx text-xs font-semibold bg-wnx-elevated border border-wnx-border hover:border-wnx-link"
               @click="searchQuery = ''"
             >
               {{ t('popup.clearSearch') }}
@@ -102,13 +109,16 @@
 
           <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div class="flex items-center gap-1">
-              <span class="text-[11px] font-semibold text-wnx-muted mr-0.5">
+              <span
+                class="text-[11px] font-semibold text-wnx-muted mr-0.5 inline-flex items-center gap-1"
+              >
+                <i class="bi bi-download" aria-hidden="true" />
                 {{ t('popup.exportLabel') }}:
               </span>
               <button
                 type="button"
                 :disabled="!store.scanResult"
-                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                class="px-2 py-0.5 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
                 @click="downloadExport('json')"
               >
                 JSON
@@ -116,7 +126,7 @@
               <button
                 type="button"
                 :disabled="!store.scanResult"
-                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                class="px-2 py-0.5 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
                 @click="downloadExport('csv')"
               >
                 CSV
@@ -124,7 +134,7 @@
               <button
                 type="button"
                 :disabled="!store.scanResult"
-                class="px-2 py-1 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
+                class="px-2 py-0.5 rounded-wnx text-[11px] font-bold bg-wnx-elevated border border-wnx-border hover:border-wnx-link disabled:opacity-50"
                 @click="downloadExport('md')"
               >
                 MD
@@ -134,10 +144,11 @@
             <button
               type="button"
               :disabled="!store.scanResult"
-              class="px-2.5 py-1 rounded-wnx text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black disabled:opacity-50 transition-colors"
+              class="px-2.5 py-1 rounded-wnx text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black disabled:opacity-50 transition-colors inline-flex items-center gap-1"
               @click="copySummary()"
             >
-              {{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}
+              <i class="bi bi-clipboard-check" aria-hidden="true" />
+              <span>{{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}</span>
             </button>
           </div>
 
@@ -145,7 +156,7 @@
         </section>
       </div>
 
-      <!-- Always-Expanded Two-Column Category Grid -->
+      <!-- Tight Masonry Two-Column Category Layout (Zero Vacant Row Gaps) -->
       <section
         v-if="store.scanResult"
         aria-label="Detected technologies by category"
@@ -158,24 +169,31 @@
           {{ t('popup.noResults', { query: searchQuery }) }}
         </p>
 
-        <div v-else class="grid grid-cols-2 gap-3 items-start">
+        <div v-else class="columns-2 gap-2.5">
           <article
             v-for="cat in visibleCategories"
             :key="cat.id"
-            class="rounded-wnx-lg bg-wnx-surface border border-wnx-border overflow-hidden shadow-wnx-sm"
+            class="break-inside-avoid mb-2.5 rounded-wnx-lg bg-wnx-surface border border-wnx-border overflow-hidden shadow-wnx-sm"
           >
             <header
-              class="px-3 py-2 flex items-center justify-between gap-2 border-b border-wnx-border bg-wnx-surface"
+              class="px-2.5 py-1.5 flex items-center justify-between gap-2 border-b border-wnx-border bg-wnx-surface"
             >
-              <h2 class="text-xs font-bold">{{ t(`categories.${cat.id}`) }}</h2>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <i
+                  class="bi text-xs text-wnx-link shrink-0"
+                  :class="getCategoryIconClass(cat.id)"
+                  aria-hidden="true"
+                />
+                <h2 class="text-xs font-bold truncate">{{ t(`categories.${cat.id}`) }}</h2>
+              </div>
               <span
-                class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-primary text-white font-mono-version"
+                class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-wnx-primary text-white font-mono-version shrink-0"
               >
                 {{ cat.count }}
               </span>
             </header>
 
-            <div class="p-2.5 flex flex-col gap-2">
+            <div class="p-2 flex flex-col gap-1.5">
               <!-- Font Provenance List inside primary-fonts -->
               <ul v-if="cat.id === 'primary-fonts' && filteredFonts.length > 0" class="space-y-1.5">
                 <li
@@ -253,7 +271,7 @@
                 >
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
-                      <TechIconBadge :name="tech.name" />
+                      <TechIconBadge :name="tech.name" :categories="tech.categories" />
                       <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                           <a
@@ -337,6 +355,7 @@ import {
   formatShareableSummary,
   sanitizeWebsiteUrl,
 } from '~/src/utils/export'
+import { getCategoryIconClass } from '~/src/utils/icons'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()

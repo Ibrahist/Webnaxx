@@ -1,0 +1,238 @@
+/* SPDX-License-Identifier: MIT */
+/* Self-hosted Bootstrap Icons WOFF2 subset (zero external requests) */
+
+@font-face {
+  font-display: block;
+  font-family: 'bootstrap-icons';
+  src: url('../fonts/bootstrap-icons.woff2') format('woff2');
+}
+
+.bi::before,
+[class^='bi-']::before,
+[class*=' bi-']::before {
+  display: inline-block;
+  font-family: 'bootstrap-icons' !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-layers-fill::before {
+  content: '\f459';
+}
+.bi-fonts::before {
+  content: '\f3da';
+}
+.bi-palette-fill::before {
+  content: '\f4b0';
+}
+.bi-grid-1x2-fill::before {
+  content: '\f3f3';
+}
+.bi-bar-chart-line-fill::before {
+  content: '\f17b';
+}
+.bi-file-earmark-richtext-fill::before {
+  content: '\f382';
+}
+.bi-cloud-arrow-down-fill::before {
+  content: '\f294';
+}
+.bi-megaphone-fill::before {
+  content: '\f483';
+}
+.bi-badge-ad-fill::before {
+  content: '\f160';
+}
+.bi-braces-asterisk::before {
+  content: '\f70e';
+}
+.bi-box-seam-fill::before {
+  content: '\f7d3';
+}
+.bi-terminal-fill::before {
+  content: '\f5c2';
+}
+.bi-cpu-fill::before {
+  content: '\f2d5';
+}
+
+.bi-wordpress::before {
+  content: '\f669';
+}
+.bi-bootstrap-fill::before {
+  content: '\f1a6';
+}
+.bi-google::before {
+  content: '\f3f0';
+}
+.bi-microsoft::before {
+  content: '\f65d';
+}
+.bi-meta::before {
+  content: '\f6a1';
+}
+.bi-stripe::before {
+  content: '\f847';
+}
+.bi-paypal::before {
+  content: '\f662';
+}
+.bi-github::before {
+  content: '\f3ed';
+}
+.bi-filetype-php::before {
+  content: '\f757';
+}
+.bi-filetype-py::before {
+  content: '\f75c';
+}
+.bi-filetype-rb::before {
+  content: '\f75e';
+}
+.bi-filetype-java::before {
+  content: '\f74a';
+}
+.bi-filetype-tsx::before {
+  content: '\f764';
+}
+.bi-filetype-css::before {
+  content: '\f742';
+}
+.bi-filetype-html::before {
+  content: '\f749';
+}
+.bi-filetype-js::before {
+  content: '\f74c';
+}
+.bi-filetype-svg::before {
+  content: '\f762';
+}
+.bi-filetype-woff::before {
+  content: '\f768';
+}
+.bi-shield-lock-fill::before {
+  content: '\f537';
+}
+.bi-cloud-fill::before {
+  content: '\f29e';
+}
+.bi-lightning-charge-fill::before {
+  content: '\f46c';
+}
+.bi-shop::before {
+  content: '\f543';
+}
+.bi-cart-fill::before {
+  content: '\f23d';
+}
+.bi-robot::before {
+  content: '\f6b1';
+}
+.bi-phone-fill::before {
+  content: '\f4e2';
+}
+.bi-speedometer2::before {
+  content: '\f580';
+}
+.bi-globe2::before {
+  content: '\f3ef';
+}
+.bi-code-slash::before {
+  content: '\f2c6';
+}
+.bi-window-stack::before {
+  content: '\f6d2';
+}
+.bi-graph-up-arrow::before {
+  content: '\f673';
+}
+.bi-bullseye::before {
+  content: '\f1de';
+}
+.bi-hdd-network-fill::before {
+  content: '\f40c';
+}
+.bi-braces::before {
+  content: '\f1c9';
+}
+.bi-search::before {
+  content: '\f52a';
+}
+.bi-download::before {
+  content: '\f30a';
+}
+.bi-clipboard-check::before {
+  content: '\f28b';
+}
+.bi-arrow-clockwise::before {
+  content: '\f116';
+}
+.bi-sliders::before {
+  content: '\f56b';
+}
+.bi-info-circle::before {
+  content: '\f431';
+}
+.bi-apple::before {
+  content: '\f65b';
+}
+.bi-android2::before {
+  content: '\f7d1';
+}
+.bi-amazon::before {
+  content: '\f68d';
+}
+.bi-linkedin::before {
+  content: '\f472';
+}
+.bi-tiktok::before {
+  content: '\f6cc';
+}
+.bi-pinterest::before {
+  content: '\f663';
+}
+.bi-reddit::before {
+  content: '\f650';
+}
+.bi-snapchat::before {
+  content: '\f665';
+}
+.bi-twitter-x::before {
+  content: '\f8db';
+}
+.bi-youtube::before {
+  content: '\f62b';
+}
+.bi-database-fill::before {
+  content: '\f8be';
+}
+.bi-lock-fill::before {
+  content: '\f47a';
+}
+.bi-envelope-fill::before {
+  content: '\f32c';
+}
+.bi-chat-dots-fill::before {
+  content: '\f249';
+}
+.bi-credit-card-fill::before {
+  content: '\f2db';
+}
+.bi-tag-fill::before {
+  content: '\f5af';
+}
+.bi-code-square::before {
+  content: '\f2c7';
+}
+.bi-puzzle-fill::before {
+  content: '\f502';
+}
+.bi-diagram-3-fill::before {
+  content: '\f2ed';
+}
