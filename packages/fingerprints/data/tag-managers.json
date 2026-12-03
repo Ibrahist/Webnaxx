@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "category": "tag-managers",
+  "technologies": [
+    {
+      "name": "Tealium iQ",
+      "categories": ["tag-managers"],
+      "website": "https://tealium.com",
+      "icon": "tealium.svg",
+      "scripts": ["tags\\.tiqcdn\\.com/utag/"],
+      "js": { "utag.link": "", "utag_data": "" }
+    },
+    {
+      "name": "Adobe Experience Platform Launch",
+      "categories": ["tag-managers"],
+      "website": "https://business.adobe.com/products/experience-platform/launch.html",
+      "icon": "adobe-launch.svg",
+      "scripts": ["assets\\.adobedtm\\.com/"],
+      "js": { "_satellite.track": "" }
+    },
+    {
+      "name": "Matomo Tag Manager",
+      "categories": ["tag-managers"],
+      "website": "https://matomo.org/tag-manager/",
+      "icon": "matomo-tm.svg",
+      "scripts": ["/container_[a-zA-Z0-9]+\\.js"],
+      "js": { "MatomoTagManager": "" }
+    },
+    {
+      "name": "Piwik PRO Tag Manager",
+      "categories": ["tag-managers"],
+      "website": "https://piwik.pro",
+      "icon": "piwik-pro.svg",
+      "scripts": ["containers\\.piwik\\.pro/"],
+      "js": { "ppms.tm": "" }
+    },
+    {
+      "name": "Commanders Act",
+      "categories": ["tag-managers"],
+      "website": "https://www.commandersact.com",
+      "icon": "commandersact.svg",
+      "scripts": ["cdn\\.tagcommander\\.com/"],
+      "js": { "tC": "" }
+    },
+    {
+      "name": "Ensighten",
+      "categories": ["tag-managers"],
+      "website": "https://www.ensighten.com",
+      "icon": "ensighten.svg",
+      "scripts": ["nexus\\.ensighten\\.com/"],
+      "js": { "Bootstrapper.ensightenOptions": "" }
+    },
+    {
+      "name": "RudderStack",
+      "categories": ["tag-managers", "analytics"],
+      "website": "https://www.rudderstack.com",
+      "icon": "rudderstack.svg",
+      "scripts": ["cdn\\.rudderlabs\\.com/"],
+      "js": { "rudderanalytics": "" }
+    },
+    {
+      "name": "Snowplow",
+      "categories": ["tag-managers", "analytics"],
+      "website": "https://snowplow.io",
+      "icon": "snowplow.svg",
+      "scripts": ["/sp\\.js"],
+      "js": { "snowplow": "" }
+    },
+    {
+      "name": "Jitsu",
+      "categories": ["tag-managers", "analytics"],
+      "website": "https://jitsu.com",
+      "icon": "jitsu.svg",
+      "scripts": ["/p\\.js", "jitsu\\.com/"],
+      "js": { "jitsu": "" }
+    },
+    {
+      "name": "Cloudflare Zaraz",
+      "categories": ["tag-managers", "performance"],
+      "website": "https://www.cloudflare.com/application-services/products/zaraz/",
+      "icon": "zaraz.svg",
+      "scripts": ["/cdn-cgi/zaraz/"],
+      "js": { "zaraz.track": "" },
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "Freshpaint",
+      "categories": ["tag-managers"],
+      "website": "https://www.freshpaint.io",
+      "icon": "freshpaint.svg",
+      "scripts": ["perfalytics\\.com/"],
+      "js": { "freshpaint.track": "" }
+    },
+    {
+      "name": "Qubit Opentag",
+      "categories": ["tag-managers"],
+      "website": "https://www.qubit.com",
+      "icon": "qubit.svg",
+      "scripts": ["d3c3cq33003psk\\.cloudfront\\.net/opentag-"],
+      "js": { "universal_variable": "" }
+    },
+    {
+      "name": "Signal Tag Management",
+      "categories": ["tag-managers"],
+      "website": "https://www.signal.co",
+      "icon": "signal.svg",
+      "scripts": ["s\\.btstatic\\.com/tag\\.js"],
+      "js": { "BrightTag": "" }
+    },
+    {
+      "name": "OpenTag",
+      "categories": ["tag-managers"],
+      "website": "https://www.qubit.com",
+      "icon": "opentag.svg",
+      "js": { "opentag": "" }
+    },
+    {
+      "name": "ObservePoint",
+      "categories": ["tag-managers"],
+      "website": "https://www.observepoint.com",
+      "icon": "observepoint.svg",
+      "js": { "opTag": "" }
+    }
+  ]
+}

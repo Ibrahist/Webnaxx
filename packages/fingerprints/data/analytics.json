@@ -19,7 +19,7 @@
     },
     {
       "name": "Google Tag Manager",
-      "categories": ["analytics"],
+      "categories": ["analytics", "tag-managers"],
       "website": "https://tagmanager.google.com",
       "icon": "gtm.svg",
       "scripts": ["googletagmanager\\.com/gtm\\.js"],

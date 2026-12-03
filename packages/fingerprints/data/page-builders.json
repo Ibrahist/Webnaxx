@@ -1,0 +1,129 @@
+{
+  "version": "1.0.0",
+  "category": "page-builders",
+  "technologies": [
+    {
+      "name": "Elementor",
+      "categories": ["page-builders", "wordpress-plugins"],
+      "website": "https://elementor.com",
+      "icon": "elementor.svg",
+      "meta": { "generator": ["Elementor\\s+([\\d.]+)\\;version:\\1"] },
+      "html": ["class=\"[^\"]*elementor-element", "/wp-content/plugins/elementor/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Divi",
+      "categories": ["page-builders"],
+      "website": "https://www.elegantthemes.com/gallery/divi/",
+      "icon": "divi.svg",
+      "html": ["/themes/Divi/", "class=\"[^\"]*et_pb_section"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "WPBakery",
+      "categories": ["page-builders", "wordpress-plugins"],
+      "website": "https://wpbakery.com",
+      "icon": "wpbakery.svg",
+      "meta": { "generator": ["Powered by WPBakery Page Builder"] },
+      "html": ["class=\"[^\"]*vc_row"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Beaver Builder",
+      "categories": ["page-builders", "wordpress-plugins"],
+      "website": "https://www.wpbeaverbuilder.com",
+      "icon": "beaverbuilder.svg",
+      "html": ["class=\"[^\"]*fl-builder-content"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Bricks Builder",
+      "categories": ["page-builders"],
+      "website": "https://bricksbuilder.io",
+      "icon": "bricks.svg",
+      "html": ["class=\"[^\"]*brxe-section", "/themes/bricks/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Oxygen Builder",
+      "categories": ["page-builders", "wordpress-plugins"],
+      "website": "https://oxygenbuilder.com",
+      "icon": "oxygen.svg",
+      "html": ["class=\"[^\"]*ct-section", "/plugins/oxygen/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Brizy",
+      "categories": ["page-builders", "wordpress-plugins"],
+      "website": "https://www.brizy.io",
+      "icon": "brizy.svg",
+      "html": ["class=\"[^\"]*brz-section", "/plugins/brizy/"]
+    },
+    {
+      "name": "Framer",
+      "categories": ["page-builders"],
+      "website": "https://www.framer.com",
+      "icon": "framer.svg",
+      "meta": { "generator": ["^Framer"] },
+      "html": ["framerusercontent\\.com/", "data-framer-hydrate"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Carrd",
+      "categories": ["page-builders"],
+      "website": "https://carrd.co",
+      "icon": "carrd.svg",
+      "html": ["carrd\\.co", "data-carrd-"],
+      "url": ["\\.carrd\\.co$"]
+    },
+    {
+      "name": "Unbounce",
+      "categories": ["page-builders"],
+      "website": "https://unbounce.com",
+      "icon": "unbounce.svg",
+      "scripts": ["ubembed\\.com/"],
+      "html": ["class=\"[^\"]*lp-pom-root"],
+      "js": { "ub.page": "" }
+    },
+    {
+      "name": "Instapage",
+      "categories": ["page-builders"],
+      "website": "https://instapage.com",
+      "icon": "instapage.svg",
+      "html": ["instapage\\.com/", "data-instapage"],
+      "js": { "__instapage": "" }
+    },
+    {
+      "name": "Leadpages",
+      "categories": ["page-builders"],
+      "website": "https://www.leadpages.com",
+      "icon": "leadpages.svg",
+      "scripts": ["static\\.leadpages\\.net/"],
+      "html": ["leadpages\\.net/"]
+    },
+    {
+      "name": "Shogun",
+      "categories": ["page-builders"],
+      "website": "https://getshogun.com",
+      "icon": "shogun.svg",
+      "html": ["class=\"[^\"]*shogun-root", "getshogun\\.com/"]
+    },
+    {
+      "name": "GemPages",
+      "categories": ["page-builders"],
+      "website": "https://gempages.net",
+      "icon": "gempages.svg",
+      "html": ["gempages\\.net/", "class=\"[^\"]*gf_"],
+      "implies": ["Shopify"]
+    },
+    {
+      "name": "PageFly",
+      "categories": ["page-builders"],
+      "website": "https://pagefly.io",
+      "icon": "pagefly.svg",
+      "html": ["__pf=", "data-pf-type"],
+      "scripts": ["cdn\\.pagefly\\.io/"],
+      "implies": ["Shopify"]
+    }
+  ]
+}

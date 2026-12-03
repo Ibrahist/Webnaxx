@@ -424,8 +424,12 @@ const visibleCategories = computed(() => {
           [
             'javascript-frameworks',
             'cms',
+            'ecommerce',
             'programming-languages',
             'ui-frameworks',
+            'web-servers',
+            'paas',
+            'databases',
             'cdn',
           ].includes(c),
         ),

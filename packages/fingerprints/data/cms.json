@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "WordPress",
-      "categories": ["cms"],
+      "categories": ["cms", "blogs"],
       "website": "https://wordpress.org",
       "icon": "wordpress.svg",
       "meta": {
@@ -23,7 +23,7 @@
     },
     {
       "name": "Shopify",
-      "categories": ["cms"],
+      "categories": ["cms", "ecommerce"],
       "website": "https://www.shopify.com",
       "icon": "shopify.svg",
       "headers": {
@@ -83,7 +83,7 @@
     },
     {
       "name": "Ghost",
-      "categories": ["cms"],
+      "categories": ["cms", "blogs"],
       "website": "https://ghost.org",
       "icon": "ghost.svg",
       "meta": {
@@ -117,7 +117,7 @@
     },
     {
       "name": "Magento",
-      "categories": ["cms"],
+      "categories": ["cms", "ecommerce"],
       "website": "https://business.adobe.com/products/magento/magento-commerce.html",
       "icon": "magento.svg",
       "cookies": {
@@ -130,7 +130,7 @@
     },
     {
       "name": "WooCommerce",
-      "categories": ["cms"],
+      "categories": ["cms", "ecommerce", "wordpress-plugins"],
       "website": "https://woocommerce.com",
       "icon": "woocommerce.svg",
       "meta": {
@@ -142,7 +142,7 @@
     },
     {
       "name": "PrestaShop",
-      "categories": ["cms"],
+      "categories": ["cms", "ecommerce"],
       "website": "https://prestashop.com",
       "icon": "prestashop.svg",
       "meta": {
@@ -193,7 +193,7 @@
     },
     {
       "name": "Hugo",
-      "categories": ["cms"],
+      "categories": ["cms", "blogs"],
       "website": "https://gohugo.io",
       "icon": "hugo.svg",
       "meta": {

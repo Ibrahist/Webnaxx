@@ -1,0 +1,126 @@
+{
+  "version": "1.0.0",
+  "category": "performance",
+  "technologies": [
+    {
+      "name": "Cloudflare Rocket Loader",
+      "categories": ["performance"],
+      "website": "https://developers.cloudflare.com/speed/optimization/content/rocket-loader/",
+      "icon": "rocket-loader.svg",
+      "scripts": ["rocket-loader\\.min\\.js"],
+      "html": ["data-cf-settings="],
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "NitroPack",
+      "categories": ["performance"],
+      "website": "https://nitropack.io",
+      "icon": "nitropack.svg",
+      "headers": { "x-nitro-cache": "" },
+      "html": ["nitropack", "nitro-telemetry"]
+    },
+    {
+      "name": "WP Rocket",
+      "categories": ["performance", "wordpress-plugins"],
+      "website": "https://wp-rocket.me",
+      "icon": "wprocket.svg",
+      "html": ["<!-- This website is like a Rocket", "data-rocket-lazyload"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Autoptimize",
+      "categories": ["performance", "wordpress-plugins"],
+      "website": "https://autoptimize.com",
+      "icon": "autoptimize.svg",
+      "html": ["/wp-content/cache/autoptimize/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "LiteSpeed Cache",
+      "categories": ["performance", "wordpress-plugins"],
+      "website": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
+      "icon": "litespeed-cache.svg",
+      "headers": { "x-litespeed-cache": "" },
+      "html": ["<!-- Page optimized by LiteSpeed Cache"],
+      "implies": ["LiteSpeed"]
+    },
+    {
+      "name": "W3 Total Cache",
+      "categories": ["performance", "wordpress-plugins"],
+      "website": "https://www.boldgrid.com/w3-total-cache/",
+      "icon": "w3tc.svg",
+      "html": ["Performance optimized by W3 Total Cache"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Partytown",
+      "categories": ["performance"],
+      "website": "https://partytown.builder.io",
+      "icon": "partytown.svg",
+      "scripts": ["/~partytown/"],
+      "html": ["type=\"text/partytown\""]
+    },
+    {
+      "name": "Quicklink",
+      "categories": ["performance"],
+      "website": "https://getquick.link",
+      "icon": "quicklink.svg",
+      "scripts": ["/quicklink(?:\\.umd)?\\.js"],
+      "js": { "quicklink.listen": "" }
+    },
+    {
+      "name": "Instant.page",
+      "categories": ["performance"],
+      "website": "https://instant.page",
+      "icon": "instantpage.svg",
+      "scripts": ["instant\\.page/"]
+    },
+    {
+      "name": "lazysizes",
+      "categories": ["performance"],
+      "website": "https://github.com/aFarkas/lazysizes",
+      "icon": "lazysizes.svg",
+      "scripts": ["/lazysizes(?:\\.min)?\\.js"],
+      "js": { "lazySizes": "" }
+    },
+    {
+      "name": "Speculation Rules API",
+      "categories": ["performance"],
+      "website": "https://developer.mozilla.org/docs/Web/API/Speculation_Rules_API",
+      "icon": "speculation.svg",
+      "html": ["type=\"speculationrules\""]
+    },
+    {
+      "name": "New Relic Browser",
+      "categories": ["performance"],
+      "website": "https://newrelic.com/platform/browser-monitoring",
+      "icon": "newrelic.svg",
+      "scripts": ["js-agent\\.newrelic\\.com/", "bam\\.nr-data\\.net/"],
+      "js": { "NREUM": "" }
+    },
+    {
+      "name": "SpeedCurve",
+      "categories": ["performance"],
+      "website": "https://www.speedcurve.com",
+      "icon": "speedcurve.svg",
+      "scripts": ["cdn\\.speedcurve\\.com/js/lux\\.js"],
+      "js": { "LUX": "" }
+    },
+    {
+      "name": "Raygun",
+      "categories": ["performance"],
+      "website": "https://raygun.com",
+      "icon": "raygun.svg",
+      "scripts": ["cdn\\.raygun\\.io/raygun4js/"],
+      "js": { "Raygun": "" }
+    },
+    {
+      "name": "Cloudflare Polish",
+      "categories": ["performance"],
+      "website": "https://developers.cloudflare.com/images/polish/",
+      "icon": "cf-polish.svg",
+      "headers": { "cf-polished": "" },
+      "implies": ["Cloudflare"]
+    }
+  ]
+}

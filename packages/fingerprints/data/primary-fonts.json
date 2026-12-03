@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "Google Fonts",
-      "categories": ["primary-fonts"],
+      "categories": ["primary-fonts", "font-scripts"],
       "website": "https://fonts.google.com",
       "icon": "google-fonts.svg",
       "html": ["fonts\\.googleapis\\.com/css", "fonts\\.gstatic\\.com/"],
@@ -12,7 +12,7 @@
     },
     {
       "name": "Adobe Fonts",
-      "categories": ["primary-fonts"],
+      "categories": ["primary-fonts", "font-scripts"],
       "website": "https://fonts.adobe.com",
       "icon": "adobe-fonts.svg",
       "html": ["use\\.typekit\\.net/"],

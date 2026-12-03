@@ -1,0 +1,130 @@
+{
+  "version": "1.0.0",
+  "category": "security",
+  "technologies": [
+    {
+      "name": "Cloudflare Bot Management",
+      "categories": ["security"],
+      "website": "https://www.cloudflare.com/products/bot-management/",
+      "icon": "cloudflare-security.svg",
+      "cookies": { "__cf_bm": "" },
+      "scripts": ["/cdn-cgi/challenge-platform/"],
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "DataDome",
+      "categories": ["security"],
+      "website": "https://datadome.co",
+      "icon": "datadome.svg",
+      "headers": { "x-datadome": "" },
+      "cookies": { "datadome": "" },
+      "scripts": ["js\\.datadome\\.co/"]
+    },
+    {
+      "name": "HUMAN (PerimeterX)",
+      "categories": ["security"],
+      "website": "https://www.humansecurity.com",
+      "icon": "perimeterx.svg",
+      "cookies": { "_px3": "", "_pxvid": "" },
+      "scripts": ["client\\.perimeterx\\.net/"]
+    },
+    {
+      "name": "Akamai Bot Manager",
+      "categories": ["security"],
+      "website": "https://www.akamai.com/products/bot-manager",
+      "icon": "akamai-bot.svg",
+      "cookies": { "_abck": "", "bm_sz": "" },
+      "implies": ["Akamai"]
+    },
+    {
+      "name": "AWS WAF",
+      "categories": ["security"],
+      "website": "https://aws.amazon.com/waf/",
+      "icon": "awswaf.svg",
+      "cookies": { "aws-waf-token": "" },
+      "headers": { "x-amzn-waf-action": "" }
+    },
+    {
+      "name": "ModSecurity",
+      "categories": ["security"],
+      "website": "https://modsecurity.org",
+      "icon": "modsecurity.svg",
+      "headers": { "server": ["mod_security", "Mod_Security"] }
+    },
+    {
+      "name": "Arkose Labs",
+      "categories": ["security"],
+      "website": "https://www.arkoselabs.com",
+      "icon": "arkose.svg",
+      "scripts": ["arkoselabs\\.com/", "funcaptcha\\.com/"],
+      "js": { "ArkoseEnforcement": "" }
+    },
+    {
+      "name": "OneTrust",
+      "categories": ["security"],
+      "website": "https://www.onetrust.com",
+      "icon": "onetrust.svg",
+      "scripts": ["cdn\\.cookielaw\\.org/scripttemplates/otSDKStub\\.js"],
+      "cookies": { "OptanonConsent": "" },
+      "js": { "OneTrust": "" }
+    },
+    {
+      "name": "Cookiebot",
+      "categories": ["security"],
+      "website": "https://www.cookiebot.com",
+      "icon": "cookiebot.svg",
+      "scripts": ["consent\\.cookiebot\\.com/uc\\.js"],
+      "cookies": { "CookieConsent": "" },
+      "js": { "Cookiebot": "" }
+    },
+    {
+      "name": "CookieYes",
+      "categories": ["security"],
+      "website": "https://www.cookieyes.com",
+      "icon": "cookieyes.svg",
+      "scripts": ["cdn-cookieyes\\.com/client_data/"],
+      "cookies": { "cookieyes-consent": "" }
+    },
+    {
+      "name": "Osano",
+      "categories": ["security"],
+      "website": "https://www.osano.com",
+      "icon": "osano.svg",
+      "scripts": ["cmp\\.osano\\.com/"],
+      "js": { "Osano": "" }
+    },
+    {
+      "name": "TrustArc",
+      "categories": ["security"],
+      "website": "https://trustarc.com",
+      "icon": "trustarc.svg",
+      "scripts": ["consent\\.trustarc\\.com/"],
+      "js": { "truste": "" }
+    },
+    {
+      "name": "Usercentrics",
+      "categories": ["security"],
+      "website": "https://usercentrics.com",
+      "icon": "usercentrics.svg",
+      "scripts": ["app\\.usercentrics\\.eu/"],
+      "js": { "UC_UI": "" }
+    },
+    {
+      "name": "Auth0",
+      "categories": ["security"],
+      "website": "https://auth0.com",
+      "icon": "auth0.svg",
+      "scripts": ["cdn\\.auth0\\.com/js/auth0"],
+      "js": { "auth0": "" }
+    },
+    {
+      "name": "Clerk",
+      "categories": ["security"],
+      "website": "https://clerk.com",
+      "icon": "clerk.svg",
+      "scripts": ["clerk\\.browser\\.js", "\\.clerk\\.accounts\\.dev"],
+      "cookies": { "__clerk_db_jwt": "" },
+      "js": { "Clerk": "" }
+    }
+  ]
+}

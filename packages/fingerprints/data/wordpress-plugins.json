@@ -1,0 +1,133 @@
+{
+  "version": "1.0.0",
+  "category": "wordpress-plugins",
+  "technologies": [
+    {
+      "name": "Yoast SEO",
+      "categories": ["wordpress-plugins"],
+      "website": "https://yoast.com",
+      "icon": "yoast.svg",
+      "html": [
+        "<!-- This site is optimized with the Yoast SEO plugin",
+        "class=\"yoast-schema-graph\""
+      ],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Rank Math",
+      "categories": ["wordpress-plugins"],
+      "website": "https://rankmath.com",
+      "icon": "rankmath.svg",
+      "html": ["<!-- Search Engine Optimization by Rank Math", "class=\"rank-math-schema\""],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Contact Form 7",
+      "categories": ["wordpress-plugins"],
+      "website": "https://contactform7.com",
+      "icon": "cf7.svg",
+      "html": ["class=\"[^\"]*wpcf7", "/wp-content/plugins/contact-form-7/"],
+      "scripts": ["/plugins/contact-form-7/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "WPForms",
+      "categories": ["wordpress-plugins"],
+      "website": "https://wpforms.com",
+      "icon": "wpforms.svg",
+      "html": ["class=\"[^\"]*wpforms-container", "/plugins/wpforms"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Gravity Forms",
+      "categories": ["wordpress-plugins"],
+      "website": "https://www.gravityforms.com",
+      "icon": "gravityforms.svg",
+      "html": ["class=\"[^\"]*gform_wrapper", "/plugins/gravityforms/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Jetpack",
+      "categories": ["wordpress-plugins"],
+      "website": "https://jetpack.com",
+      "icon": "jetpack.svg",
+      "html": ["/plugins/jetpack/", "jetpack-lazy-image"],
+      "scripts": ["stats\\.wp\\.com/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Akismet",
+      "categories": ["wordpress-plugins", "security"],
+      "website": "https://akismet.com",
+      "icon": "akismet.svg",
+      "html": ["/plugins/akismet/", "akismet_comment_nonce"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Advanced Custom Fields",
+      "categories": ["wordpress-plugins"],
+      "website": "https://www.advancedcustomfields.com",
+      "icon": "acf.svg",
+      "html": ["/plugins/advanced-custom-fields", "data-acf-"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Wordfence",
+      "categories": ["wordpress-plugins", "security"],
+      "website": "https://www.wordfence.com",
+      "icon": "wordfence.svg",
+      "html": ["/plugins/wordfence/", "wordfence_lh"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Slider Revolution",
+      "categories": ["wordpress-plugins"],
+      "website": "https://www.sliderrevolution.com",
+      "icon": "revslider.svg",
+      "html": ["class=\"[^\"]*rev_slider", "/plugins/revslider/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "MonsterInsights",
+      "categories": ["wordpress-plugins", "analytics"],
+      "website": "https://www.monsterinsights.com",
+      "icon": "monsterinsights.svg",
+      "html": ["<!-- This site uses the Google Analytics by MonsterInsights", "mi_version"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "WPML",
+      "categories": ["wordpress-plugins"],
+      "website": "https://wpml.org",
+      "icon": "wpml.svg",
+      "meta": { "generator": ["WPML ver:([\\d.]+)\\;version:\\1"] },
+      "html": ["/plugins/sitepress-multilingual-cms/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Polylang",
+      "categories": ["wordpress-plugins"],
+      "website": "https://polylang.pro",
+      "icon": "polylang.svg",
+      "cookies": { "pll_language": "" },
+      "html": ["/plugins/polylang/"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Smush",
+      "categories": ["wordpress-plugins", "performance"],
+      "website": "https://wpmudev.com/project/wp-smush-pro/",
+      "icon": "smush.svg",
+      "html": ["/plugins/wp-smush", "smush-lazyload"],
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "All in One SEO",
+      "categories": ["wordpress-plugins"],
+      "website": "https://aioseo.com",
+      "icon": "aioseo.svg",
+      "html": ["<!-- All in One SEO ([\\d.]+)\\;version:\\1", "class=\"aioseo-schema\""],
+      "implies": ["WordPress"]
+    }
+  ]
+}

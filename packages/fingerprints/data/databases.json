@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "category": "databases",
+  "technologies": [
+    {
+      "name": "Supabase",
+      "categories": ["databases", "paas"],
+      "website": "https://supabase.com",
+      "icon": "supabase.svg",
+      "scripts": ["@supabase/supabase-js", "\\.supabase\\.co/"],
+      "html": ["\\.supabase\\.co"],
+      "cookies": { "sb-access-token": "", "sb-refresh-token": "" }
+    },
+    {
+      "name": "Firebase",
+      "categories": ["databases", "paas"],
+      "website": "https://firebase.google.com",
+      "icon": "firebase.svg",
+      "scripts": ["gstatic\\.com/firebasejs/([\\d.]+)/\\;version:\\1", "firebaseapp\\.com/"],
+      "js": { "firebase.SDK_VERSION": "^([\\d.]+)\\;version:\\1" }
+    },
+    {
+      "name": "MongoDB Realm",
+      "categories": ["databases"],
+      "website": "https://www.mongodb.com",
+      "icon": "mongodb.svg",
+      "scripts": ["realm-web", "stitch\\.mongodb\\.com/"]
+    },
+    {
+      "name": "PlanetScale",
+      "categories": ["databases"],
+      "website": "https://planetscale.com",
+      "icon": "planetscale.svg",
+      "html": ["planetscale\\.com"],
+      "headers": { "x-pscale-": "" }
+    },
+    {
+      "name": "Neon",
+      "categories": ["databases"],
+      "website": "https://neon.tech",
+      "icon": "neon.svg",
+      "html": ["\\.neon\\.tech"],
+      "scripts": ["@neondatabase/serverless"]
+    },
+    {
+      "name": "Turso",
+      "categories": ["databases"],
+      "website": "https://turso.tech",
+      "icon": "turso.svg",
+      "html": ["\\.turso\\.io"]
+    },
+    {
+      "name": "Upstash",
+      "categories": ["databases"],
+      "website": "https://upstash.com",
+      "icon": "upstash.svg",
+      "html": ["\\.upstash\\.io"]
+    },
+    {
+      "name": "Redis",
+      "categories": ["databases"],
+      "website": "https://redis.io",
+      "icon": "redis.svg",
+      "headers": { "x-redis-cache": "" }
+    },
+    {
+      "name": "PostgreSQL",
+      "categories": ["databases"],
+      "website": "https://www.postgresql.org",
+      "icon": "postgresql.svg",
+      "headers": { "x-powered-by": ["PostgREST"] }
+    },
+    {
+      "name": "MySQL",
+      "categories": ["databases"],
+      "website": "https://www.mysql.com",
+      "icon": "mysql.svg",
+      "html": ["mysqli?_connect\\("]
+    },
+    {
+      "name": "SQLite",
+      "categories": ["databases"],
+      "website": "https://www.sqlite.org",
+      "icon": "sqlite.svg",
+      "scripts": ["sql-wasm\\.js", "wa-sqlite"]
+    },
+    {
+      "name": "Appwrite",
+      "categories": ["databases", "paas"],
+      "website": "https://appwrite.io",
+      "icon": "appwrite.svg",
+      "headers": { "x-appwrite-": "" },
+      "cookies": { "a_session_": "" }
+    },
+    {
+      "name": "PocketBase",
+      "categories": ["databases"],
+      "website": "https://pocketbase.io",
+      "icon": "pocketbase.svg",
+      "html": ["/api/collections/", "pb_auth"],
+      "implies": ["Go"]
+    },
+    {
+      "name": "Convex",
+      "categories": ["databases"],
+      "website": "https://www.convex.dev",
+      "icon": "convex.svg",
+      "html": ["\\.convex\\.cloud"]
+    },
+    {
+      "name": "Algolia",
+      "categories": ["databases"],
+      "website": "https://www.algolia.com",
+      "icon": "algolia.svg",
+      "scripts": ["algoliasearch", "cdn\\.jsdelivr\\.net/npm/instantsearch"],
+      "js": { "algoliasearch": "" }
+    }
+  ]
+}

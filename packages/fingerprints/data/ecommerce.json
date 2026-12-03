@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "category": "ecommerce",
+  "technologies": [
+    {
+      "name": "BigCommerce",
+      "categories": ["ecommerce"],
+      "website": "https://www.bigcommerce.com",
+      "icon": "bigcommerce.svg",
+      "scripts": ["cdn\\d+\\.bigcommerce\\.com/", "bigcommerce\\.com/"],
+      "js": { "BCData": "" },
+      "headers": { "x-bc-storefront-type": "" }
+    },
+    {
+      "name": "OpenCart",
+      "categories": ["ecommerce"],
+      "website": "https://www.opencart.com",
+      "icon": "opencart.svg",
+      "html": ["catalog/view/theme/", "index\\.php\\?route=product/"],
+      "cookies": { "OCSESSID": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Shopware",
+      "categories": ["ecommerce"],
+      "website": "https://www.shopware.com",
+      "icon": "shopware.svg",
+      "meta": { "generator": ["^Shopware"] },
+      "cookies": { "sw-cache-hash": "", "session-": "\\;confidence:25" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Ecwid",
+      "categories": ["ecommerce"],
+      "website": "https://www.ecwid.com",
+      "icon": "ecwid.svg",
+      "scripts": ["app\\.ecwid\\.com/script\\.js"],
+      "js": { "Ecwid.OnAPILoaded": "" }
+    },
+    {
+      "name": "Snipcart",
+      "categories": ["ecommerce"],
+      "website": "https://snipcart.com",
+      "icon": "snipcart.svg",
+      "scripts": ["cdn\\.snipcart\\.com/themes/v([\\d.]+)/\\;version:\\1"],
+      "html": ["id=\"snipcart\"", "class=\"snipcart-add-item\""],
+      "js": { "Snipcart": "" }
+    },
+    {
+      "name": "Medusa",
+      "categories": ["ecommerce"],
+      "website": "https://medusajs.com",
+      "icon": "medusa.svg",
+      "headers": { "x-powered-by": ["Medusa"] },
+      "cookies": { "_medusa_cart_id": "" },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Saleor",
+      "categories": ["ecommerce"],
+      "website": "https://saleor.io",
+      "icon": "saleor.svg",
+      "meta": { "generator": ["Saleor"] },
+      "html": ["saleor-storefront"],
+      "implies": ["Python"]
+    },
+    {
+      "name": "Gumroad",
+      "categories": ["ecommerce"],
+      "website": "https://gumroad.com",
+      "icon": "gumroad.svg",
+      "scripts": ["gumroad\\.com/js/gumroad\\.js"],
+      "html": ["class=\"gumroad-button\""]
+    },
+    {
+      "name": "Lemon Squeezy",
+      "categories": ["ecommerce"],
+      "website": "https://www.lemonsqueezy.com",
+      "icon": "lemonsqueezy.svg",
+      "scripts": ["assets\\.lemonsqueezy\\.com/lemon\\.js"],
+      "js": { "LemonSqueezy": "" }
+    },
+    {
+      "name": "Paddle",
+      "categories": ["ecommerce"],
+      "website": "https://www.paddle.com",
+      "icon": "paddle.svg",
+      "scripts": ["cdn\\.paddle\\.com/paddle/"],
+      "js": { "Paddle.Setup": "" }
+    },
+    {
+      "name": "Square Online",
+      "categories": ["ecommerce"],
+      "website": "https://squareup.com/online-store",
+      "icon": "square.svg",
+      "scripts": ["cdn\\d+\\.editmysite\\.com/"],
+      "html": ["square\\.site"]
+    },
+    {
+      "name": "Sylius",
+      "categories": ["ecommerce"],
+      "website": "https://sylius.com",
+      "icon": "sylius.svg",
+      "html": ["sylius-product-", "sylius_shop_"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Zen Cart",
+      "categories": ["ecommerce"],
+      "website": "https://www.zen-cart.com",
+      "icon": "zencart.svg",
+      "meta": { "generator": ["Zen Cart"] },
+      "cookies": { "zenid": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "osCommerce",
+      "categories": ["ecommerce"],
+      "website": "https://www.oscommerce.com",
+      "icon": "oscommerce.svg",
+      "cookies": { "osCsid": "" },
+      "html": ["Powered by <a[^>]+oscommerce"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "FastSpring",
+      "categories": ["ecommerce"],
+      "website": "https://fastspring.com",
+      "icon": "fastspring.svg",
+      "scripts": ["d1f8f9xcsvx3ha\\.cloudfront\\.net/sbl/", "sbl\\.onfastspring\\.com/"],
+      "js": { "fastspring.builder": "" }
+    }
+  ]
+}

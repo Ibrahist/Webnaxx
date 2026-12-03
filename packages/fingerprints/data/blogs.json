@@ -1,0 +1,127 @@
+{
+  "version": "1.0.0",
+  "category": "blogs",
+  "technologies": [
+    {
+      "name": "Blogger",
+      "categories": ["blogs"],
+      "website": "https://www.blogger.com",
+      "icon": "blogger.svg",
+      "meta": { "generator": ["^Blogger$"] },
+      "html": ["\\.blogspot\\.com/", "b:skin"],
+      "url": ["\\.blogspot\\.com$"]
+    },
+    {
+      "name": "Substack",
+      "categories": ["blogs"],
+      "website": "https://substack.com",
+      "icon": "substack.svg",
+      "html": ["substackcdn\\.com/"],
+      "scripts": ["substackcdn\\.com/"],
+      "url": ["\\.substack\\.com$"]
+    },
+    {
+      "name": "Medium",
+      "categories": ["blogs"],
+      "website": "https://medium.com",
+      "icon": "medium.svg",
+      "meta": { "al:ios:app_name": ["^Medium$"] },
+      "html": ["miro\\.medium\\.com/"]
+    },
+    {
+      "name": "Hashnode",
+      "categories": ["blogs"],
+      "website": "https://hashnode.com",
+      "icon": "hashnode.svg",
+      "html": ["cdn\\.hashnode\\.com/"],
+      "headers": { "x-hashnode-": "" }
+    },
+    {
+      "name": "Jekyll",
+      "categories": ["blogs"],
+      "website": "https://jekyllrb.com",
+      "icon": "jekyll.svg",
+      "meta": { "generator": ["^Jekyll\\s+v?([\\d.]+)\\;version:\\1"] },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Hexo",
+      "categories": ["blogs"],
+      "website": "https://hexo.io",
+      "icon": "hexo.svg",
+      "meta": { "generator": ["^Hexo\\s*([\\d.]+)?\\;version:\\1"] },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Eleventy",
+      "categories": ["blogs"],
+      "website": "https://www.11ty.dev",
+      "icon": "eleventy.svg",
+      "meta": { "generator": ["^Eleventy\\s*v?([\\d.]+)?\\;version:\\1"] },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Pelican",
+      "categories": ["blogs"],
+      "website": "https://getpelican.com",
+      "icon": "pelican.svg",
+      "meta": { "generator": ["^Pelican"] },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Typecho",
+      "categories": ["blogs"],
+      "website": "https://typecho.org",
+      "icon": "typecho.svg",
+      "meta": { "generator": ["^Typecho\\s*([\\d.]+)?\\;version:\\1"] },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Write.as",
+      "categories": ["blogs"],
+      "website": "https://write.as",
+      "icon": "writeas.svg",
+      "meta": { "generator": ["WriteFreely", "Write\\.as"] }
+    },
+    {
+      "name": "Bear Blog",
+      "categories": ["blogs"],
+      "website": "https://bearblog.dev",
+      "icon": "bearblog.svg",
+      "html": ["bear-blog", "Powered by Bear"],
+      "url": ["\\.bearblog\\.dev$"]
+    },
+    {
+      "name": "Movable Type",
+      "categories": ["blogs"],
+      "website": "https://www.movabletype.org",
+      "icon": "movabletype.svg",
+      "meta": { "generator": ["^Movable Type\\s*([\\d.]+)?\\;version:\\1"] }
+    },
+    {
+      "name": "Tumblr",
+      "categories": ["blogs"],
+      "website": "https://www.tumblr.com",
+      "icon": "tumblr.svg",
+      "html": ["assets\\.tumblr\\.com/"],
+      "headers": { "x-tumblr-": "" }
+    },
+    {
+      "name": "Discourse",
+      "categories": ["blogs"],
+      "website": "https://www.discourse.org",
+      "icon": "discourse.svg",
+      "meta": { "generator": ["^Discourse\\s*([\\d.]+)?\\;version:\\1"] },
+      "js": { "Discourse": "" },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Micro.blog",
+      "categories": ["blogs"],
+      "website": "https://micro.blog",
+      "icon": "microblog.svg",
+      "html": ["micro\\.blog/"],
+      "url": ["\\.micro\\.blog$"]
+    }
+  ]
+}

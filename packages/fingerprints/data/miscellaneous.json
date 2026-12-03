@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "Nginx",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://nginx.org",
       "icon": "nginx.svg",
       "headers": {
@@ -13,7 +13,7 @@
     },
     {
       "name": "Apache HTTP Server",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://httpd.apache.org",
       "icon": "apache.svg",
       "headers": {
@@ -22,7 +22,7 @@
     },
     {
       "name": "LiteSpeed",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://www.litespeedtech.com",
       "icon": "litespeed.svg",
       "headers": {
@@ -32,7 +32,7 @@
     },
     {
       "name": "Caddy",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://caddyserver.com",
       "icon": "caddy.svg",
       "headers": {
@@ -42,7 +42,7 @@
     },
     {
       "name": "Microsoft IIS",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://www.iis.net",
       "icon": "iis.svg",
       "headers": {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Envoy",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-servers"],
       "website": "https://www.envoyproxy.io",
       "icon": "envoy.svg",
       "headers": {
@@ -130,7 +130,7 @@
     },
     {
       "name": "Cloudflare Turnstile",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "security"],
       "website": "https://www.cloudflare.com/products/turnstile/",
       "icon": "turnstile.svg",
       "scripts": ["challenges\\.cloudflare\\.com/turnstile/"],
@@ -138,7 +138,7 @@
     },
     {
       "name": "reCAPTCHA",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "security"],
       "website": "https://www.google.com/recaptcha/",
       "icon": "recaptcha.svg",
       "scripts": ["google\\.com/recaptcha/api\\.js", "gstatic\\.com/recaptcha/"],
@@ -149,7 +149,7 @@
     },
     {
       "name": "hCaptcha",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "security"],
       "website": "https://www.hcaptcha.com",
       "icon": "hcaptcha.svg",
       "scripts": ["js\\.hcaptcha\\.com/1/api\\.js"],
@@ -167,7 +167,7 @@
     },
     {
       "name": "HTTP/3",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "performance"],
       "website": "https://datatracker.ietf.org/doc/html/rfc9114",
       "icon": "http3.svg",
       "headers": {
@@ -176,7 +176,7 @@
     },
     {
       "name": "HSTS",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "security"],
       "website": "https://developer.mozilla.org/docs/Web/HTTP/Headers/Strict-Transport-Security",
       "icon": "hsts.svg",
       "headers": {
@@ -185,7 +185,7 @@
     },
     {
       "name": "Content Security Policy",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "security"],
       "website": "https://developer.mozilla.org/docs/Web/HTTP/CSP",
       "icon": "csp.svg",
       "headers": {

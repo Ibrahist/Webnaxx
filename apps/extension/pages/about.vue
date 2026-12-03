@@ -145,7 +145,7 @@
       >
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="text-xl font-bold">13 Detection Categories</h2>
+            <h2 class="text-xl font-bold">{{ categoryList.length }} Detection Categories</h2>
             <p class="text-xs text-wnx-muted mt-0.5">
               Select a category to inspect the {{ totalTechnologies }} built-in versioned JSON
               fingerprints.

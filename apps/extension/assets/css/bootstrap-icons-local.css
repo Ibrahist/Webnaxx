@@ -236,3 +236,42 @@
 .bi-diagram-3-fill::before {
   content: '\f2ed';
 }
+.bi-bag-check-fill::before {
+  content: '\f170';
+}
+.bi-server::before {
+  content: '\f52c';
+}
+.bi-journal-text::before {
+  content: '\f444';
+}
+.bi-columns-gap::before {
+  content: '\f2cd';
+}
+.bi-type::before {
+  content: '\f5f7';
+}
+.bi-speedometer::before {
+  content: '\f57f';
+}
+.bi-plug-fill::before {
+  content: '\f4f6';
+}
+.bi-tags-fill::before {
+  content: '\f5b1';
+}
+.bi-cloud-upload-fill::before {
+  content: '\f2bf';
+}
+.bi-shield-check::before {
+  content: '\f52f';
+}
+.bi-fire::before {
+  content: '\f7f6';
+}
+.bi-hdd-rack-fill::before {
+  content: '\f40e';
+}
+.bi-lightning-fill::before {
+  content: '\f46e';
+}

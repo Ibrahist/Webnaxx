@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "category": "paas",
+  "technologies": [
+    {
+      "name": "Vercel",
+      "categories": ["paas"],
+      "website": "https://vercel.com",
+      "icon": "vercel.svg",
+      "headers": { "x-vercel-id": "", "server": ["^Vercel$"] },
+      "url": ["\\.vercel\\.app$"]
+    },
+    {
+      "name": "Netlify",
+      "categories": ["paas"],
+      "website": "https://www.netlify.com",
+      "icon": "netlify.svg",
+      "headers": { "x-nf-request-id": "", "server": ["^Netlify$"] },
+      "url": ["\\.netlify\\.app$"]
+    },
+    {
+      "name": "Heroku",
+      "categories": ["paas"],
+      "website": "https://www.heroku.com",
+      "icon": "heroku.svg",
+      "headers": { "via": ["vegur"] },
+      "url": ["\\.herokuapp\\.com$"]
+    },
+    {
+      "name": "Render",
+      "categories": ["paas"],
+      "website": "https://render.com",
+      "icon": "render.svg",
+      "headers": { "x-render-origin-server": "" },
+      "url": ["\\.onrender\\.com$"]
+    },
+    {
+      "name": "Fly.io",
+      "categories": ["paas"],
+      "website": "https://fly.io",
+      "icon": "flyio.svg",
+      "headers": { "fly-request-id": "", "server": ["^Fly/"] },
+      "url": ["\\.fly\\.dev$"]
+    },
+    {
+      "name": "Railway",
+      "categories": ["paas"],
+      "website": "https://railway.app",
+      "icon": "railway.svg",
+      "headers": { "x-railway-": "" },
+      "url": ["\\.up\\.railway\\.app$"]
+    },
+    {
+      "name": "DigitalOcean App Platform",
+      "categories": ["paas"],
+      "website": "https://www.digitalocean.com/products/app-platform",
+      "icon": "digitalocean.svg",
+      "url": ["\\.ondigitalocean\\.app$"]
+    },
+    {
+      "name": "Cloudways",
+      "categories": ["paas"],
+      "website": "https://www.cloudways.com",
+      "icon": "cloudways.svg",
+      "headers": { "x-cloudways-": "" }
+    },
+    {
+      "name": "Pantheon",
+      "categories": ["paas"],
+      "website": "https://pantheon.io",
+      "icon": "pantheon.svg",
+      "headers": { "x-pantheon-styx-hostname": "", "x-styx-req-id": "" },
+      "url": ["\\.pantheonsite\\.io$"]
+    },
+    {
+      "name": "WP Engine",
+      "categories": ["paas"],
+      "website": "https://wpengine.com",
+      "icon": "wpengine.svg",
+      "headers": { "x-powered-by": ["WP Engine"], "wpe-backend": "" },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "Kinsta",
+      "categories": ["paas"],
+      "website": "https://kinsta.com",
+      "icon": "kinsta.svg",
+      "headers": { "x-kinsta-cache": "" }
+    },
+    {
+      "name": "Platform.sh",
+      "categories": ["paas"],
+      "website": "https://platform.sh",
+      "icon": "platformsh.svg",
+      "url": ["\\.platformsh\\.site$"]
+    },
+    {
+      "name": "Koyeb",
+      "categories": ["paas"],
+      "website": "https://www.koyeb.com",
+      "icon": "koyeb.svg",
+      "url": ["\\.koyeb\\.app$"]
+    },
+    {
+      "name": "Glitch",
+      "categories": ["paas"],
+      "website": "https://glitch.com",
+      "icon": "glitch.svg",
+      "url": ["\\.glitch\\.me$"]
+    },
+    {
+      "name": "Deno Deploy",
+      "categories": ["paas"],
+      "website": "https://deno.com/deploy",
+      "icon": "deno.svg",
+      "headers": { "server": ["^deno/"] },
+      "url": ["\\.deno\\.dev$"]
+    }
+  ]
+}

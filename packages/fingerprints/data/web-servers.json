@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "category": "web-servers",
+  "technologies": [
+    {
+      "name": "OpenResty",
+      "categories": ["web-servers"],
+      "website": "https://openresty.org",
+      "icon": "openresty.svg",
+      "headers": { "server": ["^openresty(?:/([\\d.]+))?\\;version:\\1"] }
+    },
+    {
+      "name": "Tengine",
+      "categories": ["web-servers"],
+      "website": "https://tengine.taobao.org",
+      "icon": "tengine.svg",
+      "headers": { "server": ["^Tengine(?:/([\\d.]+))?\\;version:\\1"] }
+    },
+    {
+      "name": "Traefik",
+      "categories": ["web-servers"],
+      "website": "https://traefik.io",
+      "icon": "traefik.svg",
+      "headers": { "server": ["^Traefik"], "x-traefik-": "" },
+      "implies": ["Go"]
+    },
+    {
+      "name": "HAProxy",
+      "categories": ["web-servers"],
+      "website": "https://www.haproxy.org",
+      "icon": "haproxy.svg",
+      "headers": { "server": ["^HAProxy"], "x-haproxy-": "" }
+    },
+    {
+      "name": "Apache Tomcat",
+      "categories": ["web-servers"],
+      "website": "https://tomcat.apache.org",
+      "icon": "tomcat.svg",
+      "headers": { "server": ["Apache-Coyote", "Apache Tomcat(?:/([\\d.]+))?\\;version:\\1"] },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Gunicorn",
+      "categories": ["web-servers"],
+      "website": "https://gunicorn.org",
+      "icon": "gunicorn.svg",
+      "headers": { "server": ["^gunicorn(?:/([\\d.]+))?\\;version:\\1"] },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Uvicorn",
+      "categories": ["web-servers"],
+      "website": "https://www.uvicorn.org",
+      "icon": "uvicorn.svg",
+      "headers": { "server": ["^uvicorn$"] },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Puma",
+      "categories": ["web-servers"],
+      "website": "https://puma.io",
+      "icon": "puma.svg",
+      "headers": { "server": ["^Puma"] },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Phusion Passenger",
+      "categories": ["web-servers"],
+      "website": "https://www.phusionpassenger.com",
+      "icon": "passenger.svg",
+      "headers": {
+        "server": ["Phusion Passenger(?:/([\\d.]+))?\\;version:\\1"],
+        "x-powered-by": ["Phusion Passenger"]
+      }
+    },
+    {
+      "name": "Lighttpd",
+      "categories": ["web-servers"],
+      "website": "https://www.lighttpd.net",
+      "icon": "lighttpd.svg",
+      "headers": { "server": ["^lighttpd(?:/([\\d.]+))?\\;version:\\1"] }
+    },
+    {
+      "name": "Eclipse Jetty",
+      "categories": ["web-servers"],
+      "website": "https://eclipse.dev/jetty/",
+      "icon": "jetty.svg",
+      "headers": { "server": ["Jetty\\(([\\d.]+)\\)\\;version:\\1"] },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Cherokee",
+      "categories": ["web-servers"],
+      "website": "https://cherokee-project.com",
+      "icon": "cherokee.svg",
+      "headers": { "server": ["^Cherokee(?:/([\\d.]+))?\\;version:\\1"] }
+    },
+    {
+      "name": "Varnish",
+      "categories": ["web-servers", "performance"],
+      "website": "https://varnish-cache.org",
+      "icon": "varnish.svg",
+      "headers": { "via": ["varnish"], "x-varnish": "" }
+    },
+    {
+      "name": "Kestrel",
+      "categories": ["web-servers"],
+      "website": "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel",
+      "icon": "kestrel.svg",
+      "headers": { "server": ["^Kestrel$"] },
+      "implies": [".NET"]
+    },
+    {
+      "name": "Unit",
+      "categories": ["web-servers"],
+      "website": "https://unit.nginx.org",
+      "icon": "nginx-unit.svg",
+      "headers": { "server": ["^Unit/([\\d.]+)\\;version:\\1"] }
+    }
+  ]
+}
