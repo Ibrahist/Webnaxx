@@ -70,68 +70,100 @@ function getOrCreateBuffer(tabId: number, url = ''): TabNetworkBuffer {
   return buf
 }
 
-function registerWebRequestObservers(): void {
-  if (!browser.webRequest?.onHeadersReceived) return
+let webRequestRegistered = false
 
-  const onHeaders = (details: browser.WebRequest.OnHeadersReceivedDetailsType) => {
-    if (details.tabId < 0) return
+const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsType) => {
+  if (details.tabId < 0) return
 
-    if (details.type === 'main_frame') {
-      const fresh = {
-        url: details.url,
-        headers: {} as Record<string, string[]>,
-        cookies: {} as Record<string, string>,
-        requests: new Set<string>(),
-        scripts: new Set<string>(),
-        stylesheets: new Set<string>(),
-        updatedAt: Date.now(),
-      }
-      for (const h of details.responseHeaders ?? []) {
-        const name = h.name.toLowerCase()
-        const value = h.value ?? ''
-        if (name === 'set-cookie') {
-          parseSetCookieHeader(value, fresh.cookies)
-        } else {
-          fresh.headers[name] = [...(fresh.headers[name] ?? []), value]
-        }
-      }
-      tabBuffers.set(details.tabId, fresh)
+  if (details.type === 'main_frame') {
+    const fresh = {
+      url: details.url,
+      headers: {} as Record<string, string[]>,
+      cookies: {} as Record<string, string>,
+      requests: new Set<string>(),
+      scripts: new Set<string>(),
+      stylesheets: new Set<string>(),
+      updatedAt: Date.now(),
     }
+    for (const h of details.responseHeaders ?? []) {
+      const name = h.name.toLowerCase()
+      const value = h.value ?? ''
+      if (name === 'set-cookie') {
+        parseSetCookieHeader(value, fresh.cookies)
+      } else {
+        fresh.headers[name] = [...(fresh.headers[name] ?? []), value]
+      }
+    }
+    tabBuffers.set(details.tabId, fresh)
   }
+}
+
+const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) => {
+  if (details.tabId < 0) return
+  const buf = getOrCreateBuffer(details.tabId)
+  if (buf.requests.size < MAX_BUFFERED_URLS) {
+    buf.requests.add(details.url)
+  }
+  if (details.type === 'script' && buf.scripts.size < MAX_BUFFERED_URLS) {
+    buf.scripts.add(details.url)
+  } else if (details.type === 'stylesheet' && buf.stylesheets.size < MAX_BUFFERED_URLS) {
+    buf.stylesheets.add(details.url)
+  }
+  buf.updatedAt = Date.now()
+}
+
+function registerWebRequestObservers(): void {
+  if (webRequestRegistered || !browser.webRequest?.onHeadersReceived) return
 
   try {
     // Chrome MV3 requires 'extraHeaders' to expose Set-Cookie in responseHeaders
     ;(
       browser.webRequest.onHeadersReceived.addListener as unknown as (
-        cb: typeof onHeaders,
+        cb: typeof onHeadersReceived,
         filter: { urls: string[] },
         extra: string[],
       ) => void
-    )(onHeaders, { urls: ['<all_urls>'] }, ['responseHeaders', 'extraHeaders'])
+    )(onHeadersReceived, { urls: ['<all_urls>'] }, ['responseHeaders', 'extraHeaders'])
   } catch {
-    browser.webRequest.onHeadersReceived.addListener(onHeaders, { urls: ['<all_urls>'] }, [
+    browser.webRequest.onHeadersReceived.addListener(onHeadersReceived, { urls: ['<all_urls>'] }, [
       'responseHeaders',
     ])
   }
 
   if (browser.webRequest.onCompleted) {
-    browser.webRequest.onCompleted.addListener(
-      (details) => {
-        if (details.tabId < 0) return
-        const buf = getOrCreateBuffer(details.tabId)
-        if (buf.requests.size < MAX_BUFFERED_URLS) {
-          buf.requests.add(details.url)
-        }
-        if (details.type === 'script' && buf.scripts.size < MAX_BUFFERED_URLS) {
-          buf.scripts.add(details.url)
-        } else if (details.type === 'stylesheet' && buf.stylesheets.size < MAX_BUFFERED_URLS) {
-          buf.stylesheets.add(details.url)
-        }
-        buf.updatedAt = Date.now()
-      },
-      { urls: ['<all_urls>'] },
-    )
+    browser.webRequest.onCompleted.addListener(onRequestCompleted, { urls: ['<all_urls>'] })
   }
+
+  webRequestRegistered = true
+}
+
+function unregisterWebRequestObservers(): void {
+  if (!webRequestRegistered) return
+  try {
+    browser.webRequest?.onHeadersReceived?.removeListener(onHeadersReceived)
+    browser.webRequest?.onCompleted?.removeListener(onRequestCompleted)
+  } catch {
+    // Ignore listener cleanup failures on partial browser implementations
+  }
+  tabBuffers.clear()
+  webRequestRegistered = false
+}
+
+export async function syncWebRequestObservers(): Promise<boolean> {
+  if (!browser.permissions?.contains) return false
+  let granted = false
+  try {
+    granted = await browser.permissions.contains({ origins: ['<all_urls>'] })
+  } catch {
+    granted = false
+  }
+
+  if (granted) {
+    registerWebRequestObservers()
+  } else {
+    unregisterWebRequestObservers()
+  }
+  return granted
 }
 
 async function updateBadge(tabId: number, count: number | null): Promise<void> {
@@ -231,7 +263,15 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
   }
 }
 
-registerWebRequestObservers()
+void syncWebRequestObservers()
+
+browser.permissions?.onAdded?.addListener(() => {
+  void syncWebRequestObservers()
+})
+
+browser.permissions?.onRemoved?.addListener(() => {
+  void syncWebRequestObservers()
+})
 
 browser.tabs?.onRemoved?.addListener((tabId) => {
   tabBuffers.delete(tabId)

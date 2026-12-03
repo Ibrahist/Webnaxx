@@ -5,6 +5,12 @@ All notable changes to **Webnaxx** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.6] - 2026-12-03
+
+### Fixed
+
+- Gated `webRequest` listener registration in the background service worker behind an explicit `permissions.contains({ origins: ['<all_urls>'] })` check and `permissions.onAdded` / `onRemoved` listeners, eliminating the Chromium MV3 error _"You need to request host permissions in the manifest file in order to be notified about requests from the webRequest API."_ when optional all-sites access has not been granted yet.
+
 ## [0.1.5] - 2026-12-03
 
 ### Added
@@ -52,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nuxt 3 + Vue 3 + Pinia + Tailwind CSS UI featuring bundled Quicksand WOFF2 fonts (SIL OFL 1.1), WCAG AA dark/light themes, custom SVG brand icon (`16`, `32`, `48`, `128` px PNGs + SVG favicon), interactive `/about` tool overview, and `/options` settings.
 - Automated CI and release workflows enforcing ESLint, Prettier, `vue-tsc`, Vitest coverage, fingerprint validation, `web-ext lint`, bundle budgets, and zero-network privacy checks.
 
+[0.1.6]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.6
 [0.1.5]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.3

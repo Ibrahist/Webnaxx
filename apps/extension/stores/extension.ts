@@ -55,7 +55,7 @@ export const useExtensionStore = defineStore('extension', {
       message: 'Ready to inspect active tab',
     } as ActiveTabSummary,
     pingOk: false,
-    extensionVersion: '0.1.5',
+    extensionVersion: '0.1.6',
   }),
 
   actions: {
