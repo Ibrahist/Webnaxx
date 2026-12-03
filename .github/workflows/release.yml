@@ -51,6 +51,7 @@ jobs:
           pnpm format:check
           pnpm typecheck
           pnpm validate:fingerprints
+          pnpm --filter @webnaxx/extension exec nuxt prepare
           pnpm test:coverage
 
       - name: Build and zip all browser targets
@@ -105,6 +106,7 @@ jobs:
             dist/zips/SHA256SUMS.txt
 
       - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: dist/zips/*.zip

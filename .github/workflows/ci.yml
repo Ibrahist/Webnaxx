@@ -65,6 +65,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @webnaxx/extension exec nuxt prepare
       - run: pnpm test:coverage
       - uses: actions/upload-artifact@v4
         if: always()

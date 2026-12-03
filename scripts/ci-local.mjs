@@ -10,6 +10,7 @@ const steps = [
   ['format:check'],
   ['typecheck'],
   ['validate:fingerprints'],
+  ['--filter', '@webnaxx/extension', 'exec', 'nuxt', 'prepare'],
   ['test:coverage'],
   [
     '--filter',
