@@ -5,6 +5,14 @@ All notable changes to **Webnaxx** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5] - 2026-12-03
+
+### Added
+
+- Expanded detection coverage from 13 to **24 categories** (**374 built-in technologies**), adding `Ecommerce`, `Web Servers`, `Blogs`, `Page Builders`, `Font Scripts`, `Performance`, `WordPress Plugins`, `Tag Managers`, `Databases`, `PaaS`, and `Security`.
+- Added cross-category technology mappings across CMS, Analytics, Font Scripts, Web Servers, Security, and Performance, and expanded the popup `Tech Stack Summary` fallback pool.
+- Added English and Swahili category labels plus bundled local Bootstrap Icons glyphs for all new categories and technologies.
+
 ## [0.1.4] - 2026-12-03
 
 ### Changed
@@ -44,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nuxt 3 + Vue 3 + Pinia + Tailwind CSS UI featuring bundled Quicksand WOFF2 fonts (SIL OFL 1.1), WCAG AA dark/light themes, custom SVG brand icon (`16`, `32`, `48`, `128` px PNGs + SVG favicon), interactive `/about` tool overview, and `/options` settings.
 - Automated CI and release workflows enforcing ESLint, Prettier, `vue-tsc`, Vitest coverage, fingerprint validation, `web-ext lint`, bundle budgets, and zero-network privacy checks.
 
+[0.1.5]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.5
 [0.1.4]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.4
 [0.1.3]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.3
 [0.1.2]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.2

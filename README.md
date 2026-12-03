@@ -51,98 +51,9 @@ You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest
 
 1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
 2. Download the archive for your browser:
-   - **Chrome / Brave:** `webnaxx-chrome-v0.1.4.zip`
-   - **Microsoft Edge:** `webnaxx-edge-v0.1.4.zip`
-   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.4.zip`
-3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
-4. Load the extracted folder using the browser-specific steps below.
-
----
-
-### Option B: Build from Source
-
-Prerequisites: **Node.js >= 22** and **pnpm >= 10**.
-
-```bash
-git clone https://github.com/Ibrahist/Webnaxx.git
-cd Webnaxx
-pnpm install
-pnpm build:all
-```
-
-This generates unpacked extension folders under `dist/`:
-
-- `dist/chrome` (for Google Chrome & Brave)
-- `dist/edge` (for Microsoft Edge)
-- `dist/firefox` (for Mozilla Firefox)
-
----
-
-### Browser-by-Browser Loading Guide
-
-#### 1. Google Chrome
-
-1. Open `chrome://extensions` in the address bar.
-2. Toggle **Developer mode** ON (top-right corner).
-3. Click **Load unpacked**.
-4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome` if built from source).
-5. Pin **Webnaxx** from the Extensions toolbar puzzle icon, visit any website (`https://...`), and click the Webnaxx icon to scan.
-
-#### 2. Brave Browser
-
-Brave uses the Chromium extension engine and runs the Chrome build natively.
-
-1. Open `brave://extensions` in the address bar.
-2. Toggle **Developer mode** ON (top-right corner).
-3. Click **Load unpacked**.
-4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome`).
-5. Click the puzzle icon in Brave's toolbar to pin **Webnaxx**, open any webpage, and click the icon to inspect its stack, fonts, and colors.
-
-#### 3. Microsoft Edge
-
-1. Open `edge://extensions` in the address bar.
-2. Toggle **Developer mode** ON (left sidebar or top toggle).
-3. Click **Load unpacked**.
-4. Select the extracted `webnaxx-edge` folder (or `dist/edge`).
-5. Pin **Webnaxx** to the Edge toolbar and click it on any HTTP/HTTPS page to run a local scan.
-
-#### 4. Mozilla Firefox
-
-1. Open `about:debugging#/runtime/this-firefox` in the address bar.
-2. Click **Load Temporary Add-on...**.
-3. Open the extracted `webnaxx-firefox` folder (or `dist/firefox`) and select **`manifest.json`**.
-4. Click the puzzle/extensions icon in Firefox's toolbar, open **Webnaxx**, and test on any HTTP/HTTPS website.
-   > **Note:** Temporary add-ons remain active until Firefox restarts. For persistent installation across restarts, use a signed `.xpi` from Firefox Add-ons (AMO) or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
-
----
-
-### Verify Installation
-
-1. Visit any public HTTP/HTTPS site (for example, `https://nuxt.com`, `https://wordpress.org`, or `https://tailwindcss.com`).
-2. Click the **Webnaxx** toolbar icon and click **Re-scan** if needed.
-3. Confirm that:
-   - The toolbar badge updates with the yellow/black count of detected technologies.
-   - Detected technologies show confidence scores (`0–100%`) and versions where available.
-   - **Primary Fonts** and **Primary Colors** swatches populate (click any swatch to copy its HEX value).
-   - Switching **Light / Dark** in the navbar updates the theme immediately.
-
-> **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
-
----
-
----
-
-## Install in All Browsers
-
-You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest for testing) or by **building from source**.
-
-### Option A: Install from GitHub Releases (Recommended for Testing)
-
-1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
-2. Download the archive for your browser:
-   - **Chrome / Brave:** `webnaxx-chrome-v0.1.4.zip`
-   - **Microsoft Edge:** `webnaxx-edge-v0.1.4.zip`
-   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.4.zip`
+   - **Chrome / Brave:** `webnaxx-chrome-v0.1.5.zip`
+   - **Microsoft Edge:** `webnaxx-edge-v0.1.5.zip`
+   - **Mozilla Firefox:** `webnaxx-firefox-v0.1.5.zip`
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
 
@@ -244,7 +155,7 @@ Webnaxx requests the minimum permissions needed for local inspection:
 ```text
 apps/extension/        # Nuxt 3 UI, MV3 background/content/injected scripts, manifest & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
-packages/fingerprints/ # Versioned JSON fingerprint database & schema (209 technologies)
+packages/fingerprints/ # Versioned JSON fingerprint database & schema (374 technologies)
 docs/                  # Design tokens & reproducible build documentation
 scripts/               # Local CI, privacy, bundle budget, and manifest verification scripts
 ```
