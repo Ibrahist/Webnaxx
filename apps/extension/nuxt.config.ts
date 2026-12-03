@@ -45,6 +45,40 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // Chromium rejects any file whose basename starts with "_" (reserved by the browser),
+    // and Rollup's URL-safe base64 [hash] can randomly begin with "_".
+    'vite:extendConfig'(config, { isClient }) {
+      if (!isClient) return
+      const mutable = config as {
+        build?: {
+          rollupOptions?: {
+            output?: Record<string, unknown> | Array<Record<string, unknown>>
+          }
+        }
+      }
+      mutable.build ??= {}
+      mutable.build.rollupOptions ??= {}
+      const out = mutable.build.rollupOptions.output
+      const patchOutput = (target: Record<string, unknown>) => {
+        target.chunkFileNames = 'assets/c-[hash].js'
+        target.entryFileNames = 'assets/e-[hash].js'
+        target.assetFileNames = 'assets/a-[name]-[hash][extname]'
+      }
+      if (Array.isArray(out)) {
+        out.forEach((item) => patchOutput(item))
+      } else if (out) {
+        patchOutput(out)
+      } else {
+        mutable.build.rollupOptions.output = {
+          chunkFileNames: 'assets/c-[hash].js',
+          entryFileNames: 'assets/e-[hash].js',
+          assetFileNames: 'assets/a-[name]-[hash][extname]',
+        }
+      }
+    },
+  },
+
   typescript: {
     strict: true,
     typeCheck: false,
