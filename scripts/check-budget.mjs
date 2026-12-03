@@ -28,7 +28,7 @@ for (const target of targets) {
   const distDir = resolve(repoRoot, 'dist', target)
   if (!existsSync(distDir)) continue
 
-  const uiDir = resolve(distDir, '_nuxt')
+  const uiDir = resolve(distDir, 'assets')
   const uiSize = existsSync(uiDir) ? dirSize(uiDir) : 0
   const bgSize = statSync(resolve(distDir, 'scripts/background.js')).size
   const contentSize = statSync(resolve(distDir, 'scripts/content.js')).size

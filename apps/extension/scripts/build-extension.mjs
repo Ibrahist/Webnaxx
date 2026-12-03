@@ -122,10 +122,10 @@ function sanitizeHtmlForMv3(distDir) {
     inlineCount += 1
     const hash = createHash('sha256').update(body).digest('hex').slice(0, 8)
     const fileName = `mv3-inline-${inlineCount}-${hash}.js`
-    const targetJs = resolve(distDir, '_nuxt', fileName)
+    const targetJs = resolve(distDir, 'assets', fileName)
     mkdirSync(dirname(targetJs), { recursive: true })
     writeFileSync(targetJs, body, 'utf-8')
-    return `<script src="./_nuxt/${fileName}"></script>`
+    return `<script src="./assets/${fileName}"></script>`
   })
 
   // Normalize any remaining leading-slash asset references in HTML attributes

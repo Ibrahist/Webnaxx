@@ -14,7 +14,7 @@ export default defineNuxtConfig({
 
   app: {
     baseURL: './',
-    buildAssetsDir: '_nuxt/',
+    buildAssetsDir: 'assets/',
     head: {
       title: 'Webnaxx — Website Technology Detector',
       meta: [

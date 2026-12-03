@@ -5,6 +5,13 @@ All notable changes to **Webnaxx** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-03
+
+### Fixed
+
+- Changed Nuxt `buildAssetsDir` from `_nuxt/` to `assets/` so Chromium/Chrome/Brave/Edge do not reject unpacked or zipped extensions with `"Filenames starting with '_' are reserved for use by the system"`.
+- Added an automated leading-underscore file/directory check in `scripts/check-manifest.mjs`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
@@ -17,4 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nuxt 3 + Vue 3 + Pinia + Tailwind CSS UI featuring bundled Quicksand WOFF2 fonts (SIL OFL 1.1), WCAG AA dark/light themes, custom SVG brand icon (`16`, `32`, `48`, `128` px PNGs + SVG favicon), interactive `/about` tool overview, and `/options` settings.
 - Automated CI and release workflows enforcing ESLint, Prettier, `vue-tsc`, Vitest coverage, fingerprint validation, `web-ext lint`, bundle budgets, and zero-network privacy checks.
 
+[0.1.1]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.0

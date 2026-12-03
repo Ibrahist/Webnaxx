@@ -1,10 +1,25 @@
 // SPDX-License-Identifier: MIT
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const repoRoot = resolve(import.meta.dirname, '..')
 const ALLOWED_PERMISSIONS = new Set(['activeTab', 'scripting', 'storage', 'webRequest'])
+const ALLOWED_UNDERSCORE_DIRS = new Set(['_locales', '_metadata'])
+
+function checkNoReservedUnderscoreNames(dir, target) {
+  for (const entry of readdirSync(dir)) {
+    if (entry.startsWith('_') && !ALLOWED_UNDERSCORE_DIRS.has(entry)) {
+      throw new Error(
+        `${target}: reserved filename or directory "${entry}" starts with "_" (rejected by Chromium)`,
+      )
+    }
+    const full = resolve(dir, entry)
+    if (statSync(full).isDirectory()) {
+      checkNoReservedUnderscoreNames(full, target)
+    }
+  }
+}
 
 function checkChromiumManifest(target) {
   const manifestPath = resolve(repoRoot, 'dist', target, 'manifest.json')
@@ -43,6 +58,8 @@ function checkChromiumManifest(target) {
       `${target}: index.html contains dev-server references (@vite/client or node_modules)`,
     )
   }
+
+  checkNoReservedUnderscoreNames(resolve(repoRoot, 'dist', target), target)
 
   console.log(`[${target}] Manifest V3 permission & CSP check passed.`)
 }

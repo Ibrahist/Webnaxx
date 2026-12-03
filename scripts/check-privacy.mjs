@@ -60,7 +60,7 @@ for (const target of targets) {
       const isAllowed = ALLOWED_URL_PREFIXES.some((prefix) => url.startsWith(prefix))
       // Ignore standard schema/license/spec strings embedded inside bundled dependencies (e.g. w3.org, vuejs.org, github)
       const isVendorMetadata =
-        file.includes('_nuxt') &&
+        (file.includes('/assets/') || file.includes('\\assets\\')) &&
         (url.includes('w3.org') ||
           url.includes('vuejs.org') ||
           url.includes('nuxt.com') ||
