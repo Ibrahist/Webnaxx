@@ -1,53 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <div class="min-h-screen bg-wnx-bg text-wnx-text">
-    <!-- Top Navigation -->
-    <header class="sticky top-0 z-20 border-b border-wnx-border bg-wnx-bg/95 backdrop-blur">
-      <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <img
-            src="/icons/logo.svg"
-            alt="Webnaxx logo"
-            width="36"
-            height="36"
-            class="rounded-xl shadow-wnx-sm"
-          />
-          <div>
-            <span class="text-lg font-bold tracking-tight">Webnaxx</span>
-            <span
-              class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black"
+    <AppNavbar>
+      <template #subnav>
+        <nav aria-label="Overview sections" class="border-t border-wnx-border bg-wnx-surface/70">
+          <div
+            class="max-w-5xl mx-auto px-5 py-2 flex flex-wrap items-center gap-3 text-xs font-semibold"
+          >
+            <button
+              v-for="sec in sections"
+              :key="sec.id"
+              type="button"
+              class="text-wnx-link hover:underline"
+              @click="scrollToSection(sec.id)"
             >
-              v{{ store.extensionVersion }}
-            </span>
+              {{ sec.label }}
+            </button>
           </div>
-        </div>
-
-        <nav aria-label="Primary navigation" class="flex items-center gap-3 text-xs font-semibold">
-          <a href="#categories" class="text-wnx-link hover:underline hidden sm:inline">
-            Categories
-          </a>
-          <a href="#architecture" class="text-wnx-link hover:underline hidden sm:inline">
-            How It Works
-          </a>
-          <a href="#privacy" class="text-wnx-link hover:underline hidden sm:inline">Privacy</a>
-          <a href="#install" class="text-wnx-link hover:underline hidden sm:inline">Install</a>
-          <button
-            type="button"
-            class="px-2.5 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors"
-            :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
-            @click="store.toggleTheme()"
-          >
-            {{ store.theme === 'dark' ? 'Light Theme' : 'Dark Theme' }}
-          </button>
-          <NuxtLink
-            to="/"
-            class="px-3 py-1.5 rounded-wnx font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white transition-colors"
-          >
-            Popup UI
-          </NuxtLink>
         </nav>
-      </div>
-    </header>
+      </template>
+    </AppNavbar>
 
     <main class="max-w-5xl mx-auto px-5 py-10 flex flex-col gap-12">
       <!-- Hero -->
@@ -82,12 +54,13 @@
           </p>
 
           <div class="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href="#install"
+            <button
+              type="button"
               class="px-4 py-2.5 rounded-wnx text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white transition-colors"
+              @click="scrollToSection('install')"
             >
               Install from Source
-            </a>
+            </button>
             <NuxtLink
               to="/options"
               class="px-4 py-2.5 rounded-wnx text-xs font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black transition-colors"
@@ -404,12 +377,21 @@ import {
   type TechnologyFingerprint,
 } from '@webnaxx/fingerprints'
 import { computed, ref } from 'vue'
-import { useExtensionStore } from '~/stores/extension'
 
-const store = useExtensionStore()
 const categoryList = CATEGORY_FINGERPRINT_FILES
 const selectedCategory = ref<CategoryId>('javascript-frameworks')
 const searchQuery = ref('')
+
+const sections = [
+  { id: 'categories', label: 'Categories' },
+  { id: 'architecture', label: 'How It Works' },
+  { id: 'privacy', label: 'Privacy' },
+  { id: 'install', label: 'Install' },
+]
+
+function scrollToSection(id: string): void {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 
 const totalTechnologies = computed(() =>
   categoryList.reduce((sum, file) => sum + file.technologies.length, 0),
