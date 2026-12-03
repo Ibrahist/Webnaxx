@@ -15,7 +15,7 @@ These instructions describe how to reproduce the exact Chrome, Brave, Edge, and 
 ```bash
 git clone https://github.com/Ibrahist/Webnaxx.git
 cd Webnaxx
-git checkout v0.1.6
+git checkout v0.1.0
 ```
 
 2. Install exact locked dependencies:
@@ -44,6 +44,6 @@ pnpm check:privacy
 ```
 
 5. Resulting artifacts:
-   - `dist/chrome/` & `dist/zips/webnaxx-chrome-v0.1.6.zip`
-   - `dist/edge/` & `dist/zips/webnaxx-edge-v0.1.6.zip`
-   - `dist/firefox/` & `dist/zips/webnaxx-firefox-v0.1.6.zip`
+   - `dist/chrome/` & `dist/zips/webnaxx-chrome-v0.1.0.zip`
+   - `dist/edge/` & `dist/zips/webnaxx-edge-v0.1.0.zip`
+   - `dist/firefox/` & `dist/zips/webnaxx-firefox-v0.1.0.zip`

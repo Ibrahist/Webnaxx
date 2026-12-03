@@ -38,7 +38,7 @@ vi.mock('webextension-polyfill', () => ({
     runtime: {
       onInstalled: { addListener: vi.fn() },
       onMessage: { addListener: vi.fn() },
-      getManifest: vi.fn(() => ({ version: '0.1.5' })),
+      getManifest: vi.fn(() => ({ version: '0.1.0' })),
     },
     storage: {
       local: {
