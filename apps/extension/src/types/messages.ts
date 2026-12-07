@@ -33,7 +33,11 @@ export type ExtensionMessage =
   | { type: 'WEBNAXX_PING' }
   | { type: 'WEBNAXX_SCAN_TAB'; tabId: number; force?: boolean }
   | { type: 'WEBNAXX_GET_TAB_RESULT'; tabId: number }
-  | { type: 'WEBNAXX_COLLECT_SIGNALS' }
+  | {
+      type: 'WEBNAXX_COLLECT_SIGNALS'
+      jsPaths?: string[]
+      domSelectors?: string[]
+    }
   | { type: 'WEBNAXX_SPA_CHANGED'; url: string }
   | { type: 'WEBNAXX_GET_SETTINGS' }
   | { type: 'WEBNAXX_SET_SETTINGS'; patch: Partial<ExtensionSettings> }

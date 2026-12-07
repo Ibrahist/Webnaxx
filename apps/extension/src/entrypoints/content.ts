@@ -374,8 +374,14 @@ function queryMainWorldGlobals(
   })
 }
 
-async function collectPageSignals(): Promise<ContentCollectResponse> {
-  const { jsPaths, domSelectors } = extractFingerprintQueryLists()
+export async function collectPageSignals(queryLists?: {
+  jsPaths?: string[]
+  domSelectors?: string[]
+}): Promise<ContentCollectResponse> {
+  const fallback =
+    queryLists?.jsPaths && queryLists?.domSelectors ? null : extractFingerprintQueryLists()
+  const jsPaths = queryLists?.jsPaths ?? fallback?.jsPaths ?? []
+  const domSelectors = queryLists?.domSelectors ?? fallback?.domSelectors ?? []
   const jsGlobals = await queryMainWorldGlobals(jsPaths)
 
   return new Promise((resolve) => {
@@ -459,10 +465,16 @@ function bootstrapContentScript(): void {
       'type' in message &&
       (message as ExtensionMessage).type === 'WEBNAXX_COLLECT_SIGNALS'
     ) {
-      return collectPageSignals()
+      const msg = message as Extract<ExtensionMessage, { type: 'WEBNAXX_COLLECT_SIGNALS' }>
+      return collectPageSignals({
+        jsPaths: msg.jsPaths,
+        domSelectors: msg.domSelectors,
+      })
     }
     return undefined
   })
 }
 
-bootstrapContentScript()
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  bootstrapContentScript()
+}
