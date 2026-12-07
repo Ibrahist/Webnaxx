@@ -121,8 +121,7 @@
       "website": "https://business.adobe.com/products/magento/magento-commerce.html",
       "icon": "magento.svg",
       "cookies": {
-        "mage-cache-sessid": "",
-        "PHPSESSID": "\\;confidence:25"
+        "mage-cache-sessid": ""
       },
       "html": ["text/x-magento-init", "/static/version\\d+/"],
       "scripts": ["mage/cookies"],

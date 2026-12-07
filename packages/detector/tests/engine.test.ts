@@ -144,4 +144,20 @@ describe('Detection engine', () => {
     expect(names).toContain('CustomFrameworkB')
     expect(names).not.toContain('LegacyLib')
   })
+
+  it('does not detect Magento from a standalone PHPSESSID cookie', () => {
+    const phpOnly = detectTechnologies({
+      url: 'https://php-app.example.com',
+      cookies: { PHPSESSID: 'abc123' },
+    })
+    const phpOnlyNames = phpOnly.technologies.map((t) => t.name)
+    expect(phpOnlyNames).toContain('PHP')
+    expect(phpOnlyNames).not.toContain('Magento')
+
+    const magento = detectTechnologies({
+      url: 'https://store.example.com',
+      cookies: { 'mage-cache-sessid': 'xyz789' },
+    })
+    expect(magento.technologies.map((t) => t.name)).toContain('Magento')
+  })
 })

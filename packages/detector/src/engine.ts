@@ -106,7 +106,8 @@ function evaluateMapPatterns(
 
     if (!values || values.length === 0) continue
 
-    for (const rawPattern of toArray(patterns)) {
+    const patternList = Array.isArray(patterns) ? patterns : [patterns]
+    for (const rawPattern of patternList) {
       for (const val of values) {
         const res = matchPattern(rawPattern, val)
         if (res.matched) {
