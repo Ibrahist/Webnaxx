@@ -224,7 +224,7 @@ function collectVisualSamples(): { fontSamples: FontSample[]; colorSamples: Colo
       const prop = rootStyle[i]
       if (!prop || !prop.startsWith('--')) continue
       const val = rootStyle.getPropertyValue(prop).trim()
-      if (/^(?:#[0-9a-f]{3,8}|rgba?\(|hsla?\()/i.test(val)) {
+      if (/^(?:#[0-9a-f]{3,8}|(?:rgba?|hsla?|oklch|oklab|lch|lab|color)\()/i.test(val)) {
         colorSamples.push({ cssColor: val, channel: 'variable', area: 400, count: 1 })
         varCount += 1
       }

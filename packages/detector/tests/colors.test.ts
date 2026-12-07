@@ -18,6 +18,71 @@ describe('CIELAB color clustering', () => {
     expect(parseCssColor('hsl(221, 83%, 53%)')).toEqual({ r: 36, g: 99, b: 235, a: 1 })
   })
 
+  it('parses modern CSS Color 4 functions: oklch, oklab, lab, lch, and color()', () => {
+    const oklchRed = parseCssColor('oklch(0.627955 0.257683 29.2339)')
+    expect(oklchRed).not.toBeNull()
+    expect(oklchRed!.r).toBeGreaterThanOrEqual(253)
+    expect(oklchRed!.g).toBeLessThanOrEqual(2)
+    expect(oklchRed!.b).toBeLessThanOrEqual(2)
+    expect(oklchRed!.a).toBe(1)
+
+    const oklchPct = parseCssColor('oklch(62.7955% 64.42% 0.0812turn / 80%)')
+    expect(oklchPct).not.toBeNull()
+    expect(oklchPct!.r).toBeGreaterThanOrEqual(250)
+    expect(oklchPct!.a).toBeCloseTo(0.8, 2)
+
+    expect(parseCssColor('oklch(0.7 0.15 240 / 0.1)')).toBeNull()
+    expect(parseCssColor('oklch(1 0 none)')).toEqual({ r: 255, g: 255, b: 255, a: 1 })
+    expect(parseCssColor('oklch(0 0 0)')).toEqual({ r: 0, g: 0, b: 0, a: 1 })
+
+    const oklabRed = parseCssColor('oklab(0.627955 0.224863 0.125846)')
+    expect(oklabRed).not.toBeNull()
+    expect(oklabRed!.r).toBeGreaterThanOrEqual(253)
+    expect(oklabRed!.g).toBeLessThanOrEqual(2)
+    expect(oklabRed!.b).toBeLessThanOrEqual(2)
+
+    const labRed = parseCssColor('lab(54.29% 80.81 69.89)')
+    expect(labRed).not.toBeNull()
+    expect(labRed!.r).toBeGreaterThanOrEqual(252)
+    expect(labRed!.g).toBeLessThanOrEqual(3)
+    expect(labRed!.b).toBeLessThanOrEqual(3)
+
+    const lchRed = parseCssColor('lch(54.29 106.84 40.85deg)')
+    expect(lchRed).not.toBeNull()
+    expect(lchRed!.r).toBeGreaterThanOrEqual(252)
+    expect(lchRed!.g).toBeLessThanOrEqual(3)
+    expect(lchRed!.b).toBeLessThanOrEqual(3)
+
+    expect(parseCssColor('color(srgb 1 0 0)')).toEqual({ r: 255, g: 0, b: 0, a: 1 })
+    expect(parseCssColor('color(srgb 0.1451 0.3882 0.9216 / 0.9)')).toEqual({
+      r: 37,
+      g: 99,
+      b: 235,
+      a: 0.9,
+    })
+    expect(parseCssColor('color(srgb-linear 1 0 0)')).toEqual({ r: 255, g: 0, b: 0, a: 1 })
+
+    const p3Red = parseCssColor('color(display-p3 0.9175 0.2003 0.1386)')
+    expect(p3Red).not.toBeNull()
+    expect(p3Red!.r).toBeGreaterThanOrEqual(253)
+    expect(p3Red!.g).toBeLessThanOrEqual(2)
+    expect(p3Red!.b).toBeLessThanOrEqual(2)
+
+    const xyzRed = parseCssColor('color(xyz-d65 0.4124 0.2126 0.0193)')
+    expect(xyzRed).not.toBeNull()
+    expect(xyzRed!.r).toBeGreaterThanOrEqual(253)
+    expect(xyzRed!.g).toBeLessThanOrEqual(2)
+    expect(xyzRed!.b).toBeLessThanOrEqual(2)
+
+    expect(parseCssColor('color(unknown-space 1 0 0)')).toBeNull()
+
+    const palette = clusterColors([
+      { cssColor: 'oklch(0.15 0 0)', channel: 'background', area: 900000 },
+      { cssColor: 'oklch(0.98 0 0)', channel: 'text', area: 120000 },
+    ])
+    expect(palette).toHaveLength(2)
+  })
+
   it('clusters perceptually close shades via CIELAB deltaE76 and suggests roles', () => {
     const blueA = rgbToLab({ r: 37, g: 99, b: 235 })
     const blueB = rgbToLab({ r: 39, g: 102, b: 238 })
