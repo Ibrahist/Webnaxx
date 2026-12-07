@@ -107,16 +107,17 @@ export const useExtensionStore = defineStore('extension', {
     },
 
     async updateSettings(patch: Partial<ExtensionSettings>) {
-      this.settings = { ...this.settings, ...patch }
-      if (patch.theme) this.theme = patch.theme
-      if (patch.locale) this.locale = patch.locale
+      const plainPatch = JSON.parse(JSON.stringify(patch)) as Partial<ExtensionSettings>
+      this.settings = { ...this.settings, ...plainPatch }
+      if (plainPatch.theme) this.theme = plainPatch.theme
+      if (plainPatch.locale) this.locale = plainPatch.locale
 
       const api = await getBrowserApi()
       if (api?.runtime?.sendMessage) {
         try {
           const saved = (await api.runtime.sendMessage({
             type: 'WEBNAXX_SET_SETTINGS',
-            patch,
+            patch: plainPatch,
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
           if (saved) this.settings = saved
         } catch {
