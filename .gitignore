@@ -5,7 +5,7 @@ node_modules/
 # Nuxt / Build outputs
 .nuxt/
 .output/
-dist/
+dist
 coverage/
 *.tsbuildinfo
 
