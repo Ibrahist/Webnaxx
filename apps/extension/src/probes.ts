@@ -80,8 +80,8 @@ export async function runOptInDeepProbes(
     if (/\/wp-admin\/|\/wp-includes\//i.test(robotsTxt)) {
       htmlSnippets.push('/wp-includes/')
     }
-    if (/\/cart|\/checkout|shopify/i.test(robotsTxt)) {
-      htmlSnippets.push('shopify-probe')
+    if (/#\s*we use shopify as our ecommerce platform/i.test(robotsTxt)) {
+      htmlSnippets.push('cdn.shopify.com/')
     }
   }
 
