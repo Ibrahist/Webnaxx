@@ -4,7 +4,12 @@ import type { ScanSignals } from '@webnaxx/detector'
 const PROBE_COOLDOWN_MS = 5 * 60 * 1000
 const PROBE_TIMEOUT_MS = 2500
 
-const lastProbedByOrigin = new Map<string, number>()
+interface CachedProbeEntry {
+  timestamp: number
+  result: Partial<ScanSignals>
+}
+
+const probeCacheByOrigin = new Map<string, CachedProbeEntry>()
 
 export interface DeepProbeSignals {
   htmlSnippets: string[]
@@ -12,7 +17,7 @@ export interface DeepProbeSignals {
 }
 
 export function resetProbeRateLimit(): void {
-  lastProbedByOrigin.clear()
+  probeCacheByOrigin.clear()
 }
 
 async function fetchSameOriginPath(origin: string, path: string): Promise<string | null> {
@@ -58,11 +63,12 @@ export async function runOptInDeepProbes(
     return {}
   }
 
-  const previous = lastProbedByOrigin.get(origin)
-  if (previous !== undefined && now - previous < PROBE_COOLDOWN_MS) {
-    return {}
+  const cached = probeCacheByOrigin.get(origin)
+  if (cached !== undefined && now - cached.timestamp < PROBE_COOLDOWN_MS) {
+    return { ...cached.result }
   }
-  lastProbedByOrigin.set(origin, now)
+  const entry: CachedProbeEntry = { timestamp: now, result: {} }
+  probeCacheByOrigin.set(origin, entry)
 
   const htmlSnippets: string[] = []
   const [robotsTxt, wpJson] = await Promise.all([
@@ -90,8 +96,8 @@ export async function runOptInDeepProbes(
     }
   }
 
-  if (htmlSnippets.length === 0) return {}
-  return {
-    html: htmlSnippets.join('\n'),
-  }
+  const result: Partial<ScanSignals> =
+    htmlSnippets.length === 0 ? {} : { html: htmlSnippets.join('\n') }
+  entry.result = result
+  return { ...result }
 }
