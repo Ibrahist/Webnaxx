@@ -83,7 +83,7 @@
     "categoriesDesc": "Chagua makundi yatakayoonekana kwenye matokeo ya uchunguzi.",
     "enableAll": "Washa Yote",
     "ignoreListTitle": "Tovuti Zinazopuuzwa",
-    "ignoreListDesc": "Majina ya vikoa yanayorukwa wakati wa uchunguzi.",
+    "ignoreListDesc": "Majina ya vikoa (na vikoa vidogo) yanayorukwa wakati wa uchunguzi. \"www.\" mwanzoni huondolewa ili kikoa kikuu na www zote zilingane.",
     "ignorePlaceholder": "mfano: localhost au internal.corp",
     "addHost": "Ongeza",
     "remove": "Ondoa",

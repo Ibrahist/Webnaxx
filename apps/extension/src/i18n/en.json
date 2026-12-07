@@ -83,7 +83,7 @@
     "categoriesDesc": "Choose which detection categories appear in scan results.",
     "enableAll": "Enable All",
     "ignoreListTitle": "Ignored Websites",
-    "ignoreListDesc": "Hostnames (and subdomains) skipped during scanning.",
+    "ignoreListDesc": "Hostnames (and subdomains) skipped during scanning. Leading \"www.\" is stripped so both apex and www match.",
     "ignorePlaceholder": "e.g. localhost or internal.corp",
     "addHost": "Add",
     "remove": "Remove",

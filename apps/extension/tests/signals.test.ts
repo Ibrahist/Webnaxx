@@ -6,6 +6,7 @@ import {
   isHostIgnored,
   isScannableUrl,
   mergeTabSignals,
+  normalizeIgnoredHost,
   parseDocumentCookies,
   parseSetCookieHeader,
 } from '../src/utils/signals.js'
@@ -34,6 +35,26 @@ describe('Phase 3 signal helpers', () => {
 
     expect(isHostIgnored('https://sub.internal.corp/app', ['internal.corp'])).toBe(true)
     expect(isHostIgnored('https://example.com', ['internal.corp'])).toBe(false)
+  })
+
+  it('normalizes ignore-list entries to bare hostnames and strips leading www.', () => {
+    expect(normalizeIgnoredHost('*.example.com')).toBe('example.com')
+    expect(normalizeIgnoredHost('example.com:8080')).toBe('example.com')
+    expect(normalizeIgnoredHost('https://user:pass@example.com:8443/path?q=1#top')).toBe(
+      'example.com',
+    )
+    expect(normalizeIgnoredHost('www.example.com')).toBe('example.com')
+    expect(normalizeIgnoredHost('HTTPS://WWW.Example.COM/about')).toBe('example.com')
+    expect(normalizeIgnoredHost('localhost:3000')).toBe('localhost')
+    expect(normalizeIgnoredHost('example.com.')).toBe('example.com')
+    expect(normalizeIgnoredHost('www.com')).toBe('www.com')
+    expect(normalizeIgnoredHost('bad.*.example.com')).toBe('')
+    expect(normalizeIgnoredHost('   ')).toBe('')
+
+    expect(isHostIgnored('https://example.com/page', ['*.example.com'])).toBe(true)
+    expect(isHostIgnored('https://example.com/page', ['example.com:8080'])).toBe(true)
+    expect(isHostIgnored('https://example.com/page', ['www.example.com'])).toBe(true)
+    expect(isHostIgnored('https://www.example.com/page', ['www.example.com'])).toBe(true)
   })
 
   it('extracts JS global paths and DOM selectors from fingerprint catalog', () => {

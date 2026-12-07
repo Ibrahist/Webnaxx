@@ -43,6 +43,48 @@ export function parseDocumentCookies(cookieString: string): Record<string, strin
   return out
 }
 
+/**
+ * Normalizes a user-entered ignore-list entry to a bare lowercase hostname.
+ * Strips scheme, credentials, port, path, query, fragment, and leading `*.` wildcards.
+ * Also strips a leading `www.` when a multi-label domain follows (e.g. `www.example.com` -> `example.com`)
+ * so both the apex domain and `www.` (plus subdomains) are ignored consistently.
+ */
+export function normalizeIgnoredHost(raw: string): string {
+  const trimmed = raw.trim().toLowerCase()
+  if (!trimmed) return ''
+
+  let candidate = trimmed.replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/^\/+/, '')
+
+  const atIdx = candidate.indexOf('@')
+  const delimIdx = candidate.search(/[/?#]/)
+  if (atIdx !== -1 && (delimIdx === -1 || atIdx < delimIdx)) {
+    candidate = candidate.slice(atIdx + 1)
+  }
+
+  candidate = candidate.replace(/^(?:\*\.)+/, '').replace(/^\.+/, '')
+  const authority = delimIdx === -1 ? candidate : (candidate.split(/[/?#]/)[0] ?? '')
+  if (!authority || authority.includes('*') || /\s/.test(authority)) return ''
+
+  let hostname = ''
+  try {
+    hostname = new URL(`http://${candidate}`).hostname.toLowerCase()
+  } catch {
+    return ''
+  }
+
+  hostname = hostname.replace(/\.+$/, '')
+  if (!hostname || hostname.includes('*') || /\s/.test(hostname)) return ''
+
+  if (hostname.startsWith('www.')) {
+    const withoutWww = hostname.slice(4)
+    if (withoutWww.includes('.')) {
+      hostname = withoutWww
+    }
+  }
+
+  return hostname
+}
+
 export function isHostIgnored(url: string, ignoredHosts: string[]): boolean {
   if (!url || ignoredHosts.length === 0) return false
   let host = ''
@@ -52,7 +94,7 @@ export function isHostIgnored(url: string, ignoredHosts: string[]): boolean {
     return false
   }
   return ignoredHosts.some((raw) => {
-    const pattern = raw.trim().toLowerCase()
+    const pattern = normalizeIgnoredHost(raw)
     if (!pattern) return false
     return host === pattern || host.endsWith(`.${pattern}`)
   })

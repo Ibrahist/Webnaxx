@@ -259,6 +259,7 @@ import { ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import type { LocaleCode } from '~/src/types/messages'
 import { parseCustomFingerprintsJson } from '~/src/utils/customFingerprints'
+import { normalizeIgnoredHost } from '~/src/utils/signals'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()
@@ -305,12 +306,7 @@ async function enableAllCategories() {
 }
 
 async function addIgnoredHost() {
-  const cleaned =
-    newHost.value
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\//, '')
-      .split('/')[0] ?? ''
+  const cleaned = normalizeIgnoredHost(newHost.value)
   if (!cleaned) return
   if (!store.settings.ignoredHosts.includes(cleaned)) {
     await store.updateSettings({
