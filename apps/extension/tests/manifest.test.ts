@@ -27,6 +27,10 @@ describe('MV3 manifest generator', () => {
       throw new Error('Expected browser_specific_settings on Firefox manifest')
     }
     expect(manifest.browser_specific_settings.gecko.id).toBe('webnaxx@webnaxx.org')
-    expect(manifest.browser_specific_settings.gecko.strict_min_version).toBe('109.0')
+    expect(manifest.browser_specific_settings.gecko.strict_min_version).toBe('140.0')
+    expect(manifest.browser_specific_settings.gecko.data_collection_permissions).toEqual({
+      required: ['none'],
+    })
+    expect(manifest.browser_specific_settings.gecko_android?.strict_min_version).toBe('142.0')
   })
 })
