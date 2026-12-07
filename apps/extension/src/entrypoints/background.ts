@@ -231,6 +231,7 @@ function getOrCreateBuffer(tabId: number, url = ''): TabNetworkBuffer {
 }
 
 let webRequestRegistered = false
+let permissionSyncSeq = 0
 
 const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsType) => {
   if (details.tabId < 0) return
@@ -293,6 +294,7 @@ const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) 
 function registerWebRequestObservers(): void {
   if (webRequestRegistered || !browser.webRequest?.onHeadersReceived) return
 
+  let registered = false
   try {
     // Chrome MV3 requires 'extraHeaders' to expose Set-Cookie in responseHeaders
     ;(
@@ -302,17 +304,32 @@ function registerWebRequestObservers(): void {
         extra: string[],
       ) => void
     )(onHeadersReceived, { urls: ['<all_urls>'] }, ['responseHeaders', 'extraHeaders'])
+    registered = true
   } catch {
-    browser.webRequest.onHeadersReceived.addListener(onHeadersReceived, { urls: ['<all_urls>'] }, [
-      'responseHeaders',
-    ])
+    try {
+      browser.webRequest.onHeadersReceived.addListener(
+        onHeadersReceived,
+        { urls: ['<all_urls>'] },
+        ['responseHeaders'],
+      )
+      registered = true
+    } catch {
+      // Ignore if host permission is required before attaching webRequest listeners
+    }
   }
 
   if (browser.webRequest.onCompleted) {
-    browser.webRequest.onCompleted.addListener(onRequestCompleted, { urls: ['<all_urls>'] })
+    try {
+      browser.webRequest.onCompleted.addListener(onRequestCompleted, { urls: ['<all_urls>'] })
+      registered = true
+    } catch {
+      // Ignore if host permission is required before attaching webRequest listeners
+    }
   }
 
-  webRequestRegistered = true
+  if (registered) {
+    webRequestRegistered = true
+  }
 }
 
 function unregisterWebRequestObservers(): void {
@@ -329,12 +346,15 @@ function unregisterWebRequestObservers(): void {
 
 export async function syncWebRequestObservers(): Promise<boolean> {
   if (!browser.permissions?.contains) return false
+  const seq = ++permissionSyncSeq
   let granted = false
   try {
     granted = await browser.permissions.contains({ origins: ['<all_urls>'] })
   } catch {
     granted = false
   }
+
+  if (seq !== permissionSyncSeq) return granted
 
   if (granted) {
     registerWebRequestObservers()
@@ -448,6 +468,7 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
   }
 }
 
+registerWebRequestObservers()
 void syncWebRequestObservers()
 
 browser.permissions?.onAdded?.addListener(() => {

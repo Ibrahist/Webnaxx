@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
   hasHostPerm: false,
+  deferPermissionsContains: false,
+  resolvePermissionsContains: null as ((granted: boolean) => void) | null,
   onAddedCallbacks: [] as Array<() => void>,
   onRemovedCallbacks: [] as Array<() => void>,
   addHeadersListener: vi.fn(),
@@ -14,7 +16,14 @@ const state = vi.hoisted(() => ({
 vi.mock('webextension-polyfill', () => ({
   default: {
     permissions: {
-      contains: vi.fn(async () => state.hasHostPerm),
+      contains: vi.fn(() => {
+        if (state.deferPermissionsContains) {
+          return new Promise<boolean>((resolve) => {
+            state.resolvePermissionsContains = resolve
+          })
+        }
+        return Promise.resolve(state.hasHostPerm)
+      }),
       onAdded: {
         addListener: vi.fn((cb: () => void) => state.onAddedCallbacks.push(cb)),
       },
@@ -54,10 +63,32 @@ import { syncWebRequestObservers } from '../src/entrypoints/background.js'
 describe('background webRequest permission gating', () => {
   beforeEach(() => {
     state.hasHostPerm = false
+    state.deferPermissionsContains = false
+    state.resolvePermissionsContains = null
     state.addHeadersListener.mockClear()
     state.removeHeadersListener.mockClear()
     state.addCompletedListener.mockClear()
     state.removeCompletedListener.mockClear()
+  })
+
+  it('registers webRequest listeners synchronously at top level before permissions.contains resolves', async () => {
+    vi.resetModules()
+    state.hasHostPerm = true
+    state.deferPermissionsContains = true
+    state.addHeadersListener.mockClear()
+    state.addCompletedListener.mockClear()
+
+    await import('../src/entrypoints/background.js')
+
+    // Listeners must already be registered synchronously during module evaluation for MV3 wakeup
+    expect(state.addHeadersListener).toHaveBeenCalledTimes(1)
+    expect(state.addCompletedListener).toHaveBeenCalledTimes(1)
+
+    // Resolving permissions.contains(true) must not duplicate listeners
+    state.resolvePermissionsContains?.(true)
+    await Promise.resolve()
+    expect(state.addHeadersListener).toHaveBeenCalledTimes(1)
+    expect(state.addCompletedListener).toHaveBeenCalledTimes(1)
   })
 
   it('does not attach webRequest listeners when <all_urls> host permission is not granted', async () => {
