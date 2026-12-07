@@ -205,6 +205,9 @@ async function main() {
     mkdirSync(targetDir, { recursive: true })
 
     cpSync(nuxtOutputDir, targetDir, { recursive: true })
+    for (const unusedHtml of ['200.html', '404.html']) {
+      rmSync(resolve(targetDir, unusedHtml), { force: true })
+    }
     cpSync(sharedScriptsDir, resolve(targetDir, 'scripts'), { recursive: true })
 
     sanitizeHtmlForMv3(targetDir)

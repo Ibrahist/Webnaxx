@@ -61,6 +61,12 @@ function checkChromiumManifest(target) {
 
   checkNoReservedUnderscoreNames(resolve(repoRoot, 'dist', target), target)
 
+  for (const unusedHtml of ['200.html', '404.html']) {
+    if (existsSync(resolve(repoRoot, 'dist', target, unusedHtml))) {
+      throw new Error(`${target}: unused Nuxt fallback "${unusedHtml}" must not ship in extension`)
+    }
+  }
+
   console.log(`[${target}] Manifest V3 permission & CSP check passed.`)
 }
 
