@@ -29,7 +29,17 @@
     "confidence": "{score}% confidence",
     "impliedBy": "Implied by {source}",
     "visitWebsite": "Visit {name} website",
-    "colorFormatToggle": "Format: {format}"
+    "colorFormatToggle": "Format: {format}",
+    "loading": "Loading...",
+    "untitledTab": "Untitled tab",
+    "statusReady": "Ready to inspect active tab",
+    "statusWebPreview": "Running outside extension host",
+    "statusReachable": "Active tab reachable for local inspection",
+    "statusUnsupported": "Internal browser pages cannot be scanned",
+    "statusDetected": "Detected {count} technologies",
+    "statusIgnored": "Site is on your ignore list",
+    "statusError": "Unable to scan this tab",
+    "statusScanFailed": "Scan failed"
   },
   "categories": {
     "tech-stack": "Tech Stack",

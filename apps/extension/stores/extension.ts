@@ -15,7 +15,9 @@ export interface ActiveTabSummary {
   url: string
   title: string
   status: 'idle' | 'ready' | 'unsupported' | 'ignored' | 'error'
-  message: string
+  messageKey: string
+  messageParams?: Record<string, string | number>
+  rawMessage?: string
 }
 
 const SETTINGS_KEY = 'webnaxx_settings'
@@ -52,7 +54,7 @@ export const useExtensionStore = defineStore('extension', {
       url: '',
       title: '',
       status: 'idle',
-      message: 'Ready to inspect active tab',
+      messageKey: 'popup.statusReady',
     } as ActiveTabSummary,
     pingOk: false,
     extensionVersion: '0.1.0',
@@ -182,7 +184,7 @@ export const useExtensionStore = defineStore('extension', {
           url: 'https://example.com',
           title: 'Web Preview Mode',
           status: 'ready',
-          message: 'Running outside extension host',
+          messageKey: 'popup.statusWebPreview',
         }
         return
       }
@@ -195,11 +197,9 @@ export const useExtensionStore = defineStore('extension', {
       this.activeTab = {
         tabId: tab?.id ?? null,
         url,
-        title: tab?.title ?? 'Untitled tab',
+        title: tab?.title ?? '',
         status: isHttp ? 'ready' : 'unsupported',
-        message: isHttp
-          ? 'Active tab reachable for local inspection'
-          : 'Internal browser pages cannot be scanned',
+        messageKey: isHttp ? 'popup.statusReachable' : 'popup.statusUnsupported',
       }
 
       try {
@@ -231,22 +231,32 @@ export const useExtensionStore = defineStore('extension', {
         if (payload.status === 'ok' && payload.result) {
           this.scanResult = payload.result
           this.activeTab.status = 'ready'
-          this.activeTab.message = `Detected ${payload.result.technologies.length} technologies`
+          this.activeTab.messageKey = 'popup.statusDetected'
+          this.activeTab.messageParams = { count: payload.result.technologies.length }
+          this.activeTab.rawMessage = undefined
         } else if (payload.status === 'ignored') {
           this.scanResult = null
           this.activeTab.status = 'ignored'
-          this.activeTab.message = 'Site is on your ignore list'
+          this.activeTab.messageKey = 'popup.statusIgnored'
+          this.activeTab.messageParams = undefined
+          this.activeTab.rawMessage = undefined
         } else if (payload.status === 'unsupported') {
           this.scanResult = null
           this.activeTab.status = 'unsupported'
-          this.activeTab.message = 'Internal browser pages cannot be scanned'
+          this.activeTab.messageKey = 'popup.statusUnsupported'
+          this.activeTab.messageParams = undefined
+          this.activeTab.rawMessage = undefined
         } else {
           this.activeTab.status = 'error'
-          this.activeTab.message = payload.error ?? 'Unable to scan this tab'
+          this.activeTab.messageKey = 'popup.statusError'
+          this.activeTab.messageParams = undefined
+          this.activeTab.rawMessage = payload.error
         }
       } catch (err) {
         this.activeTab.status = 'error'
-        this.activeTab.message = err instanceof Error ? err.message : 'Scan failed'
+        this.activeTab.messageKey = 'popup.statusScanFailed'
+        this.activeTab.messageParams = undefined
+        this.activeTab.rawMessage = err instanceof Error ? err.message : undefined
       } finally {
         this.scanning = false
       }
@@ -310,7 +320,9 @@ export const useExtensionStore = defineStore('extension', {
           customFingerprints: this.settings.customFingerprints,
         },
       )
-      this.activeTab.message = `Detected ${this.scanResult.technologies.length} technologies`
+      this.activeTab.messageKey = 'popup.statusDetected'
+      this.activeTab.messageParams = { count: this.scanResult.technologies.length }
+      this.activeTab.rawMessage = undefined
     },
   },
 })

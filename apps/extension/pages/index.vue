@@ -53,7 +53,11 @@
 
           <div class="min-w-0">
             <p class="text-sm font-bold truncate" :title="store.activeTab.title">
-              {{ store.scanResult?.title || store.activeTab.title || 'Loading...' }}
+              {{
+                store.scanResult?.title ||
+                store.activeTab.title ||
+                (store.hydrated ? t('popup.untitledTab') : t('popup.loading'))
+              }}
             </p>
             <p class="text-[11px] text-wnx-muted truncate font-mono-version">
               {{ store.scanResult?.url || store.activeTab.url || '—' }}
@@ -62,7 +66,12 @@
 
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <p aria-live="polite" class="text-[11px] text-wnx-text truncate">
-              {{ store.scanning ? t('popup.scanning') : store.activeTab.message }}
+              {{
+                store.scanning
+                  ? t('popup.scanning')
+                  : store.activeTab.rawMessage ||
+                    t(store.activeTab.messageKey, store.activeTab.messageParams)
+              }}
             </p>
             <button
               type="button"

@@ -29,7 +29,17 @@
     "confidence": "Uhakika {score}%",
     "impliedBy": "Imetokana na {source}",
     "visitWebsite": "Tembelea tovuti ya {name}",
-    "colorFormatToggle": "Muundo: {format}"
+    "colorFormatToggle": "Muundo: {format}",
+    "loading": "Inapakia...",
+    "untitledTab": "Kichupo kisicho na kichwa",
+    "statusReady": "Tayari kuchunguza kichupo hai",
+    "statusWebPreview": "Inaendeshwa nje ya kiendelezi",
+    "statusReachable": "Kichupo hai kiko tayari kwa uchunguzi wa ndani",
+    "statusUnsupported": "Kurasa za ndani za kivinjari haziwezi kuchunguzwa",
+    "statusDetected": "Teknolojia {count} zimegunduliwa",
+    "statusIgnored": "Tovuti hii iko kwenye orodha yako ya zinazopuuzwa",
+    "statusError": "Imeshindikana kuchunguza kichupo hiki",
+    "statusScanFailed": "Uchunguzi umeshindikana"
   },
   "categories": {
     "tech-stack": "Muundo wa Teknolojia",
