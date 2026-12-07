@@ -82,9 +82,9 @@ You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest
 
    | Browser             | Release Archive              | Target Folder     |
    | :------------------ | :--------------------------- | :---------------- |
-   | **Chrome / Brave**  | `webnaxx-chrome-v0.1.0.zip`  | `webnaxx-chrome`  |
-   | **Microsoft Edge**  | `webnaxx-edge-v0.1.0.zip`    | `webnaxx-edge`    |
-   | **Mozilla Firefox** | `webnaxx-firefox-v0.1.0.zip` | `webnaxx-firefox` |
+   | **Chrome / Brave**  | `webnaxx-chrome-v0.1.1.zip`  | `webnaxx-chrome`  |
+   | **Microsoft Edge**  | `webnaxx-edge-v0.1.1.zip`    | `webnaxx-edge`    |
+   | **Mozilla Firefox** | `webnaxx-firefox-v0.1.1.zip` | `webnaxx-firefox` |
 
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
