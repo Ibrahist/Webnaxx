@@ -14,11 +14,16 @@ export function sanitizeWebsiteUrl(raw: string): string {
 }
 
 function escapeCsvCell(value: string): string {
-  const escaped = value.replace(/"/g, '""')
+  const neutralized = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
+  const escaped = neutralized.replace(/"/g, '""')
   if (/[",\n\r]/.test(escaped)) {
     return `"${escaped}"`
   }
   return escaped
+}
+
+function escapeMarkdownCell(value: string): string {
+  return value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
 }
 
 export function formatAsJson(result: ScanResult): string {
@@ -62,7 +67,7 @@ export function formatAsMarkdown(result: ScanResult): string {
 
   for (const tech of result.technologies) {
     lines.push(
-      `| ${tech.name} | ${tech.categories.join(', ')} | ${tech.version ?? '—'} | ${tech.confidence}% | ${tech.website} |`,
+      `| ${escapeMarkdownCell(tech.name)} | ${escapeMarkdownCell(tech.categories.join(', '))} | ${escapeMarkdownCell(tech.version ?? '—')} | ${tech.confidence}% | ${escapeMarkdownCell(tech.website)} |`,
     )
   }
 
