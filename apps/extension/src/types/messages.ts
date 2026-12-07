@@ -29,6 +29,11 @@ export interface MainWorldSpaNavMessage {
 
 export type MainWorldMessage = MainWorldGlobalsMessage | MainWorldSpaNavMessage
 
+export interface DomRuleQuery {
+  attributes: string[]
+  properties: string[]
+}
+
 export type ExtensionMessage =
   | { type: 'WEBNAXX_PING' }
   | { type: 'WEBNAXX_SCAN_TAB'; tabId: number; force?: boolean }
@@ -37,6 +42,7 @@ export type ExtensionMessage =
       type: 'WEBNAXX_COLLECT_SIGNALS'
       jsPaths?: string[]
       domSelectors?: string[]
+      domRules?: Record<string, DomRuleQuery>
     }
   | { type: 'WEBNAXX_SPA_CHANGED'; url: string }
   | { type: 'WEBNAXX_GET_SETTINGS' }

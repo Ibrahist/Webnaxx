@@ -36,4 +36,117 @@ describe('Custom fingerprint JSON validator', () => {
       ),
     ).toThrow(/Invalid regex/)
   })
+
+  it('validates and preserves dom, implies, and excludes fields', () => {
+    const res = parseCustomFingerprintsJson(
+      JSON.stringify([
+        {
+          name: 'CustomDomWidget',
+          categories: ['ui-frameworks'],
+          website: 'https://widget.example.com',
+          dom: {
+            '[data-widget-version]': {
+              exists: '',
+              text: 'Widget\\s+([\\d.]+)\\;version:\\1',
+              attributes: { 'data-widget-version': '^([\\d.]+)\\;version:\\1' },
+              properties: { __widgetReady: '' },
+            },
+          },
+          implies: ['React', 'Node.js\\;confidence:50'],
+          excludes: 'LegacyWidget',
+        },
+        {
+          name: 'CustomDomArray',
+          categories: ['miscellaneous'],
+          website: 'https://arr.example.com',
+          dom: ['#my-root', '.my-marker'],
+          implies: 'CustomDomWidget',
+          excludes: ['OldMarker'],
+        },
+      ]),
+    )
+
+    expect(res).toHaveLength(2)
+    expect(res[0]?.dom).toEqual({
+      '[data-widget-version]': {
+        exists: '',
+        text: 'Widget\\s+([\\d.]+)\\;version:\\1',
+        attributes: { 'data-widget-version': '^([\\d.]+)\\;version:\\1' },
+        properties: { __widgetReady: '' },
+      },
+    })
+    expect(res[0]?.implies).toEqual(['React', 'Node.js\\;confidence:50'])
+    expect(res[0]?.excludes).toBe('LegacyWidget')
+    expect(res[1]?.dom).toEqual(['#my-root', '.my-marker'])
+    expect(res[1]?.implies).toBe('CustomDomWidget')
+    expect(res[1]?.excludes).toEqual(['OldMarker'])
+  })
+
+  it('rejects entries with no detection rules or invalid dom/implies/excludes', () => {
+    expect(() =>
+      parseCustomFingerprintsJson(
+        JSON.stringify([
+          {
+            name: 'NoRules',
+            categories: ['miscellaneous'],
+            website: 'https://norules.example.com',
+          },
+        ]),
+      ),
+    ).toThrow(/detection rule/i)
+
+    expect(() =>
+      parseCustomFingerprintsJson(
+        JSON.stringify([
+          {
+            name: 'EmptyRules',
+            categories: ['miscellaneous'],
+            website: 'https://empty.example.com',
+            html: [],
+            implies: ['PHP'],
+          },
+        ]),
+      ),
+    ).toThrow(/detection rule/i)
+
+    expect(() =>
+      parseCustomFingerprintsJson(
+        JSON.stringify([
+          {
+            name: 'BadDomRegex',
+            categories: ['cms'],
+            website: 'https://baddom.example.com',
+            dom: { '#app': { attributes: { 'data-v': '[unclosed(' } } },
+          },
+        ]),
+      ),
+    ).toThrow(/Invalid regex/i)
+
+    expect(() =>
+      parseCustomFingerprintsJson(
+        JSON.stringify([
+          {
+            name: 'EmptyDomRule',
+            categories: ['cms'],
+            website: 'https://emptydom.example.com',
+            dom: { '#app': {} },
+          },
+        ]),
+      ),
+    ).toThrow(/dom/i)
+
+    expect(() =>
+      parseCustomFingerprintsJson(
+        JSON.stringify([
+          {
+            name: 'BadImplies',
+            categories: ['cms'],
+            website: 'https://badimplies.example.com',
+            html: ['ok'],
+            implies: [''],
+          },
+        ]),
+      ),
+    ).toThrow(/implies/i)
+  })
 })

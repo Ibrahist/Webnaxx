@@ -235,12 +235,15 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
   }
 
   try {
-    const { jsPaths, domSelectors } = extractFingerprintQueryLists(settings.customFingerprints)
+    const { jsPaths, domSelectors, domRules } = extractFingerprintQueryLists(
+      settings.customFingerprints,
+    )
     await injectScriptsIntoTab(tabId)
     const contentSignals = (await browser.tabs.sendMessage(tabId, {
       type: 'WEBNAXX_COLLECT_SIGNALS',
       jsPaths,
       domSelectors,
+      domRules,
     } satisfies ExtensionMessage)) as ContentCollectResponse
 
     const probeSignals = await runOptInDeepProbes(url, settings.enableDeepProbes)

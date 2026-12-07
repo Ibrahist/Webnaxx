@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@webnaxx/detector'
-import { getFingerprints } from '@webnaxx/fingerprints'
 import browser from 'webextension-polyfill'
 import type {
   ContentCollectResponse,
+  DomRuleQuery,
   ExtensionMessage,
   MainWorldMessage,
 } from '../types/messages.js'
@@ -107,23 +107,11 @@ function collectCssSignals(): string[] {
   return chunks
 }
 
-function collectDomObservations(selectors: string[]): DomObservation[] {
+export function collectDomObservations(
+  selectors: string[],
+  domRules: Record<string, DomRuleQuery> = {},
+): DomObservation[] {
   const observations: DomObservation[] = []
-  const fingerprints = getFingerprints()
-  const ruleMap = new Map<string, { attributes: Set<string>; properties: Set<string> }>()
-
-  for (const tech of fingerprints) {
-    if (!tech.dom || Array.isArray(tech.dom) || typeof tech.dom !== 'object') continue
-    for (const [sel, rule] of Object.entries(tech.dom)) {
-      const entry = ruleMap.get(sel) ?? {
-        attributes: new Set<string>(),
-        properties: new Set<string>(),
-      }
-      for (const attr of Object.keys(rule.attributes ?? {})) entry.attributes.add(attr)
-      for (const prop of Object.keys(rule.properties ?? {})) entry.properties.add(prop)
-      ruleMap.set(sel, entry)
-    }
-  }
 
   for (const selector of selectors) {
     try {
@@ -132,7 +120,7 @@ function collectDomObservations(selectors: string[]): DomObservation[] {
 
       const attributes: Record<string, string> = {}
       const properties: Record<string, string> = {}
-      const meta = ruleMap.get(selector)
+      const meta = domRules[selector]
 
       for (const attrName of meta?.attributes ?? []) {
         if (attrName.endsWith('-')) {
@@ -377,11 +365,15 @@ function queryMainWorldGlobals(
 export async function collectPageSignals(queryLists?: {
   jsPaths?: string[]
   domSelectors?: string[]
+  domRules?: Record<string, DomRuleQuery>
 }): Promise<ContentCollectResponse> {
   const fallback =
-    queryLists?.jsPaths && queryLists?.domSelectors ? null : extractFingerprintQueryLists()
+    queryLists?.jsPaths && queryLists?.domSelectors && queryLists?.domRules
+      ? null
+      : extractFingerprintQueryLists()
   const jsPaths = queryLists?.jsPaths ?? fallback?.jsPaths ?? []
   const domSelectors = queryLists?.domSelectors ?? fallback?.domSelectors ?? []
+  const domRules = queryLists?.domRules ?? fallback?.domRules ?? {}
   const jsGlobals = await queryMainWorldGlobals(jsPaths)
 
   return new Promise((resolve) => {
@@ -404,7 +396,7 @@ export async function collectPageSignals(queryLists?: {
         scripts,
         stylesheets,
         meta: collectMetaTags(),
-        dom: collectDomObservations(domSelectors),
+        dom: collectDomObservations(domSelectors, domRules),
         js: jsGlobals,
         css: collectCssSignals(),
         fontSamples,
@@ -469,6 +461,7 @@ function bootstrapContentScript(): void {
       return collectPageSignals({
         jsPaths: msg.jsPaths,
         domSelectors: msg.domSelectors,
+        domRules: msg.domRules,
       })
     }
     return undefined

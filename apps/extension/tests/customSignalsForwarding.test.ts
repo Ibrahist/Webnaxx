@@ -62,6 +62,7 @@ vi.mock('webextension-polyfill', () => ({
 }))
 
 import '../src/entrypoints/background.js'
+import { collectDomObservations } from '../src/entrypoints/content.js'
 
 describe('background custom fingerprint query forwarding', () => {
   beforeEach(() => {
@@ -135,5 +136,117 @@ describe('background custom fingerprint query forwarding', () => {
     const detected = payload.result?.technologies.find((t) => t.name === 'MyCustomJsLib')
     expect(detected).toBeDefined()
     expect(detected?.version).toBe('2.4.1')
+  })
+
+  it('forwards custom domRules and collects custom DOM attributes and properties', async () => {
+    await state.onMessageListener!(
+      {
+        type: 'WEBNAXX_SET_SETTINGS',
+        patch: {
+          customFingerprints: [
+            {
+              name: 'CustomDomFramework',
+              categories: ['javascript-frameworks'],
+              website: 'https://dom.example.com',
+              icon: 'generic.svg',
+              dom: {
+                '[data-custom-fw]': {
+                  attributes: { 'data-custom-fw': '^([\\d.]+)\\;version:\\1' },
+                  properties: { __customFw: '' },
+                },
+              },
+            },
+          ],
+        },
+      },
+      {},
+    )
+
+    state.tabsGet.mockResolvedValue({ id: 43, url: 'https://dom-site.example.com/' })
+    state.tabsSendMessage.mockResolvedValue({
+      url: 'https://dom-site.example.com/',
+      title: 'DOM Site',
+      html: '<html></html>',
+      cookies: {},
+      scripts: [],
+      stylesheets: [],
+      meta: {},
+      dom: [
+        {
+          selector: '[data-custom-fw]',
+          exists: true,
+          attributes: { 'data-custom-fw': '3.1.0' },
+          properties: { __customFw: 'true' },
+        },
+      ],
+      js: {},
+      css: [],
+      fontSamples: [],
+      fontFaces: [],
+      colorSamples: [],
+    })
+
+    const payload = (await state.onMessageListener!(
+      { type: 'WEBNAXX_SCAN_TAB', tabId: 43, force: true },
+      {},
+    )) as { status: string; result?: { technologies: Array<{ name: string; version?: string }> } }
+
+    const sentMsg = state.tabsSendMessage.mock.calls[0]?.[1] as {
+      type: string
+      domSelectors?: string[]
+      domRules?: Record<string, { attributes: string[]; properties: string[] }>
+    }
+    expect(sentMsg.domSelectors).toContain('[data-custom-fw]')
+    expect(sentMsg.domRules?.['[data-custom-fw]']).toEqual({
+      attributes: ['data-custom-fw'],
+      properties: ['__customFw'],
+    })
+    expect(payload.status).toBe('ok')
+    const detected = payload.result?.technologies.find((t) => t.name === 'CustomDomFramework')
+    expect(detected).toBeDefined()
+    expect(detected?.version).toBe('3.1.0')
+  })
+
+  it('collectDomObservations reads custom attributes and properties via provided domRules', () => {
+    const fakeEl = {
+      textContent: ' Custom Widget 1.0 ',
+      attributes: [
+        { name: 'data-custom-fw', value: '3.1.0' },
+        { name: 'data-pref-abc', value: 'hello' },
+      ],
+      getAttribute(name: string) {
+        return name === 'data-custom-fw' ? '3.1.0' : null
+      },
+      __customFw: 'ready',
+    }
+    vi.stubGlobal('document', {
+      querySelector: (sel: string) => (sel === '[data-custom-fw]' ? fakeEl : null),
+    })
+
+    try {
+      const obs = collectDomObservations(['[data-custom-fw]'], {
+        '[data-custom-fw]': {
+          attributes: ['data-custom-fw', 'data-pref-'],
+          properties: ['__customFw'],
+        },
+      })
+
+      expect(obs).toEqual([
+        {
+          selector: '[data-custom-fw]',
+          exists: true,
+          text: 'Custom Widget 1.0',
+          attributes: {
+            'data-custom-fw': '3.1.0',
+            'data-pref-': 'hello',
+          },
+          properties: {
+            __customFw: 'ready',
+          },
+        },
+      ])
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

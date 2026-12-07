@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import type { ScanSignals, TechnologyFingerprint } from '@webnaxx/detector'
 import { FINGERPRINT_CATEGORIES, getFingerprints } from '@webnaxx/fingerprints'
-import type { ExtensionSettings, TabNetworkBuffer } from '../types/messages.js'
+import type { DomRuleQuery, ExtensionSettings, TabNetworkBuffer } from '../types/messages.js'
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
   theme: 'dark',
@@ -66,9 +66,11 @@ export function isScannableUrl(url: string | undefined): url is string {
 export function extractFingerprintQueryLists(custom: TechnologyFingerprint[] = []): {
   jsPaths: string[]
   domSelectors: string[]
+  domRules: Record<string, DomRuleQuery>
 } {
   const jsSet = new Set<string>()
   const domSet = new Set<string>()
+  const ruleSets = new Map<string, { attributes: Set<string>; properties: Set<string> }>()
 
   for (const tech of getFingerprints(custom)) {
     for (const path of Object.keys(tech.js ?? {})) {
@@ -80,14 +82,36 @@ export function extractFingerprintQueryLists(custom: TechnologyFingerprint[] = [
       } else if (Array.isArray(tech.dom)) {
         for (const sel of tech.dom) domSet.add(sel)
       } else {
-        for (const sel of Object.keys(tech.dom)) domSet.add(sel)
+        for (const [sel, rule] of Object.entries(tech.dom)) {
+          domSet.add(sel)
+          const attrs = Object.keys(rule.attributes ?? {})
+          const props = Object.keys(rule.properties ?? {})
+          if (attrs.length > 0 || props.length > 0) {
+            const entry = ruleSets.get(sel) ?? {
+              attributes: new Set<string>(),
+              properties: new Set<string>(),
+            }
+            for (const attr of attrs) entry.attributes.add(attr)
+            for (const prop of props) entry.properties.add(prop)
+            ruleSets.set(sel, entry)
+          }
+        }
       }
+    }
+  }
+
+  const domRules: Record<string, DomRuleQuery> = {}
+  for (const [sel, entry] of ruleSets.entries()) {
+    domRules[sel] = {
+      attributes: [...entry.attributes],
+      properties: [...entry.properties],
     }
   }
 
   return {
     jsPaths: [...jsSet],
     domSelectors: [...domSet],
+    domRules,
   }
 }
 
