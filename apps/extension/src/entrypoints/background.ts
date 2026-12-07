@@ -20,9 +20,168 @@ import {
 
 const MAX_BUFFERED_URLS = 200
 const SETTINGS_KEY = 'webnaxx_settings'
+const TAB_BUFFER_PREFIX = 'webnaxx_tab_buffer_'
+const TAB_RESULT_PREFIX = 'webnaxx_tab_result_'
+
+interface SessionStorageArea {
+  get(keys?: string | string[] | null): Promise<Record<string, unknown>>
+  set(items: Record<string, unknown>): Promise<void>
+  remove(keys: string | string[]): Promise<void>
+}
+
+interface SerializedTabNetworkBuffer {
+  url: string
+  headers: Record<string, string[]>
+  cookies: Record<string, string>
+  requests: string[]
+  scripts: string[]
+  stylesheets: string[]
+  updatedAt: number
+}
 
 const tabBuffers = new Map<number, TabNetworkBuffer>()
 const tabResults = new Map<number, ScanResult>()
+
+function getSessionStorage(): SessionStorageArea | null {
+  const storage = browser.storage as unknown as
+    { session?: Partial<SessionStorageArea> } | undefined
+  if (
+    typeof storage?.session?.get === 'function' &&
+    typeof storage.session.set === 'function' &&
+    typeof storage.session.remove === 'function'
+  ) {
+    return storage.session as SessionStorageArea
+  }
+  const chromeSession = (
+    globalThis as unknown as { chrome?: { storage?: { session?: Partial<SessionStorageArea> } } }
+  ).chrome?.storage?.session
+  if (
+    typeof chromeSession?.get === 'function' &&
+    typeof chromeSession.set === 'function' &&
+    typeof chromeSession.remove === 'function'
+  ) {
+    return chromeSession as SessionStorageArea
+  }
+  return null
+}
+
+function bufferStorageKey(tabId: number): string {
+  return `${TAB_BUFFER_PREFIX}${tabId}`
+}
+
+function resultStorageKey(tabId: number): string {
+  return `${TAB_RESULT_PREFIX}${tabId}`
+}
+
+function serializeBuffer(buf: TabNetworkBuffer): SerializedTabNetworkBuffer {
+  return {
+    url: buf.url,
+    headers: buf.headers,
+    cookies: buf.cookies,
+    requests: [...buf.requests],
+    scripts: [...buf.scripts],
+    stylesheets: [...buf.stylesheets],
+    updatedAt: buf.updatedAt,
+  }
+}
+
+function deserializeBuffer(raw: unknown): TabNetworkBuffer | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const obj = raw as Partial<SerializedTabNetworkBuffer>
+  return {
+    url: typeof obj.url === 'string' ? obj.url : '',
+    headers: obj.headers && typeof obj.headers === 'object' ? obj.headers : {},
+    cookies: obj.cookies && typeof obj.cookies === 'object' ? obj.cookies : {},
+    requests: new Set<string>(Array.isArray(obj.requests) ? obj.requests : []),
+    scripts: new Set<string>(Array.isArray(obj.scripts) ? obj.scripts : []),
+    stylesheets: new Set<string>(Array.isArray(obj.stylesheets) ? obj.stylesheets : []),
+    updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : Date.now(),
+  }
+}
+
+async function persistTabBuffer(tabId: number, buf: TabNetworkBuffer): Promise<void> {
+  const session = getSessionStorage()
+  if (!session) return
+  try {
+    await session.set({ [bufferStorageKey(tabId)]: serializeBuffer(buf) })
+  } catch {
+    // Ignore session storage quota or availability errors
+  }
+}
+
+async function loadTabBuffer(tabId: number): Promise<TabNetworkBuffer | undefined> {
+  const cached = tabBuffers.get(tabId)
+  if (cached) return cached
+  const session = getSessionStorage()
+  if (!session) return undefined
+  try {
+    const key = bufferStorageKey(tabId)
+    const raw = await session.get(key)
+    const restored = deserializeBuffer(raw[key])
+    if (restored && !tabBuffers.has(tabId)) {
+      tabBuffers.set(tabId, restored)
+    }
+    return tabBuffers.get(tabId) ?? restored
+  } catch {
+    return undefined
+  }
+}
+
+async function persistTabResult(tabId: number, result: ScanResult): Promise<void> {
+  tabResults.set(tabId, result)
+  const session = getSessionStorage()
+  if (!session) return
+  try {
+    await session.set({ [resultStorageKey(tabId)]: result })
+  } catch {
+    // Ignore session storage quota or availability errors
+  }
+}
+
+async function loadTabResult(tabId: number): Promise<ScanResult | undefined> {
+  const cached = tabResults.get(tabId)
+  if (cached) return cached
+  const session = getSessionStorage()
+  if (!session) return undefined
+  try {
+    const key = resultStorageKey(tabId)
+    const raw = await session.get(key)
+    const restored = raw[key] as ScanResult | undefined
+    if (restored && typeof restored === 'object' && !tabResults.has(tabId)) {
+      tabResults.set(tabId, restored)
+    }
+    return tabResults.get(tabId) ?? restored
+  } catch {
+    return undefined
+  }
+}
+
+async function deleteTabState(tabId: number): Promise<void> {
+  tabBuffers.delete(tabId)
+  tabResults.delete(tabId)
+  const session = getSessionStorage()
+  if (!session) return
+  try {
+    await session.remove([bufferStorageKey(tabId), resultStorageKey(tabId)])
+  } catch {
+    // Ignore session storage cleanup errors
+  }
+}
+
+async function clearAllTabBuffers(): Promise<void> {
+  tabBuffers.clear()
+  const session = getSessionStorage()
+  if (!session) return
+  try {
+    const all = await session.get(null)
+    const bufferKeys = Object.keys(all).filter((k) => k.startsWith(TAB_BUFFER_PREFIX))
+    if (bufferKeys.length > 0) {
+      await session.remove(bufferKeys)
+    }
+  } catch {
+    // Ignore session storage cleanup errors
+  }
+}
 
 let cachedSettings: ExtensionSettings | null = null
 
@@ -96,12 +255,14 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
       }
     }
     tabBuffers.set(details.tabId, fresh)
+    void persistTabBuffer(details.tabId, fresh)
   }
 }
 
-const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) => {
-  if (details.tabId < 0) return
-  const buf = getOrCreateBuffer(details.tabId)
+function recordCompletedRequest(
+  buf: TabNetworkBuffer,
+  details: browser.WebRequest.OnCompletedDetailsType,
+): void {
   if (buf.requests.size < MAX_BUFFERED_URLS) {
     buf.requests.add(details.url)
   }
@@ -111,6 +272,22 @@ const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) 
     buf.stylesheets.add(details.url)
   }
   buf.updatedAt = Date.now()
+}
+
+const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) => {
+  if (details.tabId < 0) return
+  const existing = tabBuffers.get(details.tabId)
+  if (existing) {
+    recordCompletedRequest(existing, details)
+    void persistTabBuffer(details.tabId, existing)
+    return
+  }
+
+  void (async () => {
+    const restored = (await loadTabBuffer(details.tabId)) ?? getOrCreateBuffer(details.tabId)
+    recordCompletedRequest(restored, details)
+    await persistTabBuffer(details.tabId, restored)
+  })()
 }
 
 function registerWebRequestObservers(): void {
@@ -163,6 +340,7 @@ export async function syncWebRequestObservers(): Promise<boolean> {
     registerWebRequestObservers()
   } else {
     unregisterWebRequestObservers()
+    await clearAllTabBuffers()
   }
   return granted
 }
@@ -229,7 +407,7 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
     return { status: 'ignored' }
   }
 
-  const cached = tabResults.get(tabId)
+  const cached = await loadTabResult(tabId)
   if (!force && cached && cached.url === url && Date.now() - cached.scannedAt < 5000) {
     return { status: 'ok', result: cached }
   }
@@ -247,7 +425,7 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
     } satisfies ExtensionMessage)) as ContentCollectResponse
 
     const probeSignals = await runOptInDeepProbes(url, settings.enableDeepProbes)
-    const networkBuffer = tabBuffers.get(tabId)
+    const networkBuffer = await loadTabBuffer(tabId)
     const merged = mergeTabSignals(
       {
         ...contentSignals,
@@ -261,7 +439,7 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
       enabledCategories: settings.enabledCategories,
     })
 
-    tabResults.set(tabId, result)
+    await persistTabResult(tabId, result)
     await updateBadge(tabId, result.technologies.length)
     return { status: 'ok', result }
   } catch (err) {
@@ -281,8 +459,7 @@ browser.permissions?.onRemoved?.addListener(() => {
 })
 
 browser.tabs?.onRemoved?.addListener((tabId) => {
-  tabBuffers.delete(tabId)
-  tabResults.delete(tabId)
+  void deleteTabState(tabId)
 })
 
 browser.runtime.onInstalled.addListener((details) => {
@@ -308,10 +485,13 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
       return scanTab(msg.tabId, Boolean(msg.force))
 
     case 'WEBNAXX_GET_TAB_RESULT':
-      return Promise.resolve({
-        status: tabResults.has(msg.tabId) ? 'ok' : 'unsupported',
-        result: tabResults.get(msg.tabId),
-      } satisfies TabScanPayload)
+      return (async () => {
+        const result = await loadTabResult(msg.tabId)
+        return {
+          status: result ? 'ok' : 'unsupported',
+          result,
+        } satisfies TabScanPayload
+      })()
 
     case 'WEBNAXX_SPA_CHANGED': {
       const tabId = sender.tab?.id
