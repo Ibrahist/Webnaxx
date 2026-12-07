@@ -4,6 +4,7 @@ export interface ParsedPattern {
   raw: string
   regex: RegExp | null
   confidence: number
+  hasExplicitConfidence: boolean
   versionTemplate?: string
 }
 
@@ -16,10 +17,11 @@ export interface PatternMatch {
 /**
  * Parses a Webnaxx/Wappalyzer pattern string (`regex\;confidence:80\;version:\1`).
  */
-export function parsePattern(rawPattern: string): ParsedPattern {
+export function parsePattern(rawPattern: string, defaultConfidence = 100): ParsedPattern {
   const parts = rawPattern.split('\\;')
   const patternBody = parts[0] ?? ''
-  let confidence = 100
+  let confidence = defaultConfidence
+  let hasExplicitConfidence = false
   let versionTemplate: string | undefined
 
   for (const tag of parts.slice(1)) {
@@ -27,6 +29,7 @@ export function parsePattern(rawPattern: string): ParsedPattern {
       const value = Number(tag.slice('confidence:'.length))
       if (Number.isFinite(value)) {
         confidence = Math.max(0, Math.min(100, Math.round(value)))
+        hasExplicitConfidence = true
       }
     } else if (tag.startsWith('version:')) {
       versionTemplate = tag.slice('version:'.length)
@@ -46,6 +49,7 @@ export function parsePattern(rawPattern: string): ParsedPattern {
     raw: rawPattern,
     regex,
     confidence,
+    hasExplicitConfidence,
     versionTemplate,
   }
 }
@@ -86,8 +90,12 @@ export function resolveVersion(
   return sanitizeVersion(resolved)
 }
 
-export function matchPattern(rawPattern: string, input: string): PatternMatch {
-  const parsed = parsePattern(rawPattern)
+export function matchPattern(
+  rawPattern: string,
+  input: string,
+  defaultConfidence = 100,
+): PatternMatch {
+  const parsed = parsePattern(rawPattern, defaultConfidence)
 
   if (!parsed.regex) {
     if (rawPattern.split('\\;')[0] === '') {

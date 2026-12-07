@@ -18,12 +18,70 @@ import type {
   ScanSignals,
 } from './types.js'
 
+type SignalKind = 'headers' | 'meta' | 'js' | 'scripts' | 'dom' | 'cookies' | 'css' | 'html' | 'url'
+
+const SIGNAL_BASE_WEIGHTS: Record<SignalKind, number> = {
+  headers: 75,
+  meta: 75,
+  js: 70,
+  scripts: 65,
+  dom: 65,
+  cookies: 60,
+  css: 55,
+  html: 55,
+  url: 50,
+}
+
+const VERSION_CONFIDENCE_BONUS = 10
+const SAME_SIGNAL_DAMPING = 0.35
+const IMPLIED_CONFIDENCE_FACTOR = 0.7
+const IMPLIED_MAX_CONFIDENCE = 85
+
+interface SignalHitAccumulator {
+  complement: number
+  matchedKinds: Set<SignalKind>
+  versions: string[]
+  signals: Set<string>
+}
+
 interface MutableDetection {
   tech: TechnologyFingerprint
   confidence: number
   versions: string[]
   signals: Set<string>
   impliedBy: Set<string>
+}
+
+function recordMatch(
+  hit: SignalHitAccumulator,
+  kind: SignalKind,
+  weight: number,
+  signalLabel: string,
+  version?: string,
+  hasExplicitConfidence = false,
+): void {
+  const alreadyMatchedKind = hit.matchedKinds.has(kind)
+  let effectiveWeight = weight
+  if (version && !hasExplicitConfidence) {
+    effectiveWeight = Math.min(95, effectiveWeight + VERSION_CONFIDENCE_BONUS)
+  }
+  if (alreadyMatchedKind && !hasExplicitConfidence) {
+    effectiveWeight *= SAME_SIGNAL_DAMPING
+  }
+  const p = Math.max(0, Math.min(1, effectiveWeight / 100))
+  hit.complement *= 1 - p
+  hit.matchedKinds.add(kind)
+  hit.signals.add(signalLabel)
+  if (version) {
+    hit.versions.push(version)
+  }
+}
+
+function finalizeConfidence(hit: SignalHitAccumulator): number {
+  if (hit.signals.size === 0) return 0
+  const raw = (1 - hit.complement) * 100
+  if (raw >= 99) return 100
+  return clampConfidence(raw)
 }
 
 function toArray(value: PatternOrArray | undefined): string[] {
@@ -64,18 +122,16 @@ function pickBestVersion(versions: string[]): string | undefined {
 function evaluatePatternList(
   patterns: PatternOrArray | undefined,
   inputs: string[],
-  signalLabel: string,
-  hit: { confidence: number; versions: string[]; signals: Set<string> },
+  kind: SignalKind,
+  hit: SignalHitAccumulator,
 ) {
+  const baseWeight = SIGNAL_BASE_WEIGHTS[kind]
   for (const raw of toArray(patterns)) {
+    const parsed = parsePattern(raw, baseWeight)
     for (const input of inputs) {
-      const res = matchPattern(raw, input)
+      const res = matchPattern(raw, input, baseWeight)
       if (res.matched) {
-        hit.confidence = Math.min(100, hit.confidence + res.confidence)
-        hit.signals.add(signalLabel)
-        if (res.version) {
-          hit.versions.push(res.version)
-        }
+        recordMatch(hit, kind, res.confidence, kind, res.version, parsed.hasExplicitConfidence)
         break
       }
     }
@@ -85,11 +141,12 @@ function evaluatePatternList(
 function evaluateMapPatterns(
   patternMap: Record<string, PatternOrArray> | undefined,
   observed: Map<string, string[]>,
-  signalPrefix: string,
-  hit: { confidence: number; versions: string[]; signals: Set<string> },
+  kind: 'headers' | 'cookies' | 'meta',
+  hit: SignalHitAccumulator,
   allowPrefixKeyMatch = false,
 ) {
   if (!patternMap) return
+  const baseWeight = SIGNAL_BASE_WEIGHTS[kind]
 
   for (const [rawKey, patterns] of Object.entries(patternMap)) {
     const lowerKey = rawKey.toLowerCase()
@@ -108,14 +165,18 @@ function evaluateMapPatterns(
 
     const patternList = Array.isArray(patterns) ? patterns : [patterns]
     for (const rawPattern of patternList) {
+      const parsed = parsePattern(rawPattern, baseWeight)
       for (const val of values) {
-        const res = matchPattern(rawPattern, val)
+        const res = matchPattern(rawPattern, val, baseWeight)
         if (res.matched) {
-          hit.confidence = Math.min(100, hit.confidence + res.confidence)
-          hit.signals.add(`${signalPrefix}:${rawKey}`)
-          if (res.version) {
-            hit.versions.push(res.version)
-          }
+          recordMatch(
+            hit,
+            kind,
+            res.confidence,
+            `${kind}:${rawKey}`,
+            res.version,
+            parsed.hasExplicitConfidence,
+          )
           break
         }
       }
@@ -123,47 +184,68 @@ function evaluateMapPatterns(
   }
 }
 
-function matchDomRule(
-  rule: DomRule,
-  observation: DomObservation,
-  hit: { confidence: number; versions: string[]; signals: Set<string> },
-) {
+function matchDomRule(rule: DomRule, observation: DomObservation, hit: SignalHitAccumulator) {
   if (!observation.exists) return
+  const baseWeight = SIGNAL_BASE_WEIGHTS.dom
 
   if (rule.exists !== undefined) {
-    const parsed = parsePattern(rule.exists)
-    hit.confidence = Math.min(100, hit.confidence + parsed.confidence)
-    hit.signals.add(`dom:${observation.selector}`)
+    const parsed = parsePattern(rule.exists, baseWeight)
+    recordMatch(
+      hit,
+      'dom',
+      parsed.confidence,
+      `dom:${observation.selector}`,
+      undefined,
+      parsed.hasExplicitConfidence,
+    )
   }
 
   if (rule.text && observation.text !== undefined) {
-    const res = matchPattern(rule.text, observation.text)
+    const parsed = parsePattern(rule.text, baseWeight)
+    const res = matchPattern(rule.text, observation.text, baseWeight)
     if (res.matched) {
-      hit.confidence = Math.min(100, hit.confidence + res.confidence)
-      hit.signals.add(`dom:${observation.selector}`)
-      if (res.version) hit.versions.push(res.version)
+      recordMatch(
+        hit,
+        'dom',
+        res.confidence,
+        `dom:${observation.selector}`,
+        res.version,
+        parsed.hasExplicitConfidence,
+      )
     }
   }
 
   for (const [attr, rawPattern] of Object.entries(rule.attributes ?? {})) {
     const val = observation.attributes?.[attr]
     if (val === undefined) continue
-    const res = matchPattern(rawPattern, val)
+    const parsed = parsePattern(rawPattern, baseWeight)
+    const res = matchPattern(rawPattern, val, baseWeight)
     if (res.matched) {
-      hit.confidence = Math.min(100, hit.confidence + res.confidence)
-      hit.signals.add(`dom:${observation.selector}[${attr}]`)
-      if (res.version) hit.versions.push(res.version)
+      recordMatch(
+        hit,
+        'dom',
+        res.confidence,
+        `dom:${observation.selector}[${attr}]`,
+        res.version,
+        parsed.hasExplicitConfidence,
+      )
     }
   }
 
   for (const [prop, rawPattern] of Object.entries(rule.properties ?? {})) {
     const val = observation.properties?.[prop]
     if (val === undefined) continue
-    const res = matchPattern(rawPattern, val)
+    const parsed = parsePattern(rawPattern, baseWeight)
+    const res = matchPattern(rawPattern, val, baseWeight)
     if (res.matched) {
-      hit.confidence = Math.min(100, hit.confidence + res.confidence)
-      hit.signals.add(`dom:${observation.selector}.${prop}`)
-      if (res.version) hit.versions.push(res.version)
+      recordMatch(
+        hit,
+        'dom',
+        res.confidence,
+        `dom:${observation.selector}.${prop}`,
+        res.version,
+        parsed.hasExplicitConfidence,
+      )
     }
   }
 }
@@ -215,9 +297,10 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
   const detections = new Map<string, MutableDetection>()
 
   for (const tech of catalog) {
-    const hit = {
-      confidence: 0,
-      versions: [] as string[],
+    const hit: SignalHitAccumulator = {
+      complement: 1,
+      matchedKinds: new Set<SignalKind>(),
+      versions: [],
       signals: new Set<string>(),
     }
 
@@ -235,8 +318,7 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
         for (const selector of selectors) {
           const obs = domObservations.find((item) => item.selector === selector && item.exists)
           if (obs) {
-            hit.confidence = Math.min(100, hit.confidence + 100)
-            hit.signals.add(`dom:${selector}`)
+            recordMatch(hit, 'dom', SIGNAL_BASE_WEIGHTS.dom, `dom:${selector}`)
           }
         }
       } else {
@@ -251,30 +333,43 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
     }
 
     if (tech.js && signals.js) {
+      const jsBase = SIGNAL_BASE_WEIGHTS.js
       for (const [globalPath, rawPattern] of Object.entries(tech.js)) {
         if (!(globalPath in signals.js)) continue
         const rawVal = signals.js[globalPath]
         if (rawVal === undefined || rawVal === null || rawVal === false) continue
 
+        const parsed = parsePattern(rawPattern, jsBase)
         if (rawPattern === '' || rawPattern.startsWith('\\;')) {
-          const parsed = parsePattern(rawPattern)
-          hit.confidence = Math.min(100, hit.confidence + parsed.confidence)
-          hit.signals.add(`js:${globalPath}`)
+          recordMatch(
+            hit,
+            'js',
+            parsed.confidence,
+            `js:${globalPath}`,
+            undefined,
+            parsed.hasExplicitConfidence,
+          )
         } else {
-          const res = matchPattern(rawPattern, String(rawVal))
+          const res = matchPattern(rawPattern, String(rawVal), jsBase)
           if (res.matched) {
-            hit.confidence = Math.min(100, hit.confidence + res.confidence)
-            hit.signals.add(`js:${globalPath}`)
-            if (res.version) hit.versions.push(res.version)
+            recordMatch(
+              hit,
+              'js',
+              res.confidence,
+              `js:${globalPath}`,
+              res.version,
+              parsed.hasExplicitConfidence,
+            )
           }
         }
       }
     }
 
-    if (hit.confidence > 0) {
+    const finalConfidence = finalizeConfidence(hit)
+    if (finalConfidence > 0) {
       detections.set(tech.name.trim().toLowerCase(), {
         tech,
-        confidence: clampConfidence(hit.confidence),
+        confidence: finalConfidence,
         versions: hit.versions,
         signals: hit.signals,
         impliedBy: new Set<string>(),
@@ -294,13 +389,28 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
       const targetTech = byName.get(targetKey)
       if (!targetTech) continue
 
-      const impliedConfidence = clampConfidence(Math.min(current.confidence, parsed.confidence))
+      const impliedConfidence = parsed.hasExplicitConfidence
+        ? clampConfidence(Math.min(current.confidence, parsed.confidence))
+        : clampConfidence(
+            Math.min(
+              IMPLIED_MAX_CONFIDENCE,
+              Math.round(current.confidence * IMPLIED_CONFIDENCE_FACTOR),
+            ),
+          )
 
       const existing = detections.get(targetKey)
       if (existing) {
         if (!existing.impliedBy.has(current.tech.name) && current.tech.name !== targetTech.name) {
           existing.impliedBy.add(current.tech.name)
-          existing.confidence = Math.max(existing.confidence, impliedConfidence)
+          const hasDirectSignals = [...existing.signals].some((s) => s !== 'implied')
+          if (hasDirectSignals) {
+            const boost = Math.round(impliedConfidence * 0.5)
+            existing.confidence = clampConfidence(
+              100 - ((100 - existing.confidence) * (100 - boost)) / 100,
+            )
+          } else {
+            existing.confidence = Math.max(existing.confidence, impliedConfidence)
+          }
         }
       } else {
         const added: MutableDetection = {

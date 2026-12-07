@@ -160,4 +160,48 @@ describe('Detection engine', () => {
     })
     expect(magento.technologies.map((t) => t.name)).toContain('Magento')
   })
+
+  it('computes graded confidence percentages from actual matched signals instead of 100% for every detection', () => {
+    const htmlOnly = detectTechnologies({
+      url: 'https://example.com',
+      html: '<div id="__nuxt"></div>',
+    })
+    const nuxtHtml = htmlOnly.technologies.find((t) => t.name === 'Nuxt')
+    const nodeImplied = htmlOnly.technologies.find((t) => t.name === 'Node.js')
+    expect(nuxtHtml?.confidence).toBeLessThan(70)
+    expect(nuxtHtml?.confidence).toBeGreaterThanOrEqual(45)
+    expect(nodeImplied?.confidence).toBeLessThan(nuxtHtml!.confidence)
+
+    const multiSignal = detectTechnologies({
+      url: 'https://example.com',
+      meta: { generator: 'Nuxt 3.16.0' },
+      html: '<div id="__nuxt"></div>',
+      scripts: ['https://example.com/_nuxt/entry.js'],
+      js: { '__NUXT__.config': true },
+    })
+    const nuxtFull = multiSignal.technologies.find((t) => t.name === 'Nuxt')
+    expect(nuxtFull?.confidence).toBeGreaterThan(nuxtHtml!.confidence)
+    expect(nuxtFull?.confidence).toBe(100)
+
+    const serverNoVer = detectTechnologies({
+      url: 'https://example.com',
+      headers: { server: 'nginx' },
+    })
+    const serverWithVer = detectTechnologies({
+      url: 'https://example.com',
+      headers: { server: 'nginx/1.26.2' },
+    })
+    const nginxNoVer = serverNoVer.technologies.find((t) => t.name === 'Nginx')
+    const nginxWithVer = serverWithVer.technologies.find((t) => t.name === 'Nginx')
+    expect(nginxNoVer?.confidence).toBeLessThan(100)
+    expect(nginxWithVer?.confidence).toBeGreaterThan(nginxNoVer!.confidence)
+    expect(nginxWithVer?.confidence).toBeLessThan(100)
+
+    // Explicit \;confidence: tags remain respected verbatim
+    const explicit = detectTechnologies({
+      url: 'https://example.com',
+      cookies: { csrftoken: 'abc' },
+    })
+    expect(explicit.technologies.find((t) => t.name === 'Django')?.confidence).toBe(50)
+  })
 })
