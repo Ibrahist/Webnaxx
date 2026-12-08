@@ -18,7 +18,7 @@
         </span>
       </div>
 
-      <!-- Appearance & Language -->
+      <!-- Appearance -->
       <section
         class="rounded-wnx-lg bg-wnx-surface border border-wnx-border p-4 shadow-wnx-sm space-y-4"
       >
@@ -36,24 +36,6 @@
           >
             {{ store.theme === 'dark' ? t('nav.dark') : t('nav.light') }}
           </button>
-        </div>
-
-        <div class="flex items-center justify-between gap-4 pt-3 border-t border-wnx-border">
-          <div>
-            <label for="wnx-locale-select" class="text-xs font-semibold block">
-              {{ t('options.language') }}
-            </label>
-            <p class="text-xs text-wnx-muted">{{ t('options.languageDesc') }}</p>
-          </div>
-          <select
-            id="wnx-locale-select"
-            :value="store.locale"
-            class="px-3 py-1.5 rounded-wnx text-xs font-semibold bg-wnx-elevated border border-wnx-border text-wnx-text"
-            @change="onLocaleChange($event)"
-          >
-            <option value="en">English (en)</option>
-            <option value="sw">Kiswahili (sw)</option>
-          </select>
         </div>
       </section>
 
@@ -213,7 +195,7 @@
           <input
             type="file"
             accept=".json,application/json"
-            aria-label="Upload custom fingerprint JSON file"
+            :aria-label="t('options.uploadCustomLabel')"
             class="text-xs text-wnx-muted"
             @change="onCustomFileSelected($event)"
           />
@@ -223,7 +205,7 @@
           v-model="customJsonText"
           rows="4"
           :placeholder="t('options.customPlaceholder')"
-          aria-label="Custom fingerprints JSON"
+          :aria-label="t('options.customJsonLabel')"
           class="w-full p-2.5 rounded-wnx text-xs font-mono-version bg-wnx-elevated border border-wnx-border text-wnx-text placeholder:text-wnx-muted mb-2.5"
         />
 
@@ -257,7 +239,6 @@
 import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
 import { ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
-import type { LocaleCode } from '~/src/types/messages'
 import { parseCustomFingerprintsJson } from '~/src/utils/customFingerprints'
 import { normalizeIgnoredHost } from '~/src/utils/signals'
 import { useExtensionStore } from '~/stores/extension'
@@ -279,12 +260,6 @@ function showSaved(msg = t('options.saved')) {
 
 async function onToggleTheme() {
   await store.toggleTheme()
-  showSaved()
-}
-
-async function onLocaleChange(event: Event) {
-  const value = (event.target as HTMLSelectElement).value as LocaleCode
-  await store.setLocale(value)
   showSaved()
 }
 
@@ -353,7 +328,7 @@ async function importCustomJson() {
     }
     await store.updateSettings({ customFingerprints: [...byName.values()] })
     customJsonText.value = ''
-    showSaved(`${imported.length} imported`)
+    showSaved(t('options.importedCount', { count: imported.length }))
   } catch (err) {
     customError.value = err instanceof Error ? err.message : 'Invalid JSON'
   }

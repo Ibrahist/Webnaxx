@@ -5,7 +5,6 @@ import { defineStore } from 'pinia'
 import type {
   ExtensionMessage,
   ExtensionSettings,
-  LocaleCode,
   TabScanPayload,
   ThemeMode,
 } from '~/src/types/messages'
@@ -21,7 +20,6 @@ export interface ActiveTabSummary {
 }
 
 const SETTINGS_KEY = 'webnaxx_settings'
-const LOCALE_KEY = 'webnaxx_locale'
 
 async function getBrowserApi() {
   try {
@@ -35,13 +33,11 @@ async function getBrowserApi() {
 export const useExtensionStore = defineStore('extension', {
   state: () => ({
     theme: 'dark' as ThemeMode,
-    locale: 'en' as LocaleCode,
     hydrated: false,
     scanning: false,
     hasHostPermission: false,
     settings: {
       theme: 'dark',
-      locale: 'en',
       enabledCategories: [...FINGERPRINT_CATEGORIES],
       ignoredHosts: [],
       enableDeepProbes: false,
@@ -75,7 +71,6 @@ export const useExtensionStore = defineStore('extension', {
           if (loaded && typeof loaded === 'object') {
             this.settings = loaded
             this.theme = loaded.theme
-            this.locale = loaded.locale ?? 'en'
           }
         } catch {
           // Fallback to direct storage read
@@ -83,7 +78,7 @@ export const useExtensionStore = defineStore('extension', {
       }
 
       if (api?.storage?.local) {
-        const stored = await api.storage.local.get([SETTINGS_KEY, 'webnaxx_theme', LOCALE_KEY])
+        const stored = await api.storage.local.get([SETTINGS_KEY, 'webnaxx_theme'])
         const s = stored[SETTINGS_KEY] as Partial<ExtensionSettings> | undefined
         if (s) {
           this.settings = { ...this.settings, ...s }
@@ -91,10 +86,6 @@ export const useExtensionStore = defineStore('extension', {
         if (stored.webnaxx_theme === 'light' || stored.webnaxx_theme === 'dark') {
           this.theme = stored.webnaxx_theme
           this.settings.theme = stored.webnaxx_theme
-        }
-        if (stored[LOCALE_KEY] === 'en' || stored[LOCALE_KEY] === 'sw') {
-          this.locale = stored[LOCALE_KEY]
-          this.settings.locale = stored[LOCALE_KEY]
         }
       }
 
@@ -110,7 +101,6 @@ export const useExtensionStore = defineStore('extension', {
       const plainPatch = JSON.parse(JSON.stringify(patch)) as Partial<ExtensionSettings>
       this.settings = { ...this.settings, ...plainPatch }
       if (plainPatch.theme) this.theme = plainPatch.theme
-      if (plainPatch.locale) this.locale = plainPatch.locale
 
       const api = await getBrowserApi()
       if (api?.runtime?.sendMessage) {
@@ -129,7 +119,6 @@ export const useExtensionStore = defineStore('extension', {
         await api.storage.local.set({
           [SETTINGS_KEY]: JSON.parse(JSON.stringify(this.settings)),
           webnaxx_theme: this.theme,
-          [LOCALE_KEY]: this.locale,
         })
       }
     },
@@ -137,10 +126,6 @@ export const useExtensionStore = defineStore('extension', {
     async toggleTheme() {
       const next: ThemeMode = this.theme === 'dark' ? 'light' : 'dark'
       await this.updateSettings({ theme: next })
-    },
-
-    async setLocale(locale: LocaleCode) {
-      await this.updateSettings({ locale })
     },
 
     async checkHostPermission() {

@@ -5,7 +5,6 @@ import type { DomRuleQuery, ExtensionSettings, TabNetworkBuffer } from '../types
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
   theme: 'dark',
-  locale: 'en',
   enabledCategories: [...FINGERPRINT_CATEGORIES],
   ignoredHosts: [],
   enableDeepProbes: false,

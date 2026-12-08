@@ -4,7 +4,10 @@
     "about": "About",
     "options": "Options",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "primaryNav": "Primary pages",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
   },
   "popup": {
     "activeTab": "Active Tab",
@@ -85,10 +88,8 @@
   "options": {
     "title": "Webnaxx Settings",
     "subtitle": "Local-first extension configuration",
-    "appearance": "Appearance & Language",
+    "appearance": "Appearance",
     "themeDesc": "Switch between high-contrast Dark (default) and Light themes.",
-    "language": "Language",
-    "languageDesc": "Choose the interface language.",
     "categoriesTitle": "Enabled Categories",
     "categoriesDesc": "Choose which detection categories appear in scan results.",
     "enableAll": "Enable All",
@@ -111,7 +112,10 @@
     "customTitle": "Custom Fingerprints (JSON)",
     "customDesc": "Import custom Webnaxx technology rules validated locally.",
     "customPlaceholder": "[{\"name\":\"MyApp\",\"categories\":[\"miscellaneous\"],\"website\":\"https://example.com\",\"icon\":\"app.svg\",\"html\":[\"my-app\"]}]",
+    "uploadCustomLabel": "Upload custom fingerprint JSON file",
+    "customJsonLabel": "Custom fingerprints JSON",
     "importBtn": "Import JSON",
+    "importedCount": "{count} imported",
     "clearCustomBtn": "Clear Custom ({count})",
     "saved": "Settings saved locally"
   }

@@ -35,7 +35,7 @@
       </NuxtLink>
 
       <nav
-        aria-label="Primary pages"
+        :aria-label="t('nav.primaryNav')"
         class="flex flex-wrap items-center gap-1.5 text-xs font-semibold"
       >
         <NuxtLink
@@ -55,19 +55,8 @@
 
         <button
           type="button"
-          class="px-2 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors font-mono-version uppercase"
-          :aria-label="
-            store.locale === 'en' ? 'Switch language to Swahili' : 'Switch language to English'
-          "
-          @click="store.setLocale(store.locale === 'en' ? 'sw' : 'en')"
-        >
-          {{ store.locale }}
-        </button>
-
-        <button
-          type="button"
           class="px-2 py-1.5 rounded-wnx bg-wnx-surface border border-wnx-border hover:bg-wnx-elevated transition-colors"
-          :aria-label="store.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          :aria-label="store.theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')"
           @click="store.toggleTheme()"
         >
           {{ store.theme === 'dark' ? t('nav.light') : t('nav.dark') }}
