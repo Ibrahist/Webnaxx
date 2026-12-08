@@ -104,7 +104,11 @@
       "categories": ["font-scripts"],
       "website": "https://fontisto.com",
       "icon": "fontisto.svg",
-      "css": ["fontisto\\.min\\.css", "\\.fi-"]
+      "css": [
+        "fontisto(?:\\.min)?\\.css",
+        "font-family:\\s*['\"]?fontisto['\"]?",
+        "fontisto\\.(?:woff2?|ttf|eot|svg)"
+      ]
     },
     {
       "name": "Boxicons",

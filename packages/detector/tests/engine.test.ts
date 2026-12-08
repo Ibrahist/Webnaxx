@@ -236,4 +236,18 @@ describe('Detection engine', () => {
     })
     expect(daisy.technologies.map((t) => t.name)).toContain('daisyUI')
   })
+
+  it('does not report Fontisto for unrelated .fi- flag icon classes', () => {
+    const flagIcons = detectTechnologies({
+      url: 'https://flags.example.com',
+      css: ['.fi{display:inline-block}.fi-us{background-image:url(/flags/us.svg)}'],
+    })
+    expect(flagIcons.technologies.map((t) => t.name)).not.toContain('Fontisto')
+
+    const fontisto = detectTechnologies({
+      url: 'https://icons.example.com',
+      css: ["@font-face{font-family:'fontisto';src:url('/fonts/fontisto.woff2')}"],
+    })
+    expect(fontisto.technologies.map((t) => t.name)).toContain('Fontisto')
+  })
 })
