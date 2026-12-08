@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
 }
 
 /**
- * Extracts cookie name -> value pairs from a `Cookie` or `Set-Cookie` header string.
+ * Extracts cookie names only (discarding values for privacy) from a `Cookie` or `Set-Cookie` header string.
  */
 export function parseSetCookieHeader(headerValue: string, target: Record<string, string>): void {
   const firstSegment = headerValue.split(';')[0]
@@ -21,9 +21,8 @@ export function parseSetCookieHeader(headerValue: string, target: Record<string,
   const eqIdx = firstSegment.indexOf('=')
   if (eqIdx <= 0) return
   const name = firstSegment.slice(0, eqIdx).trim()
-  const value = firstSegment.slice(eqIdx + 1).trim()
   if (name) {
-    target[name] = value.slice(0, 128)
+    target[name] = ''
   }
 }
 
@@ -34,9 +33,8 @@ export function parseDocumentCookies(cookieString: string): Record<string, strin
     const eqIdx = part.indexOf('=')
     if (eqIdx <= 0) continue
     const name = part.slice(0, eqIdx).trim()
-    const value = part.slice(eqIdx + 1).trim()
     if (name) {
-      out[name] = value.slice(0, 128)
+      out[name] = ''
     }
   }
   return out

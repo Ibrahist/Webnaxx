@@ -74,10 +74,14 @@ function resultStorageKey(tabId: number): string {
 }
 
 function serializeBuffer(buf: TabNetworkBuffer): SerializedTabNetworkBuffer {
+  const cookieNamesOnly: Record<string, string> = {}
+  for (const name of Object.keys(buf.cookies)) {
+    cookieNamesOnly[name] = ''
+  }
   return {
     url: buf.url,
     headers: buf.headers,
-    cookies: buf.cookies,
+    cookies: cookieNamesOnly,
     requests: [...buf.requests],
     scripts: [...buf.scripts],
     stylesheets: [...buf.stylesheets],

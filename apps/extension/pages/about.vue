@@ -32,7 +32,7 @@
               Free &amp; Open Source (MIT)
             </span>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-wnx-primary text-white">
-              Zero Network Calls
+              Zero Network Calls (Default)
             </span>
             <span
               class="px-2.5 py-1 rounded-full text-xs font-semibold bg-wnx-elevated border border-wnx-border"
@@ -267,9 +267,15 @@
       >
         <h2 class="text-xl font-bold mb-2">Privacy &amp; Minimal Permissions</h2>
         <p class="text-xs text-wnx-muted mb-4 leading-relaxed">
-          Webnaxx bundles all fonts, icons, and fingerprint databases inside the extension package.
-          Automated CI checks fail the build on remote script/font URLs, dynamic code evaluation, or
-          unallowlisted network calls.
+          Webnaxx bundles all fonts, icons, and fingerprint databases inside the extension package
+          and makes zero network calls by default. Optional same-origin deep probes (<code
+            class="font-mono-version"
+            >/robots.txt</code
+          >
+          and <code class="font-mono-version">/wp-json</code> with
+          <code class="font-mono-version">credentials: 'omit'</code>) are disabled unless explicitly
+          enabled in Options. Automated CI checks fail the build on remote script/font URLs, dynamic
+          code evaluation, or unallowlisted network calls.
         </p>
 
         <div class="overflow-x-auto">
@@ -294,13 +300,20 @@
               </tr>
               <tr>
                 <td class="py-2 pr-4 font-mono-version text-wnx-link">storage</td>
-                <td class="py-2 pr-4">Persist theme, category toggles, and ignore rules locally</td>
+                <td class="py-2 pr-4">
+                  Persist preferences locally (<code class="font-mono-version">storage.local</code>)
+                  and ephemeral per-tab scan buffers (<code class="font-mono-version"
+                    >storage.session</code
+                  >)
+                </td>
                 <td class="py-2">Local device</td>
               </tr>
               <tr>
                 <td class="py-2 pr-4 font-mono-version text-wnx-link">webRequest</td>
-                <td class="py-2 pr-4">Observe response headers and cookies in local memory</td>
-                <td class="py-2">Local memory</td>
+                <td class="py-2 pr-4">
+                  Observe response headers and cookie names only (values discarded)
+                </td>
+                <td class="py-2">Session storage; cleared on close/revoke</td>
               </tr>
               <tr>
                 <td class="py-2 pr-4 font-mono-version text-wnx-link">

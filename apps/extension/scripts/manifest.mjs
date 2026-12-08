@@ -11,7 +11,7 @@ export function createManifest(target, version) {
     name: 'Webnaxx',
     version,
     description:
-      'Free & open-source website technology detector. 100% local analysis with zero network calls.',
+      'Free & open-source website technology detector. Local analysis with zero network calls by default.',
     icons: {
       16: 'icons/icon-16.png',
       32: 'icons/icon-32.png',

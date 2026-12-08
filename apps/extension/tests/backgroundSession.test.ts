@@ -154,6 +154,12 @@ describe('background session persistence across service worker restarts', () => 
     // Allow fire-and-forget session persistence to flush
     await Promise.resolve()
 
+    // Cookie values must never be persisted to storage.session (names only)
+    expect(JSON.stringify(state.storageSession)).not.toContain('secret123')
+    expect(
+      (state.storageSession.webnaxx_tab_buffer_7 as { cookies?: Record<string, string> })?.cookies,
+    ).toEqual({ csrftoken: '' })
+
     const initialScan = (await state.onMessageListener!(
       { type: 'WEBNAXX_SCAN_TAB', tabId: 7, force: true },
       {},

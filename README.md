@@ -5,7 +5,7 @@
 # Webnaxx
 
 **Free & open-source cross-browser website technology detector.**  
-Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — **100% local analysis with zero network calls.**
+Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — **100% local analysis with zero network calls by default** (opt-in same-origin deep probes disabled by default).
 
 [![CI](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Webnaxx?label=Release&color=2563EB)](https://github.com/Ibrahist/Webnaxx/releases)
@@ -185,8 +185,8 @@ Webnaxx requests the minimum permissions needed for local inspection:
 | :------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `activeTab`                                 | Grants temporary access to the active tab only when you click the Webnaxx toolbar icon.                                                                                                  |
 | `scripting`                                 | Allows injecting the content script and main-world probe into the active tab.                                                                                                            |
-| `storage`                                   | Stores UI theme and local user preferences on your device (`browser.storage.local`).                                                                                                     |
-| `webRequest`                                | Allows observing response headers/cookies locally for server/CDN/language fingerprints.                                                                                                  |
+| `storage`                                   | Stores UI theme and local user preferences (`browser.storage.local`) and ephemeral per-tab scan buffers (`browser.storage.session`, cleared on tab close or revoke).                     |
+| `webRequest`                                | Allows observing response headers and cookie names only (cookie values are discarded) locally for server/CDN/language fingerprints.                                                      |
 | `optional_host_permissions: ["<all_urls>"]` | Requested optionally at runtime so passive HTTP header capture is strictly opt-in; DOM/JS/font/color detection works everywhere via `activeTab` without granting broad host permissions. |
 
 ---
@@ -235,7 +235,7 @@ pnpm ci:local
 ## ❓ FAQ
 
 **Does Webnaxx send visited URLs anywhere?**  
-No. All detection runs locally in your browser with zero external network calls. See [PRIVACY.md](PRIVACY.md).
+No. All detection runs locally in your browser with zero external network calls (zero network calls by default; if you opt in to deep probes in Options, Webnaxx only requests `/robots.txt` and `/wp-json` from the visited site itself with `credentials: 'omit'`). See [PRIVACY.md](PRIVACY.md).
 
 **Does the Chrome build work in Brave?**  
 Yes. Brave is Chromium-based and loads both the `dist/chrome` unpacked directory and Chrome Web Store packages.

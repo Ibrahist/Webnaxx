@@ -161,7 +161,11 @@
             </button>
           </div>
 
-          <p class="text-[11px] text-wnx-muted">{{ t('popup.zeroPrivacy') }}</p>
+          <p class="text-[11px] text-wnx-muted">
+            {{
+              store.settings.enableDeepProbes ? t('popup.deepProbesActive') : t('popup.zeroPrivacy')
+            }}
+          </p>
         </section>
       </div>
 

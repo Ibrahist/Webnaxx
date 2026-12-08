@@ -12,18 +12,18 @@ import {
 } from '../src/utils/signals.js'
 
 describe('Phase 3 signal helpers', () => {
-  it('parses Set-Cookie headers and document.cookie strings safely', () => {
+  it('parses Set-Cookie headers and document.cookie strings keeping cookie names only', () => {
     const cookies: Record<string, string> = {}
-    parseSetCookieHeader('wordpress_logged_in_123=abc; Path=/; HttpOnly', cookies)
-    parseSetCookieHeader('PHPSESSID=xyz123; Secure', cookies)
+    parseSetCookieHeader('wordpress_logged_in_123=secret_abc; Path=/; HttpOnly', cookies)
+    parseSetCookieHeader('PHPSESSID=secret_xyz123; Secure', cookies)
     expect(cookies).toEqual({
-      wordpress_logged_in_123: 'abc',
-      PHPSESSID: 'xyz123',
+      wordpress_logged_in_123: '',
+      PHPSESSID: '',
     })
 
     expect(parseDocumentCookies('_ga=GA1.1.123; _fbp=fb.1.456')).toEqual({
-      _ga: 'GA1.1.123',
-      _fbp: 'fb.1.456',
+      _ga: '',
+      _fbp: '',
     })
   })
 
