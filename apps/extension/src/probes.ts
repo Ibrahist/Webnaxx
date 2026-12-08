@@ -6,7 +6,7 @@ const PROBE_TIMEOUT_MS = 2500
 
 interface CachedProbeEntry {
   timestamp: number
-  result: Partial<ScanSignals>
+  promise: Promise<Partial<ScanSignals>>
 }
 
 const probeCacheByOrigin = new Map<string, CachedProbeEntry>()
@@ -43,33 +43,7 @@ async function fetchSameOriginPath(origin: string, path: string): Promise<string
   }
 }
 
-/**
- * Opt-in, rate-limited same-origin probes (`/robots.txt` and `/wp-json`).
- * Never runs unless `enabled === true`.
- */
-export async function runOptInDeepProbes(
-  pageUrl: string,
-  enabled: boolean,
-  now = Date.now(),
-): Promise<Partial<ScanSignals>> {
-  if (!enabled) return {}
-
-  let origin = ''
-  try {
-    const parsed = new URL(pageUrl)
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return {}
-    origin = parsed.origin
-  } catch {
-    return {}
-  }
-
-  const cached = probeCacheByOrigin.get(origin)
-  if (cached !== undefined && now - cached.timestamp < PROBE_COOLDOWN_MS) {
-    return { ...cached.result }
-  }
-  const entry: CachedProbeEntry = { timestamp: now, result: {} }
-  probeCacheByOrigin.set(origin, entry)
-
+async function probeOrigin(origin: string): Promise<Partial<ScanSignals>> {
   const htmlSnippets: string[] = []
   const [robotsTxt, wpJson] = await Promise.all([
     fetchSameOriginPath(origin, '/robots.txt'),
@@ -96,8 +70,35 @@ export async function runOptInDeepProbes(
     }
   }
 
-  const result: Partial<ScanSignals> =
-    htmlSnippets.length === 0 ? {} : { html: htmlSnippets.join('\n') }
-  entry.result = result
-  return { ...result }
+  return htmlSnippets.length === 0 ? {} : { html: htmlSnippets.join('\n') }
+}
+
+/**
+ * Opt-in, rate-limited same-origin probes (`/robots.txt` and `/wp-json`).
+ * Never runs unless `enabled === true`.
+ */
+export async function runOptInDeepProbes(
+  pageUrl: string,
+  enabled: boolean,
+  now = Date.now(),
+): Promise<Partial<ScanSignals>> {
+  if (!enabled) return {}
+
+  let origin = ''
+  try {
+    const parsed = new URL(pageUrl)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return {}
+    origin = parsed.origin
+  } catch {
+    return {}
+  }
+
+  const cached = probeCacheByOrigin.get(origin)
+  if (cached !== undefined && now - cached.timestamp < PROBE_COOLDOWN_MS) {
+    return { ...(await cached.promise) }
+  }
+
+  const promise = probeOrigin(origin)
+  probeCacheByOrigin.set(origin, { timestamp: now, promise })
+  return { ...(await promise) }
 }

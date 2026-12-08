@@ -86,4 +86,39 @@ describe('Opt-in deep probes', () => {
     })
     expect(detected.technologies.map((t) => t.name)).toContain('Shopify')
   })
+
+  it('shares the in-flight probe promise across concurrent calls for the same origin without extra requests', async () => {
+    let releaseRobots!: (res: Response) => void
+    let releaseWpJson!: (res: Response) => void
+
+    const fetchMock = vi.fn((url: string | URL | Request) => {
+      const target = String(url)
+      if (target.endsWith('/robots.txt')) {
+        return new Promise<Response>((resolve) => {
+          releaseRobots = resolve
+        })
+      }
+      if (target.endsWith('/wp-json')) {
+        return new Promise<Response>((resolve) => {
+          releaseWpJson = resolve
+        })
+      }
+      return Promise.resolve(new Response('', { status: 404 }))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const p1 = runOptInDeepProbes('https://concurrent.example.com/a', true, 1_000_000)
+    const p2 = runOptInDeepProbes('https://concurrent.example.com/b', true, 1_000_100)
+
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+
+    releaseRobots(new Response('User-agent: *\nDisallow: /wp-admin/', { status: 200 }))
+    releaseWpJson(new Response(JSON.stringify({ namespaces: ['wp/v2'] }), { status: 200 }))
+
+    const [r1, r2] = await Promise.all([p1, p2])
+    expect(r1.html).toContain('/wp-includes/')
+    expect(r1.html).toContain('/wp-content/')
+    expect(r2).toEqual(r1)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
 })
