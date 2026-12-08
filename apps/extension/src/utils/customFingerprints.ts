@@ -15,16 +15,16 @@ function isValidRegex(raw: string): boolean {
   }
 }
 
-function validatePatternList(value: unknown): string | string[] | undefined {
+function validatePatternList(value: unknown, allowEmpty = false): string | string[] | undefined {
   if (typeof value === 'string') {
-    if (!value) return undefined
+    if (!allowEmpty && !value) return undefined
     if (!isValidRegex(value)) throw new Error(`Invalid regex pattern: "${value}"`)
     return value
   }
   if (Array.isArray(value)) {
     const out: string[] = []
     for (const item of value) {
-      if (typeof item !== 'string' || !item || !isValidRegex(item)) {
+      if (typeof item !== 'string' || (!allowEmpty && !item) || !isValidRegex(item)) {
         throw new Error(`Invalid regex pattern in array: "${String(item)}"`)
       }
       out.push(item)
@@ -167,7 +167,7 @@ function validatePatternMap(value: unknown): Record<string, string | string[]> |
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
   const out: Record<string, string | string[]> = {}
   for (const [k, v] of Object.entries(value)) {
-    const parsed = validatePatternList(v)
+    const parsed = validatePatternList(v, true)
     if (parsed !== undefined) out[k] = parsed
   }
   return Object.keys(out).length > 0 ? out : undefined
