@@ -221,4 +221,19 @@ describe('Detection engine', () => {
     })
     expect(shadcn.technologies.map((t) => t.name)).toContain('shadcn/ui')
   })
+
+  it('does not report daisyUI for generic data-theme CSS selectors', () => {
+    const ordinary = detectTechnologies({
+      url: 'https://themed.example.com',
+      css: ["[data-theme='dark']{color:#fff;background:#111}"],
+    })
+    expect(ordinary.grouped['ui-frameworks']).toEqual([])
+    expect(ordinary.technologies).toEqual([])
+
+    const daisy = detectTechnologies({
+      url: 'https://daisy.example.com',
+      css: [':root{--fallback-p:#491eff}'],
+    })
+    expect(daisy.technologies.map((t) => t.name)).toContain('daisyUI')
+  })
 })

@@ -77,7 +77,7 @@
       "categories": ["ui-frameworks"],
       "website": "https://daisyui.com",
       "icon": "daisyui.svg",
-      "css": ["data-theme=", "--fallback-p", "/daisyui"],
+      "css": ["--fallback-p", "/daisyui"],
       "implies": ["Tailwind CSS"]
     },
     {
