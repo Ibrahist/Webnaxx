@@ -119,7 +119,9 @@
       "categories": ["ui-frameworks"],
       "website": "https://ui.shadcn.com",
       "icon": "shadcn.svg",
-      "css": ["--radius:\\s*0\\.5rem", "--primary:\\s*"],
+      "css": [
+        "(?:^|\\{)(?=[^}]*--primary-foreground\\s*:)(?=[^}]*--card-foreground\\s*:)(?=[^}]*--muted-foreground\\s*:)"
+      ],
       "html": ["data-slot=\"button\""],
       "implies": ["Tailwind CSS", "Radix UI"]
     },

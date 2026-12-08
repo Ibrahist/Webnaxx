@@ -204,4 +204,21 @@ describe('Detection engine', () => {
     })
     expect(explicit.technologies.find((t) => t.name === 'Django')?.confidence).toBe(50)
   })
+
+  it('does not report shadcn/ui for ordinary --primary or --radius CSS variables', () => {
+    const ordinary = detectTechnologies({
+      url: 'https://plain.example.com',
+      css: [':root{--primary:#c00;--radius:0.5rem;--secondary:#00c}'],
+    })
+    expect(ordinary.grouped['ui-frameworks']).toEqual([])
+    expect(ordinary.grouped['javascript-frameworks']).toEqual([])
+
+    const shadcn = detectTechnologies({
+      url: 'https://shadcn.example.com',
+      css: [
+        ':root{--background:0 0% 100%;--card-foreground:222 47% 11%;--primary:222 47% 11%;--primary-foreground:210 40% 98%;--muted-foreground:215 16% 47%;--radius:0.5rem}',
+      ],
+    })
+    expect(shadcn.technologies.map((t) => t.name)).toContain('shadcn/ui')
+  })
 })
